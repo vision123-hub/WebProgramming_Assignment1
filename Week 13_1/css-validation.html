@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Form Validation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #303b59;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #647fc1;
+            box-shadow: 0 0 0 3px rgba(100, 127, 193, 0.15);
+        }
+
+        /* Invalid field styling */
+        input:invalid:not(:placeholder-shown) {
+            border-color: #d9534f;
+            background-color: #fff7f7;
+        }
+
+        /* Valid field styling */
+        input:valid:not(:placeholder-shown) {
+            border-color: #4caf50;
+            background-color: #f6fff7;
+        }
+
+        input:required:placeholder-shown {
+            border-color: #ccc;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 6px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #303b59;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #46577f;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #647fc1;
+            outline-offset: 3px;
+        }
+
+        .result {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>CSS Form Validation</h1>
+
+        <p class="description">
+            This form demonstrates CSS validation styles.
+            Enter information to see valid and invalid field states.
+        </p>
+
+        <form id="validationForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="2"
+                >
+                <span class="hint">Enter at least 2 characters.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                >
+                <span class="hint">Enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    name="studentId"
+                    placeholder="10-digit student ID"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+                <span class="hint">Your ID must contain exactly 10 digits.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="major">Major</label>
+                <select id="major" name="major" required>
+                    <option value="">Select your major</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Software">Software</option>
+                    <option value="Business">Business</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit">Validate Form</button>
+        </form>
+
+        <p class="result" id="result" aria-live="polite"></p>
+    </main>
+
+    <script>
+        const form = document.getElementById("validationForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (form.checkValidity()) {
+                result.textContent = "Form submitted successfully!";
+                result.style.color = "#278443";
+            } else {
+                result.textContent = "Please correct the invalid fields.";
+                result.style.color = "#d9534f";
+
+                form.reportValidity();
+            }
+        });
+    </script>
+</body>
+</html>

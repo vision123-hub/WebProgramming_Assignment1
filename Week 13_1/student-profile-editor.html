@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile Editor</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 15px;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e8efff, #f5f0ff);
+      color: #29364b;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #394d7a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #77829a;
+      margin-bottom: 30px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(57, 77, 122, 0.09);
+    }
+
+    h2 {
+      color: #394d7a;
+      margin-top: 0;
+      margin-bottom: 22px;
+      font-size: 21px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #465775;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d2d9e8;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #718bd0;
+      box-shadow: 0 0 0 3px rgba(113, 139, 208, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .year-options {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .year-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .year-options input {
+      accent-color: #647fc1;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .character-count {
+      text-align: right;
+      font-size: 12px;
+      color: #7b879d;
+      margin-top: 6px;
+    }
+
+    .error {
+      color: #c03939;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .skills-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .skills-input input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .add-button {
+      background: #647fc1;
+      color: white;
+      padding: 0 16px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #edf1fc;
+      color: #465f9a;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .remove-skill {
+      border: none;
+      background: transparent;
+      color: #a34b59;
+      padding: 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .submit-button {
+      width: 100%;
+      background: #536fae;
+      color: white;
+      padding: 14px;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .submit-button:hover,
+    .add-button:hover {
+      background: #405b98;
+    }
+
+    .success {
+      background: #eaf7ee;
+      color: #267343;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .preview {
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #edf1fc;
+      border: 4px solid #e3e9f8;
+      margin-bottom: 15px;
+    }
+
+    .placeholder-photo {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      background: #edf1fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: #8293bc;
+      border: 4px solid #e3e9f8;
+    }
+
+    .preview-name {
+      font-size: 23px;
+      font-weight: bold;
+      color: #394d7a;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-major {
+      color: #647fc1;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .preview-info {
+      text-align: left;
+      background: #f6f7fc;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+
+    .preview-info p {
+      margin: 9px 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-bio {
+      text-align: left;
+      margin-top: 18px;
+      line-height: 1.6;
+      color: #5d6b82;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-skills {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .preview-skills h3 {
+      color: #394d7a;
+      font-size: 15px;
+    }
+
+    .empty-message {
+      color: #8994a7;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function StudentProfileEditor() {
+      const [name, setName] = useState("");
+      const [studentId, setStudentId] = useState("");
+      const [major, setMajor] = useState("");
+      const [year, setYear] = useState("");
+      const [bio, setBio] = useState("");
+      const [photo, setPhoto] = useState("");
+      const [skills, setSkills] = useState([]);
+      const [skillInput, setSkillInput] = useState("");
+
+      const [errors, setErrors] = useState({});
+      const [submittedProfile, setSubmittedProfile] = useState(null);
+      const [success, setSuccess] = useState("");
+
+      function handlePhotoChange(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          setErrors((previous) => ({
+            ...previous,
+            photo: "Please select a valid image file."
+          }));
+          event.target.value = "";
+          return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+          setErrors((previous) => ({
+            ...previous,
+            photo: "Image size must be 5 MB or less."
+          }));
+          event.target.value = "";
+          return;
+        }
+
+        setPhoto(URL.createObjectURL(file));
+        setErrors((previous) => ({
+          ...previous,
+          photo: ""
+        }));
+        setSuccess("");
+      }
+
+      function addSkill(event) {
+        event.preventDefault();
+
+        const newSkill = skillInput.trim();
+
+        if (!newSkill) return;
+
+        if (skills.some(
+          (skill) => skill.toLowerCase() === newSkill.toLowerCase()
+        )) {
+          setErrors((previous) => ({
+            ...previous,
+            skills: "This skill has already been added."
+          }));
+          return;
+        }
+
+        setSkills((previous) => [...previous, newSkill]);
+        setSkillInput("");
+        setErrors((previous) => ({
+          ...previous,
+          skills: ""
+        }));
+        setSuccess("");
+      }
+
+      function removeSkill(skillToRemove) {
+        setSkills((previous) =>
+          previous.filter((skill) => skill !== skillToRemove)
+        );
+        setSuccess("");
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const newErrors = {};
+
+        if (!name.trim()) {
+          newErrors.name = "Name is required.";
+        }
+
+        if (!/^\d{10}$/.test(studentId)) {
+          newErrors.studentId = "Student ID must contain exactly 10 digits.";
+        }
+
+        if (!major) {
+          newErrors.major = "Please select your major.";
+        }
+
+        if (!year) {
+          newErrors.year = "Please select your year.";
+        }
+
+        if (!bio.trim()) {
+          newErrors.bio = "Bio is required.";
+        } else if (bio.length >= 200) {
+          newErrors.bio = "Bio must be under 200 characters.";
+        }
+
+        setErrors(newErrors);
+        setSuccess("");
+
+        if (Object.keys(newErrors).length > 0) {
+          setSubmittedProfile(null);
+          return;
+        }
+
+        setSubmittedProfile({
+          name: name.trim(),
+          studentId,
+          major,
+          year,
+          bio: bio.trim(),
+          photo,
+          skills: [...skills]
+        });
+
+        setSuccess("Your student profile has been submitted successfully!");
+      }
+
+      return (
+        <div className="container">
+          <h1>🎓 Student Profile Editor</h1>
+          <p className="subtitle">
+            Create and preview your student profile
+          </p>
+
+          <div className="layout">
+            <div className="panel">
+              <h2>Edit Your Profile</h2>
+
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="field">
+                  <label htmlFor="name">Full Name *</label>
+                  <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={name}
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      setSuccess("");
+                    }}
+                  />
+                  {errors.name && (
+                    <div className="error">{errors.name}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="studentId">Student ID *</label>
+                  <input
+                    id="studentId"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength="10"
+                    placeholder="Enter your 10-digit student ID"
+                    value={studentId}
+                    onChange={(event) => {
+                      setStudentId(event.target.value);
+                      setSuccess("");
+                    }}
+                  />
+                  {errors.studentId && (
+                    <div className="error">{errors.studentId}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="major">Major *</label>
+                  <select
+                    id="major"
+                    value={major}
+                    onChange={(event) => {
+                      setMajor(event.target.value);
+                      setSuccess("");
+                    }}
+                  >
+                    <option value="">Select your major</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  {errors.major && (
+                    <div className="error">{errors.major}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label>Academic Year *</label>
+                  <div className="year-options">
+                    {[1, 2, 3, 4].map((number) => (
+                      <label key={number}>
+                        <input
+                          type="radio"
+                          name="year"
+                          value={number}
+                          checked={year === String(number)}
+                          onChange={(event) => {
+                            setYear(event.target.value);
+                            setSuccess("");
+                          }}
+                        />
+                        Year {number}
+                      </label>
+                    ))}
+                  </div>
+                  {errors.year && (
+                    <div className="error">{errors.year}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="bio">Bio *</label>
+                  <textarea
+                    id="bio"
+                    maxLength="199"
+                    placeholder="Tell us a little about yourself..."
+                    value={bio}
+                    onChange={(event) => {
+                      setBio(event.target.value);
+                      setSuccess("");
+                    }}
+                  />
+                  <div className="character-count">
+                    {bio.length}/199 characters
+                  </div>
+                  {errors.bio && (
+                    <div className="error">{errors.bio}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="photo">Profile Photo</label>
+                  <input
+                    id="photo"
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoChange}
+                  />
+                  {errors.photo && (
+                    <div className="error">{errors.photo}</div>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="skillInput">Skills (Optional)</label>
+
+                  <div className="skills-input">
+                    <input
+                      id="skillInput"
+                      type="text"
+                      placeholder="Enter a skill"
+                      value={skillInput}
+                      onChange={(event) => setSkillInput(event.target.value)}
+                    />
+
+                    <button
+                      type="button"
+                      className="add-button"
+                      onClick={addSkill}
+                    >
+                      Add
+                    </button>
+                  </div>
+
+                  {errors.skills && (
+                    <div className="error">{errors.skills}</div>
+                  )}
+
+                  <div className="skill-list">
+                    {skills.map((skill) => (
+                      <span className="skill-tag" key={skill}>
+                        {skill}
+                        <button
+                          type="button"
+                          className="remove-skill"
+                          onClick={() => removeSkill(skill)}
+                          aria-label={`Remove ${skill}`}
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <button type="submit" className="submit-button">
+                  Submit Profile
+                </button>
+
+                {success && (
+                  <div className="success">{success}</div>
+                )}
+              </form>
+            </div>
+
+            <div className="panel preview">
+              <h2>Profile Preview</h2>
+
+              {submittedProfile ? (
+                <>
+                  {submittedProfile.photo ? (
+                    <img
+                      className="profile-photo"
+                      src={submittedProfile.photo}
+                      alt="Student profile"
+                    />
+                  ) : (
+                    <div className="placeholder-photo">👤</div>
+                  )}
+
+                  <div className="preview-name">
+                    {submittedProfile.name}
+                  </div>
+
+                  <div className="preview-major">
+                    {submittedProfile.major}
+                  </div>
+
+                  <div className="preview-info">
+                    <p>
+                      <strong>Student ID:</strong> {submittedProfile.studentId}
+                    </p>
+                    <p>
+                      <strong>Academic Year:</strong> Year {submittedProfile.year}
+                    </p>
+                  </div>
+
+                  <div className="preview-bio">
+                    <strong>About Me</strong>
+                    <p>{submittedProfile.bio}</p>
+                  </div>
+
+                  <div className="preview-skills">
+                    <h3>Skills</h3>
+                    <div className="skill-list">
+                      {submittedProfile.skills.length > 0 ? (
+                        submittedProfile.skills.map((skill) => (
+                          <span className="skill-tag" key={skill}>
+                            {skill}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="empty-message">
+                          No skills added yet.
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="empty-message">
+                  Your profile preview will appear here after you complete
+                  the form and click Submit Profile.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(
+      document.getElementById("root")
+    );
+
+    root.render(<StudentProfileEditor />);
+  </script>
+</body>
+</html>

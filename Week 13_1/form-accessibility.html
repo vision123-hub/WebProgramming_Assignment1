@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Student Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #303b59;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label,
+        legend {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #647fc1;
+            outline-offset: 3px;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .hint {
+            display: block;
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #303b59;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #46577f;
+        }
+
+        .success {
+            color: #278443;
+            font-weight: bold;
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .error-summary {
+            color: #a32626;
+            background: #fff1f1;
+            border: 1px solid #d9534f;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        .error-summary:empty {
+            display: none;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .radio-option input {
+            width: auto;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Accessible Student Form</h1>
+
+        <p class="description">
+            This form demonstrates accessible labels,
+            keyboard navigation, and clear validation messages.
+        </p>
+
+        <form id="studentForm" novalidate>
+            <div
+                id="errorSummary"
+                class="error-summary"
+                role="alert"
+                aria-live="assertive"
+                tabindex="-1"
+            ></div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    autocomplete="name"
+                    aria-describedby="nameHint nameError"
+                    required
+                >
+
+                <span id="nameHint" class="hint">
+                    Enter your full name.
+                </span>
+
+                <span id="nameError" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    aria-describedby="emailHint emailError"
+                    required
+                >
+
+                <span id="emailHint" class="hint">
+                    Enter a valid email address.
+                </span>
+
+                <span id="emailError" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+
+                <input
+                    type="text"
+                    id="studentId"
+                    name="studentId"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    aria-describedby="idHint idError"
+                    required
+                >
+
+                <span id="idHint" class="hint">
+                    Enter exactly 10 digits.
+                </span>
+
+                <span id="idError" class="error"></span>
+            </div>
+
+            <fieldset class="form-group">
+                <legend>Year of Study</legend>
+
+                <div class="radio-option">
+                    <input type="radio" id="year1" name="year" value="1" required>
+                    <label for="year1">First Year</label>
+                </div>
+
+                <div class="radio-option">
+                    <input type="radio" id="year2" name="year" value="2">
+                    <label for="year2">Second Year</label>
+                </div>
+
+                <div class="radio-option">
+                    <input type="radio" id="year3" name="year" value="3">
+                    <label for="year3">Third Year</label>
+                </div>
+
+                <div class="radio-option">
+                    <input type="radio" id="year4" name="year" value="4">
+                    <label for="year4">Fourth Year</label>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="message">Why did you choose your major?</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    aria-describedby="messageHint"
+                ></textarea>
+
+                <span id="messageHint" class="hint">
+                    This question is optional.
+                </span>
+            </div>
+
+            <button type="submit">Submit Form</button>
+        </form>
+
+        <p id="successMessage" class="success" role="status"></p>
+    </main>
+
+    <script>
+        const form = document.getElementById("studentForm");
+        const errorSummary = document.getElementById("errorSummary");
+        const successMessage = document.getElementById("successMessage");
+
+        const fields = [
+            {
+                id: "fullName",
+                errorId: "nameError",
+                message: "Please enter your full name."
+            },
+            {
+                id: "email",
+                errorId: "emailError",
+                message: "Please enter a valid email address."
+            },
+            {
+                id: "studentId",
+                errorId: "idError",
+                message: "Student ID must contain exactly 10 digits."
+            }
+        ];
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let errors = [];
+
+            errorSummary.textContent = "";
+            successMessage.textContent = "";
+
+            fields.forEach(function(field) {
+                const input = document.getElementById(field.id);
+                const error = document.getElementById(field.errorId);
+
+                if (!input.checkValidity()) {
+                    input.setAttribute("aria-invalid", "true");
+                    error.textContent = field.message;
+                    errors.push(field);
+                } else {
+                    input.removeAttribute("aria-invalid");
+                    error.textContent = "";
+                }
+            });
+
+            const selectedYear = form.querySelector(
+                'input[name="year"]:checked'
+            );
+
+            if (!selectedYear) {
+                errors.push({
+                    id: "year1",
+                    message: "Please select your year of study."
+                });
+            }
+
+            if (errors.length > 0) {
+                errorSummary.textContent =
+                    "Please correct the following errors: " +
+                    errors.map(function(error) {
+                        return error.message;
+                    }).join(" ");
+
+                const firstInvalidField = document.getElementById(
+                    errors[0].id
+                );
+
+                if (firstInvalidField) {
+                    firstInvalidField.focus();
+                }
+
+                return;
+            }
+
+            errorSummary.textContent = "";
+            successMessage.textContent =
+                "Your form has been submitted successfully!";
+
+            form.reset();
+
+            fields.forEach(function(field) {
+                document.getElementById(field.errorId).textContent = "";
+                document.getElementById(field.id).removeAttribute("aria-invalid");
+            });
+        });
+    </script>
+</body>
+</html>

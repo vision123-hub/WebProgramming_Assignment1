@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3 - Skills Checklist</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #303b59;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .counter {
+            background: #eef1f8;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .skill-option:hover {
+            background: #f7f8fc;
+        }
+
+        .skill-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .warning {
+            margin-top: 18px;
+            padding: 12px;
+            background: #fff1f1;
+            color: #c0392b;
+            border: 1px solid #e6b4b4;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .success {
+            margin-top: 18px;
+            padding: 12px;
+            background: #effaf1;
+            color: #278443;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #303b59;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #46577f;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #647fc1;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function SkillsChecklist() {
+            const skills = [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Python",
+                "Java",
+                "C++"
+            ];
+
+            const [selectedSkills, setSelectedSkills] = useState([]);
+
+            function handleSkillChange(event) {
+                const skill = event.target.value;
+
+                if (event.target.checked) {
+                    setSelectedSkills([...selectedSkills, skill]);
+                } else {
+                    setSelectedSkills(
+                        selectedSkills.filter(item => item !== skill)
+                    );
+                }
+            }
+
+            const isLimitExceeded = selectedSkills.length > 3;
+
+            function handleReset() {
+                setSelectedSkills([]);
+            }
+
+            return (
+                <main className="container">
+                    <h1>Skills Checklist</h1>
+
+                    <p className="description">
+                        Select the programming skills you know.
+                        You can select up to 3 skills.
+                    </p>
+
+                    <div className="counter" aria-live="polite">
+                        Selected Skills: {selectedSkills.length} / 3
+                    </div>
+
+                    <div className="skill-list">
+                        {skills.map(skill => (
+                            <label className="skill-option" key={skill}>
+                                <input
+                                    type="checkbox"
+                                    value={skill}
+                                    checked={selectedSkills.includes(skill)}
+                                    onChange={handleSkillChange}
+                                />
+                                {skill}
+                            </label>
+                        ))}
+                    </div>
+
+                    {isLimitExceeded && (
+                        <div className="warning" role="alert">
+                            Please select at most 3 skills.
+                        </div>
+                    )}
+
+                    {!isLimitExceeded && selectedSkills.length > 0 && (
+                        <div className="success">
+                            You have selected {selectedSkills.length} skill(s).
+                        </div>
+                    )}
+
+                    <button type="button" onClick={handleReset}>
+                        Reset Selection
+                    </button>
+                </main>
+            );
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById("root")
+        );
+
+        root.render(<SkillsChecklist />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dceeff, #eef4ff, #d9e8ff);
+      color: #26344a;
+      padding: 35px 15px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #23436b;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #63758e;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(35, 67, 107, 0.10);
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .tab {
+      flex: 1;
+      background: #edf2f8;
+      color: #425875;
+    }
+
+    .tab.active {
+      background: #356ca5;
+      color: white;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #40536e;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd7e5;
+      border-radius: 9px;
+      font-size: 15px;
+      margin-bottom: 17px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4785c4;
+      box-shadow: 0 0 0 3px rgba(71, 133, 196, 0.12);
+    }
+
+    .search-button {
+      width: 100%;
+      background: #356ca5;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .search-button:hover {
+      background: #285782;
+    }
+
+    .location-button {
+      width: 100%;
+      background: #e8f1fb;
+      color: #315e8d;
+    }
+
+    .location-button:hover {
+      background: #d9e8f8;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .weather-card {
+      text-align: center;
+    }
+
+    .city-name {
+      font-size: 23px;
+      font-weight: bold;
+      color: #294d75;
+      margin-bottom: 8px;
+    }
+
+    .weather-icon {
+      font-size: 65px;
+      margin: 15px 0 5px;
+    }
+
+    .temperature {
+      font-size: 55px;
+      font-weight: bold;
+      color: #285d91;
+      margin: 5px 0;
+    }
+
+    .description {
+      font-size: 18px;
+      color: #63758e;
+      margin-bottom: 25px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .detail-box {
+      background: #f1f6fc;
+      padding: 18px 10px;
+      border-radius: 12px;
+    }
+
+    .detail-label {
+      color: #72839a;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .detail-value {
+      font-size: 21px;
+      font-weight: bold;
+      color: #315e8d;
+    }
+
+    .message {
+      text-align: center;
+      padding: 18px;
+      color: #64758b;
+    }
+
+    .error {
+      background: #fff0f0;
+      color: #b33a3a;
+      border-radius: 9px;
+      padding: 13px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #718198;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 18px;
+      }
+
+      .temperature {
+        font-size: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function getWeatherDescription(code) {
+      const weatherTypes = {
+        0: ["Clear sky", "☀️"],
+        1: ["Mainly clear", "🌤️"],
+        2: ["Partly cloudy", "⛅"],
+        3: ["Overcast", "☁️"],
+        45: ["Fog", "🌫️"],
+        48: ["Depositing rime fog", "🌫️"],
+        51: ["Light drizzle", "🌦️"],
+        53: ["Moderate drizzle", "🌦️"],
+        55: ["Dense drizzle", "🌧️"],
+        56: ["Light freezing drizzle", "🌧️"],
+        57: ["Dense freezing drizzle", "🌧️"],
+        61: ["Slight rain", "🌧️"],
+        63: ["Moderate rain", "🌧️"],
+        65: ["Heavy rain", "🌧️"],
+        66: ["Light freezing rain", "🌧️"],
+        67: ["Heavy freezing rain", "🌧️"],
+        71: ["Slight snowfall", "🌨️"],
+        73: ["Moderate snowfall", "🌨️"],
+        75: ["Heavy snowfall", "❄️"],
+        77: ["Snow grains", "❄️"],
+        80: ["Slight rain showers", "🌦️"],
+        81: ["Moderate rain showers", "🌧️"],
+        82: ["Violent rain showers", "⛈️"],
+        85: ["Slight snow showers", "🌨️"],
+        86: ["Heavy snow showers", "❄️"],
+        95: ["Thunderstorm", "⛈️"],
+        96: ["Thunderstorm with hail", "⛈️"],
+        99: ["Thunderstorm with heavy hail", "⛈️"]
+      };
+
+      return weatherTypes[code] || ["Unknown weather", "🌡️"];
+    }
+
+    async function fetchJson(url, signal) {
+      const response = await fetch(url, { signal });
+
+      if (!response.ok) {
+        throw new Error(
+          response.status === 429
+            ? "Too many requests. Please wait a moment and try again."
+            : "Unable to retrieve data. Please try again."
+        );
+      }
+
+      const data = await response.json();
+
+      if (data.error) {
+        throw new Error(data.reason || "The weather service returned an error.");
+      }
+
+      return data;
+    }
+
+    function WeatherDashboard() {
+      const [mode, setMode] = useState("city");
+      const [city, setCity] = useState("");
+      const [latitude, setLatitude] = useState("");
+      const [longitude, setLongitude] = useState("");
+
+      const [searchRequest, setSearchRequest] = useState(null);
+      const [weather, setWeather] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState("");
+
+      function handleSearch(event) {
+        event.preventDefault();
+        setError("");
+        setWeather(null);
+
+        if (mode === "city") {
+          const cityName = city.trim();
+
+          if (!cityName) {
+            setError("Please enter a city name.");
+            return;
+          }
+
+          setSearchRequest({
+            type: "city",
+            city: cityName
+          });
+        } else {
+          const lat = Number(latitude);
+          const lon = Number(longitude);
+
+          if (
+            latitude.trim() === "" ||
+            longitude.trim() === "" ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 ||
+            lat > 90 ||
+            lon < -180 ||
+            lon > 180
+          ) {
+            setError("Please enter valid coordinates. Latitude: -90 to 90, longitude: -180 to 180.");
+            return;
+          }
+
+          setSearchRequest({
+            type: "coordinates",
+            latitude: lat,
+            longitude: lon
+          });
+        }
+      }
+
+      function handleGeolocation() {
+        setError("");
+        setWeather(null);
+
+        if (!navigator.geolocation) {
+          setError("Geolocation is not supported by your browser.");
+          return;
+        }
+
+        setLoading(true);
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            setMode("coordinates");
+            setLatitude(String(position.coords.latitude));
+            setLongitude(String(position.coords.longitude));
+
+            setSearchRequest({
+              type: "coordinates",
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude
+            });
+          },
+          (geoError) => {
+            setLoading(false);
+
+            if (geoError.code === 1) {
+              setError("Location permission was denied. Please allow location access or enter a city manually.");
+            } else if (geoError.code === 2) {
+              setError("Your current location could not be determined.");
+            } else {
+              setError("Location request timed out. Please try again.");
+            }
+          },
+          { timeout: 10000 }
+        );
+      }
+
+      useEffect(() => {
+        if (!searchRequest) return;
+
+        const controller = new AbortController();
+
+        async function getWeather() {
+          setLoading(true);
+          setError("");
+
+          try {
+            let lat;
+            let lon;
+            let locationName;
+
+            if (searchRequest.type === "city") {
+              const geoUrl =
+                "https://geocoding-api.open-meteo.com/v1/search?name=" +
+                encodeURIComponent(searchRequest.city) +
+                "&count=1&language=en&format=json";
+
+              const geoData = await fetchJson(
+                geoUrl,
+                controller.signal
+              );
+
+              if (!geoData.results || geoData.results.length === 0) {
+                throw new Error("City not found. Please check the spelling and try again.");
+              }
+
+              const place = geoData.results[0];
+              lat = place.latitude;
+              lon = place.longitude;
+              locationName = [place.name, place.admin1, place.country]
+                .filter(Boolean)
+                .join(", ");
+            } else {
+              lat = searchRequest.latitude;
+              lon = searchRequest.longitude;
+              locationName = "Your selected coordinates";
+            }
+
+            const weatherUrl =
+              "https://api.open-meteo.com/v1/forecast?latitude=" +
+              lat +
+              "&longitude=" +
+              lon +
+              "&current=temperature_2m,wind_speed_10m,weather_code&timezone=auto";
+
+            const weatherData = await fetchJson(
+              weatherUrl,
+              controller.signal
+            );
+
+            if (!weatherData.current) {
+              throw new Error("Weather information is currently unavailable.");
+            }
+
+            setWeather({
+              location: locationName,
+              temperature: weatherData.current.temperature_2m,
+              windSpeed: weatherData.current.wind_speed_10m,
+              temperatureUnit: weatherData.current_units.temperature_2m,
+              windUnit: weatherData.current_units.wind_speed_10m,
+              weatherCode: weatherData.current.weather_code
+            });
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              setError(err.message || "Something went wrong. Please try again.");
+            }
+          } finally {
+            if (!controller.signal.aborted) {
+              setLoading(false);
+            }
+          }
+        }
+
+        getWeather();
+
+        return () => controller.abort();
+      }, [searchRequest]);
+
+      const description = weather
+        ? getWeatherDescription(weather.weatherCode)
+        : null;
+
+      return (
+        <div className="container">
+          <h1>🌤️ Weather Dashboard</h1>
+          <p className="subtitle">
+            Check current weather conditions around the world
+          </p>
+
+          <div className="panel">
+            <div className="tabs">
+              <button
+                className={`tab ${mode === "city" ? "active" : ""}`}
+                onClick={() => setMode("city")}
+                type="button"
+              >
+                Search by City
+              </button>
+
+              <button
+                className={`tab ${mode === "coordinates" ? "active" : ""}`}
+                onClick={() => setMode("coordinates")}
+                type="button"
+              >
+                Search by Coordinates
+              </button>
+            </div>
+
+            <form onSubmit={handleSearch}>
+              {mode === "city" ? (
+                <div>
+                  <label htmlFor="city">Enter City Name</label>
+                  <input
+                    id="city"
+                    type="text"
+                    placeholder="Example: Seoul"
+                    value={city}
+                    onChange={(event) => setCity(event.target.value)}
+                  />
+                </div>
+              ) : (
+                <div>
+                  <label htmlFor="latitude">Latitude (-90 to 90)</label>
+                  <input
+                    id="latitude"
+                    type="number"
+                    step="any"
+                    placeholder="Example: 37.5665"
+                    value={latitude}
+                    onChange={(event) => setLatitude(event.target.value)}
+                  />
+
+                  <label htmlFor="longitude">Longitude (-180 to 180)</label>
+                  <input
+                    id="longitude"
+                    type="number"
+                    step="any"
+                    placeholder="Example: 126.9780"
+                    value={longitude}
+                    onChange={(event) => setLongitude(event.target.value)}
+                  />
+                </div>
+              )}
+
+              <button
+                className="search-button"
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? "Loading..." : "Search Weather"}
+              </button>
+            </form>
+
+            <button
+              className="location-button"
+              type="button"
+              onClick={handleGeolocation}
+              disabled={loading}
+            >
+              📍 Use My Current Location
+            </button>
+
+            {error && <div className="error">{error}</div>}
+          </div>
+
+          {loading && (
+            <div className="panel message">
+              Loading weather information...
+            </div>
+          )}
+
+          {weather && !loading && (
+            <div className="panel weather-card">
+              <div className="city-name">{weather.location}</div>
+
+              <div className="weather-icon">{description[1]}</div>
+
+              <div className="temperature">
+                {weather.temperature}{weather.temperatureUnit}
+              </div>
+
+              <div className="description">{description[0]}</div>
+
+              <div className="details">
+                <div className="detail-box">
+                  <div className="detail-label">🌡️ Temperature</div>
+                  <div className="detail-value">
+                    {weather.temperature}{weather.temperatureUnit}
+                  </div>
+                </div>
+
+                <div className="detail-box">
+                  <div className="detail-label">💨 Wind Speed</div>
+                  <div className="detail-value">
+                    {weather.windSpeed} {weather.windUnit}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="footer">
+            Weather data provided by Open-Meteo
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(
+      document.getElementById("root")
+    );
+
+    root.render(<WeatherDashboard />);
+  </script>
+</body>
+</html>
