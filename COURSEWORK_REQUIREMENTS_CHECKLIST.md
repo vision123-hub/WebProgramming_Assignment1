@@ -35,7 +35,7 @@ individually. Their exact links and relevant requirements are recorded below.
 | Week 13_1 — Character counter | Controlled textarea, 200-character limit, live count, and limit feedback | PASS — browser verified |
 | Week 13_1 — Contact form | Name/email/message validation, field errors, exact `Thank you` success, and reset | PASS — browser verified |
 | Week 13_1 — Skills checklist | Six skills, live count, maximum three, and exact warning text | PASS — browser verified; fourth choice was rejected |
-| Week 13_2 — Router portfolio | Shared layout, Home/About/Projects/Contact, project details, search-param filters, active links, `useParams`, `useNavigate`, nested `Outlet`, protected-route demo, and custom 404 | PASS — live routes, refresh, filtering, forms, and navigation verified. A stale-cache bundle failure was found; its publishing fix is pending deployment verification |
+| Week 13_2 — Router portfolio | Shared layout, Home/About/Projects/Contact, project details, search-param filters, active links, `useParams`, `useNavigate`, nested `Outlet`, protected-route demo, and custom 404 | PASS — live routes, refresh, filtering, forms, and navigation verified. The stale-cache fix is deployed; historic bundle URLs return HTTP 200 |
 | Week 13_2 — Router practice | StudyGuide Exercises 1–4 and VideoLecture catalog/protected-route examples | PASS for all available exercises; course-count discrepancy remains blocked as described above |
 | Personal portfolio | React-powered project cards, technology filtering, expandable project notes, and responsive layout | PASS — production build and live interactions verified; 390px viewport had no horizontal overflow |
 
@@ -50,9 +50,10 @@ documented in the linked Week 9 audit report.
   document request. GitHub Pages serves a document 404 before its SPA fallback
   on direct nested-route requests; the app and route content still load.
 - Week 13_2 cache issue: previously referenced `index-BK21MuMi.css` and
-  `index-sZLUGl_x.js` returned 404. The publisher now retains fingerprinted
-  assets from previous builds, and those files are restored locally. Live
-  verification of these two asset URLs is pending publication.
+  `index-sZLUGl_x.js` returned 404. Commit `7e73092` retains fingerprinted
+  assets from previous builds; after deployment, both historic asset URLs
+  returned HTTP 200. The root homepage link opened the assignment, and a
+  project-detail URL rendered after direct access and refresh.
 - Personal portfolio esbuild production bundle: PASS (221.8 kB).
 - Week 11_2 React test suite: 2 tests passed; production build: PASS.
 - Browser verification covered the live coursework pages at desktop and
