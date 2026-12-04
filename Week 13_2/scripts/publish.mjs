@@ -1,4 +1,4 @@
-import { cp, copyFile, readdir, unlink } from 'node:fs/promises';
+import { cp, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = new URL('../', import.meta.url);
@@ -17,14 +17,7 @@ await copyFile(
   new URL('favicon.svg', projectRoot),
 );
 
-const publishedAssets = new Set(await readdir(new URL('assets/', distribution)));
-const assetDirectory = new URL('assets/', projectRoot);
-for (const name of await readdir(assetDirectory).catch(() => [])) {
-  if (/^index-[\w-]+\.(css|js)$/.test(name) && !publishedAssets.has(name)) {
-    await unlink(new URL(name, assetDirectory));
-  }
-}
-
+// Keep fingerprinted bundles from earlier publishes for cached GitHub Pages HTML.
 for (const directory of ['assets', 'images']) {
   await cp(
     new URL(`${directory}/`, distribution),
