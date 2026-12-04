@@ -31,5 +31,12 @@
         <a href="./#assignments">Browse assignments</a>
     </nav>
 </main>
+<script>
+    const portfolioBase = "/WebProgramming_Assignment1/Week%2013_2/";
+    if (window.location.pathname.startsWith(portfolioBase)) {
+        const route = `/${window.location.pathname.slice(portfolioBase.length)}${window.location.search}${window.location.hash}`;
+        window.location.replace(`${portfolioBase}?p=${encodeURIComponent(route)}`);
+    }
+</script>
 </body>
 </html>
