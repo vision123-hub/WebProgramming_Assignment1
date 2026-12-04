@@ -64,6 +64,11 @@
             outline-offset: 2px;
         }
 
+        button:focus-visible {
+            outline: 3px solid #647fc1;
+            outline-offset: 3px;
+        }
+
         textarea:disabled {
             background: #f0f0f0;
             cursor: not-allowed;
@@ -86,6 +91,18 @@
             color: #c0392b;
             font-weight: bold;
             text-align: center;
+        }
+
+        .clear-button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 11px;
+            background: #e8eaf0;
+            color: #303b59;
+        }
+
+        .clear-button:hover {
+            background: #dce0ea;
         }
 
         @media (max-width: 600px) {
@@ -145,7 +162,11 @@
                         maxLength={maxLength}
                         disabled={isLimitReached}
                         placeholder="Start typing your message..."
-                        aria-describedby="characterCount limitMessage"
+                        aria-describedby={
+                            isLimitReached
+                                ? "characterCount limitMessage"
+                                : "characterCount"
+                        }
                     />
 
                     <div
@@ -161,6 +182,15 @@
                             You have reached the 200-character limit.
                         </p>
                     )}
+
+                    <button
+                        type="button"
+                        className="clear-button"
+                        onClick={() => setMessage("")}
+                        disabled={!message}
+                    >
+                        Clear text
+                    </button>
                 </main>
             );
         }

@@ -145,11 +145,14 @@
             function handleChange(event) {
                 const { name, value } = event.target;
 
-                setFormData({
-                    ...formData,
+                setFormData(previous => ({
+                    ...previous,
                     [name]: value
-                });
-
+                }));
+                setErrors(previous => ({
+                    ...previous,
+                    [name]: ""
+                }));
                 setSubmitted(false);
             }
 
@@ -163,7 +166,7 @@
                 if (!formData.email.trim()) {
                     newErrors.email = "Please enter your email.";
                 } else if (
-                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
                 ) {
                     newErrors.email = "Please enter a valid email address.";
                 }
@@ -210,10 +213,11 @@
                                 type="text"
                                 id="name"
                                 name="name"
+                                required
                                 value={formData.name}
                                 onChange={handleChange}
                                 aria-invalid={!!errors.name}
-                                aria-describedby="nameError"
+                                aria-describedby={errors.name ? "nameError" : undefined}
                                 placeholder="Enter your name"
                             />
 
@@ -231,10 +235,11 @@
                                 type="email"
                                 id="email"
                                 name="email"
+                                required
                                 value={formData.email}
                                 onChange={handleChange}
                                 aria-invalid={!!errors.email}
-                                aria-describedby="emailError"
+                                aria-describedby={errors.email ? "emailError" : undefined}
                                 placeholder="Enter your email"
                             />
 
@@ -251,10 +256,11 @@
                             <textarea
                                 id="message"
                                 name="message"
+                                required
                                 value={formData.message}
                                 onChange={handleChange}
                                 aria-invalid={!!errors.message}
-                                aria-describedby="messageError"
+                                aria-describedby={errors.message ? "messageError" : undefined}
                                 placeholder="Write your message..."
                             />
 
@@ -268,11 +274,7 @@
                         <button type="submit">Submit</button>
                     </form>
 
-                    {submitted && (
-                        <p className="success" role="status">
-                            Thank you! Your message has been submitted successfully.
-                        </p>
-                    )}
+                    {submitted && <p className="success" role="status">Thank you</p>}
                 </main>
             );
         }

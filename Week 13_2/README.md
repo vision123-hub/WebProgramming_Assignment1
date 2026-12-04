@@ -22,9 +22,10 @@ The build publishes static files into this assignment folder and creates a
 passes deep links back to this app so BrowserRouter can render them on refresh.
 
 Project thumbnails are copies of screenshots already in the coursework
-repository. No personal portrait or verified years-coding value was present,
-so the About page uses a VP monogram and the years statistic is shown as
-unspecified rather than inventing personal information.
+repository. The About page reuses the sunset photograph from the separate
+personal portfolio repository. No verified years-coding value was present, so
+the years statistic is shown as unspecified rather than inventing personal
+information.
 
 The referenced lecture PDF was not present in the repository during
 implementation; the provided assignment requirements were used.

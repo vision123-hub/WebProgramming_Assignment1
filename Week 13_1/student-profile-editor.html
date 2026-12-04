@@ -104,6 +104,19 @@
       flex-wrap: wrap;
     }
 
+    .year-field {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .year-field legend {
+      margin-bottom: 8px;
+      color: #465775;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
     .year-options label {
       display: flex;
       align-items: center;
@@ -393,6 +406,10 @@
           newErrors.year = "Please select your year.";
         }
 
+        if (!photo) {
+          newErrors.photo = "Please select a profile photo.";
+        }
+
         if (!bio.trim()) {
           newErrors.bio = "Bio is required.";
         } else if (bio.length >= 200) {
@@ -437,15 +454,18 @@
                   <input
                     id="name"
                     type="text"
+                    required
                     placeholder="Enter your full name"
                     value={name}
                     onChange={(event) => {
                       setName(event.target.value);
                       setSuccess("");
                     }}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                   />
                   {errors.name && (
-                    <div className="error">{errors.name}</div>
+                    <div className="error" id="name-error">{errors.name}</div>
                   )}
                 </div>
 
@@ -456,15 +476,18 @@
                     type="text"
                     inputMode="numeric"
                     maxLength="10"
+                    required
                     placeholder="Enter your 10-digit student ID"
                     value={studentId}
                     onChange={(event) => {
                       setStudentId(event.target.value);
                       setSuccess("");
                     }}
+                    aria-invalid={Boolean(errors.studentId)}
+                    aria-describedby={errors.studentId ? "student-id-error" : undefined}
                   />
                   {errors.studentId && (
-                    <div className="error">{errors.studentId}</div>
+                    <div className="error" id="student-id-error">{errors.studentId}</div>
                   )}
                 </div>
 
@@ -472,11 +495,14 @@
                   <label htmlFor="major">Major *</label>
                   <select
                     id="major"
+                    required
                     value={major}
                     onChange={(event) => {
                       setMajor(event.target.value);
                       setSuccess("");
                     }}
+                    aria-invalid={Boolean(errors.major)}
+                    aria-describedby={errors.major ? "major-error" : undefined}
                   >
                     <option value="">Select your major</option>
                     <option value="Computer Science">Computer Science</option>
@@ -487,12 +513,12 @@
                     <option value="Other">Other</option>
                   </select>
                   {errors.major && (
-                    <div className="error">{errors.major}</div>
+                    <div className="error" id="major-error">{errors.major}</div>
                   )}
                 </div>
 
-                <div className="field">
-                  <label>Academic Year *</label>
+                <fieldset className="field year-field">
+                  <legend>Academic Year *</legend>
                   <div className="year-options">
                     {[1, 2, 3, 4].map((number) => (
                       <label key={number}>
@@ -505,33 +531,37 @@
                             setYear(event.target.value);
                             setSuccess("");
                           }}
+                          required={number === 1}
                         />
                         Year {number}
                       </label>
                     ))}
                   </div>
                   {errors.year && (
-                    <div className="error">{errors.year}</div>
+                    <div className="error" id="year-error" role="alert">{errors.year}</div>
                   )}
-                </div>
+                </fieldset>
 
                 <div className="field">
                   <label htmlFor="bio">Bio *</label>
                   <textarea
                     id="bio"
                     maxLength="199"
+                    required
                     placeholder="Tell us a little about yourself..."
                     value={bio}
                     onChange={(event) => {
                       setBio(event.target.value);
                       setSuccess("");
                     }}
+                    aria-invalid={Boolean(errors.bio)}
+                    aria-describedby={errors.bio ? "bio-error" : undefined}
                   />
                   <div className="character-count">
                     {bio.length}/199 characters
                   </div>
                   {errors.bio && (
-                    <div className="error">{errors.bio}</div>
+                    <div className="error" id="bio-error">{errors.bio}</div>
                   )}
                 </div>
 
@@ -541,10 +571,13 @@
                     id="photo"
                     type="file"
                     accept="image/*"
+                    required
                     onChange={handlePhotoChange}
+                    aria-invalid={Boolean(errors.photo)}
+                    aria-describedby={errors.photo ? "photo-error" : undefined}
                   />
                   {errors.photo && (
-                    <div className="error">{errors.photo}</div>
+                    <div className="error" id="photo-error">{errors.photo}</div>
                   )}
                 </div>
 
@@ -609,7 +642,7 @@
                     <img
                       className="profile-photo"
                       src={submittedProfile.photo}
-                      alt="Student profile"
+                      alt={`Profile photo for ${submittedProfile.name}`}
                     />
                   ) : (
                     <div className="placeholder-photo">👤</div>

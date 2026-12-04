@@ -23,11 +23,16 @@ export default function About() {
       </header>
 
       <section className="about-profile" aria-labelledby="about-story">
-        <div className="profile-art" role="img" aria-label="VP monogram illustration">
-          <span className="profile-art__orbit" />
-          <span className="profile-art__initials">VP</span>
-          <span className="profile-art__caption">COMPUTER SCIENCE · GACHON</span>
-        </div>
+        <figure className="profile-art">
+          <img
+            className="about-photo"
+            src={`${import.meta.env.BASE_URL}images/vision-sunset.jpg`}
+            alt="Vision looking out over a city skyline at sunset."
+          />
+          <figcaption className="profile-art__caption">
+            A quiet moment beneath the evening sky
+          </figcaption>
+        </figure>
         <div className="about-copy">
           <p className="eyebrow">My story</p>
           <h2 id="about-story">Making ideas tangible.</h2>

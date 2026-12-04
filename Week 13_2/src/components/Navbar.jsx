@@ -5,6 +5,7 @@ const navigation = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/contact', label: 'Contact' },
+  { to: '/practice', label: 'Router practice' },
 ];
 
 export default function Navbar() {

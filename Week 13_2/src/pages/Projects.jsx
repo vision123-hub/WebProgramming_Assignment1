@@ -1,15 +1,26 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { projects, technologies } from '../data.js';
 
 export default function Projects() {
-  const [selectedTechnology, setSelectedTechnology] = useState('All');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedTechnology = searchParams.get('tech') || 'All';
   const visibleProjects =
     selectedTechnology === 'All'
       ? projects
       : projects.filter((project) =>
           project.technologies.includes(selectedTechnology),
         );
+
+  function selectTechnology(technology) {
+    const nextSearchParams = new URLSearchParams(searchParams);
+    if (technology === 'All') {
+      nextSearchParams.delete('tech');
+    } else {
+      nextSearchParams.set('tech', technology);
+    }
+    setSearchParams(nextSearchParams);
+  }
 
   return (
     <div className="content-page projects-page">
@@ -32,7 +43,7 @@ export default function Projects() {
               className={`filter-button${selectedTechnology === 'All' ? ' is-selected' : ''}`}
               type="button"
               aria-pressed={selectedTechnology === 'All'}
-              onClick={() => setSelectedTechnology('All')}
+              onClick={() => selectTechnology('All')}
             >
               All projects
             </button>
@@ -42,7 +53,7 @@ export default function Projects() {
                 type="button"
                 aria-pressed={selectedTechnology === technology}
                 key={technology}
-                onClick={() => setSelectedTechnology(technology)}
+                onClick={() => selectTechnology(technology)}
               >
                 {technology}
               </button>
@@ -53,9 +64,15 @@ export default function Projects() {
           </p>
         </div>
         <div className="projects-grid">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          {visibleProjects.length > 0 ? (
+            visibleProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))
+          ) : (
+            <p className="empty-projects" role="status">
+              No projects use “{selectedTechnology}” yet.
+            </p>
+          )}
         </div>
       </section>
     </div>

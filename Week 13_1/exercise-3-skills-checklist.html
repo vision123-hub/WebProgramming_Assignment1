@@ -151,23 +151,30 @@
             ];
 
             const [selectedSkills, setSelectedSkills] = useState([]);
+            const [showLimitWarning, setShowLimitWarning] = useState(false);
 
             function handleSkillChange(event) {
-                const skill = event.target.value;
+                const { checked, value } = event.target;
 
-                if (event.target.checked) {
-                    setSelectedSkills([...selectedSkills, skill]);
+                if (checked && selectedSkills.length >= 3) {
+                    setShowLimitWarning(true);
+                    return;
+                }
+
+                if (checked) {
+                    setSelectedSkills(previous => [...previous, value]);
                 } else {
                     setSelectedSkills(
-                        selectedSkills.filter(item => item !== skill)
+                        previous => previous.filter(item => item !== value)
                     );
                 }
-            }
 
-            const isLimitExceeded = selectedSkills.length > 3;
+                setShowLimitWarning(false);
+            }
 
             function handleReset() {
                 setSelectedSkills([]);
+                setShowLimitWarning(false);
             }
 
             return (
@@ -197,13 +204,13 @@
                         ))}
                     </div>
 
-                    {isLimitExceeded && (
+                    {showLimitWarning && (
                         <div className="warning" role="alert">
                             Please select at most 3 skills.
                         </div>
                     )}
 
-                    {!isLimitExceeded && selectedSkills.length > 0 && (
+                    {!showLimitWarning && selectedSkills.length > 0 && (
                         <div className="success">
                             You have selected {selectedSkills.length} skill(s).
                         </div>
