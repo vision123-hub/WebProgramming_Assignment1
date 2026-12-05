@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { portfolioFacts } from '../data.js';
 
-export default function Footer() {
+export default function Footer({ assignmentLabel }) {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -14,7 +14,7 @@ export default function Footer() {
             <small>{portfolioFacts.role} · {portfolioFacts.university}</small>
           </span>
         </Link>
-        <p>Learning by making, one project at a time.</p>
+        <p>{assignmentLabel}</p>
         <a href={portfolioFacts.repositoryUrl} target="_blank" rel="noreferrer">
           Coursework on GitHub <span aria-hidden="true">↗</span>
         </a>

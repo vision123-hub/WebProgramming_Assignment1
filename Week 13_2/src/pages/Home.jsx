@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { portfolioFacts, projects, technologies } from '../data.js';
+import { assignmentPath } from '../routePath.js';
 
 const statistics = [
   {
@@ -19,7 +20,7 @@ const statistics = [
   },
 ];
 
-export default function Home() {
+export default function Home({ basePath = '' }) {
   return (
     <div className="home-page">
       <section className="hero-panel" aria-labelledby="home-title">
@@ -39,10 +40,10 @@ export default function Home() {
             This is a collection of things I&apos;ve been learning by building.
           </p>
           <div className="button-row">
-            <Link className="button button--primary" to="/projects">
+            <Link className="button button--primary" to={assignmentPath(basePath, 'projects')}>
               Explore my projects <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="button button--quiet" to="/about">
+            <Link className="button button--quiet" to={assignmentPath(basePath, 'about')}>
               A little about me
             </Link>
           </div>
@@ -92,7 +93,7 @@ export default function Home() {
             to JavaScript interactions, web APIs, forms, and accessibility.
             Each project is a chance to learn a tool and make something useful.
           </p>
-          <Link className="text-link" to="/about">
+          <Link className="text-link" to={assignmentPath(basePath, 'about')}>
             More about my journey <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -104,14 +105,14 @@ export default function Home() {
             <p className="eyebrow">Selected coursework</p>
             <h2 id="featured-title">Made along the way</h2>
           </div>
-          <Link className="text-link" to="/projects">
+          <Link className="text-link" to={assignmentPath(basePath, 'projects')}>
             All projects <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="featured-grid">
           {projects.slice(0, 3).map((project) => (
             <article className="featured-tile" key={project.id}>
-              <Link to={`/projects/${project.id}`} className="featured-tile__image">
+              <Link to={assignmentPath(basePath, `projects/${project.id}`)} className="featured-tile__image">
                 <img
                   src={`${import.meta.env.BASE_URL}${project.image}`}
                   alt={project.imageAlt}
@@ -119,7 +120,7 @@ export default function Home() {
                 />
               </Link>
               <p className="eyebrow">{project.category}</p>
-              <h3><Link to={`/projects/${project.id}`}>{project.title}</Link></h3>
+              <h3><Link to={assignmentPath(basePath, `projects/${project.id}`)}>{project.title}</Link></h3>
               <p>{project.summary}</p>
             </article>
           ))}

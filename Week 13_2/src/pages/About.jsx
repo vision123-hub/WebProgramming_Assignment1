@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { portfolioFacts } from '../data.js';
+import { assignmentPath } from '../routePath.js';
 
 const skills = [
   { name: 'HTML', detail: 'Semantic structure and accessible forms' },
@@ -10,7 +11,7 @@ const skills = [
   { name: 'Accessibility', detail: 'Inclusive, usable experiences' },
 ];
 
-export default function About() {
+export default function About({ basePath = '' }) {
   return (
     <div className="content-page about-page">
       <header className="page-heading">
@@ -81,7 +82,7 @@ export default function About() {
 
       <div className="page-cta">
         <p>Want to see what I&apos;ve been working on?</p>
-        <Link className="button button--primary" to="/projects">
+        <Link className="button button--primary" to={assignmentPath(basePath, 'projects')}>
           Browse projects <span aria-hidden="true">↗</span>
         </Link>
       </div>

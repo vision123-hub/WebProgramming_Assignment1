@@ -1,7 +1,8 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { projects } from '../data.js';
+import { assignmentPath } from '../routePath.js';
 
-export default function ProjectDetail() {
+export default function ProjectDetail({ basePath = '' }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const project = projects.find((item) => item.id === id);
@@ -16,7 +17,7 @@ export default function ProjectDetail() {
           <button className="button button--quiet" type="button" onClick={() => navigate(-1)}>
             <span aria-hidden="true">←</span> Go back
           </button>
-          <Link className="button button--primary" to="/projects">All projects</Link>
+          <Link className="button button--primary" to={assignmentPath(basePath, 'projects')}>All projects</Link>
         </div>
       </section>
     );

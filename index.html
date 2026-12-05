@@ -266,6 +266,9 @@
             transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
         }
         .task-link:hover { transform: translateY(-2px); border-color: #bda9e8; background: #f4efff; color: #5636a1; }
+        .task-link--assignment { min-height: 84px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.25rem; text-align: left; }
+        .task-link__title { color: #43365b; font-weight: 750; }
+        .task-link__description { color: #756d83; font-size: 0.72rem; font-weight: 400; line-height: 1.45; }
         .week-seven, .week-nine { margin-top: 1rem; }
         .week-seven .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
         .assignment-section { margin-top: 1rem; padding: clamp(1.2rem, 3vw, 1.7rem); }
@@ -615,10 +618,17 @@
             </div>
         </section>
 
-        <section class="week-card week-nine" aria-labelledby="week-thirteen-two-heading">
+        <section class="week-card week-nine week-thirteen-two" aria-labelledby="week-thirteen-two-heading">
             <h3 id="week-thirteen-two-heading">Week 13_2 — React Router Portfolio</h3>
             <div class="tasks">
-                <a class="task-link" href="Week%2013_2/">Open React Router Portfolio</a>
+                <a class="task-link task-link--assignment" href="Week%2013_2/code-challenge/">
+                    <span class="task-link__title">Slide 28 — Code Challenge</span>
+                    <span class="task-link__description">Build a four-page routed portfolio with project details.</span>
+                </a>
+                <a class="task-link task-link--assignment" href="Week%2013_2/homework/">
+                    <span class="task-link__title">Slide 39 — Homework</span>
+                    <span class="task-link__description">Connect the portfolio to Router with project data and Contact.</span>
+                </a>
             </div>
         </section>
 

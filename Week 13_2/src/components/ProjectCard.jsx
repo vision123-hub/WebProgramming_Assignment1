@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import { assignmentPath } from '../routePath.js';
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, basePath = '' }) {
   return (
     <article className="project-card">
       <Link
         className="project-card__image-link"
-        to={`/projects/${project.id}`}
+        to={assignmentPath(basePath, `projects/${project.id}`)}
         aria-label={`View ${project.title} project details`}
       >
         <img
@@ -20,7 +21,7 @@ export default function ProjectCard({ project }) {
       <div className="project-card__body">
         <p className="eyebrow">{project.category}</p>
         <h2>
-          <Link to={`/projects/${project.id}`}>{project.title}</Link>
+          <Link to={assignmentPath(basePath, `projects/${project.id}`)}>{project.title}</Link>
         </h2>
         <p className="project-card__summary">{project.summary}</p>
         <ul className="tag-list" aria-label="Technologies">
@@ -30,7 +31,7 @@ export default function ProjectCard({ project }) {
             </li>
           ))}
         </ul>
-        <Link className="text-link" to={`/projects/${project.id}`}>
+        <Link className="text-link" to={assignmentPath(basePath, `projects/${project.id}`)}>
           Explore project <span aria-hidden="true">↗</span>
         </Link>
       </div>

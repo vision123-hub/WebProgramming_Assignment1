@@ -1,13 +1,37 @@
-# Week 13_2 — React Router Portfolio
+# Week 13_2 — React Router Assignments
 
-A separate React portfolio assignment using React Router v6, reusable
-components, controlled form state, and a project list with technology filters.
+This folder contains the two Week 13 tasks shown in the original React Router
+lecture: Slide 28's Code Challenge and Slide 39's Homework. The app landing page
+keeps them separate and links to each route group.
+
+The published `code-challenge/` and `homework/` folders contain separate app
+entry pages, so both assignments can be opened directly on GitHub Pages.
+
+## Slide 28 — Code Challenge: 4-Page Portfolio App
+
+Open `/code-challenge/` for the Home, About, Projects, and project-detail
+routes. This task uses a shared navigation/footer layout, active `NavLink`
+styling, a technology filter, `useParams`, `useNavigate(-1)`, and a custom 404.
+It does not include the Homework Contact page.
+
+## Slide 39 — Homework: Connect Portfolio to React Router
+
+Open `/homework/` for the portfolio Home, About, Projects, project-detail, and
+Contact routes. It uses the project records in `src/data.js`, a shared
+navigation/footer layout, and a controlled Contact form that logs a valid
+submission in the browser console.
+
+## Source checked
+
+The requirements above were read from slides 28 and 39 in
+`~/Downloads/WebPro_Week13_Fri_ReactRouter_v2.pdf` (44 slides). Other lecture
+demonstrations and practice pages are not treated as assignments here.
 
 ## Run locally
 
 ```bash
 npm install
-npm start
+npm run start
 ```
 
 ## Build for GitHub Pages
@@ -26,6 +50,3 @@ repository. The About page reuses the sunset photograph from the separate
 personal portfolio repository. No verified years-coding value was present, so
 the years statistic is shown as unspecified rather than inventing personal
 information.
-
-The referenced lecture PDF was not present in the repository during
-implementation; the provided assignment requirements were used.

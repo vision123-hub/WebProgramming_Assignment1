@@ -1,14 +1,27 @@
 import { NavLink } from 'react-router-dom';
+import { assignmentPath } from '../routePath.js';
 
-const navigation = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/contact', label: 'Contact' },
-  { to: '/practice', label: 'Router practice' },
-];
+export default function Navbar({
+  basePath = '',
+  assignmentLabel,
+  includeContact = false,
+}) {
+  const navigation = basePath
+    ? [
+        { to: assignmentPath(basePath), label: 'Home', end: true },
+        { to: assignmentPath(basePath, 'about'), label: 'About' },
+        { to: assignmentPath(basePath, 'projects'), label: 'Projects' },
+        ...(includeContact
+          ? [{ to: assignmentPath(basePath, 'contact'), label: 'Contact' }]
+          : []),
+        { to: '/', label: 'Assignments', end: true },
+      ]
+    : [
+        { to: '/', label: 'Assignments', end: true },
+        { to: '/code-challenge/', label: 'Code Challenge' },
+        { to: '/homework/', label: 'Homework' },
+      ];
 
-export default function Navbar() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
@@ -16,7 +29,10 @@ export default function Navbar() {
           <span className="brand__monogram" aria-hidden="true">
             VP
           </span>
-          <span className="brand__name">Vision Parajuli</span>
+          <span className="brand__text">
+            <span className="brand__name">Vision Parajuli</span>
+            <span className="brand__assignment">{assignmentLabel}</span>
+          </span>
         </NavLink>
         <nav className="primary-nav" aria-label="Main navigation">
           {navigation.map(({ to, label, end }) => (

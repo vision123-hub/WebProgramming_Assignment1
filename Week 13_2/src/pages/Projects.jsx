@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { projects, technologies } from '../data.js';
 
-export default function Projects() {
+export default function Projects({ basePath = '' }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedTechnology = searchParams.get('tech') || 'All';
   const visibleProjects =
@@ -66,7 +66,11 @@ export default function Projects() {
         <div className="projects-grid">
           {visibleProjects.length > 0 ? (
             visibleProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                basePath={basePath}
+              />
             ))
           ) : (
             <p className="empty-projects" role="status">
