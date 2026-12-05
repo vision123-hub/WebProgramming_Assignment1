@@ -1,10 +1,9 @@
-import { useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
 import ProjectCard from '../components/ProjectCard.jsx';
 import { projects, technologies } from '../data.js';
 
 export default function Projects({ basePath = '' }) {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const selectedTechnology = searchParams.get('tech') || 'All';
+  const [selectedTechnology, setSelectedTechnology] = useState('All');
   const visibleProjects =
     selectedTechnology === 'All'
       ? projects
@@ -13,13 +12,7 @@ export default function Projects({ basePath = '' }) {
         );
 
   function selectTechnology(technology) {
-    const nextSearchParams = new URLSearchParams(searchParams);
-    if (technology === 'All') {
-      nextSearchParams.delete('tech');
-    } else {
-      nextSearchParams.set('tech', technology);
-    }
-    setSearchParams(nextSearchParams);
+    setSelectedTechnology(technology);
   }
 
   return (

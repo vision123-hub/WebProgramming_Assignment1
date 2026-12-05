@@ -11,7 +11,8 @@ entry pages, so both assignments can be opened directly on GitHub Pages.
 
 Open `/code-challenge/` for the Home, About, Projects, and project-detail
 routes. This task uses a shared navigation/footer layout, active `NavLink`
-styling, a technology filter, `useParams`, `useNavigate(-1)`, and a custom 404.
+styling, a technology filter built with `useState` and `.filter()`, `useParams`,
+`useNavigate(-1)`, and a custom 404.
 It does not include the Homework Contact page.
 
 ## Slide 39 — Homework: Connect Portfolio to React Router
