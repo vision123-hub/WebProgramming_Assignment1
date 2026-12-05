@@ -305,7 +305,7 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState } = React;
+    const { useEffect, useState } = React;
 
     function StudentProfileEditor() {
       const [name, setName] = useState("");
@@ -321,12 +321,21 @@
       const [submittedProfile, setSubmittedProfile] = useState(null);
       const [success, setSuccess] = useState("");
 
+      useEffect(() => {
+        return () => {
+          if (photo) URL.revokeObjectURL(photo);
+        };
+      }, [photo]);
+
       function handlePhotoChange(event) {
         const file = event.target.files[0];
 
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
+          setPhoto("");
+          setSubmittedProfile(null);
+          setSuccess("");
           setErrors((previous) => ({
             ...previous,
             photo: "Please select a valid image file."
@@ -335,16 +344,8 @@
           return;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
-          setErrors((previous) => ({
-            ...previous,
-            photo: "Image size must be 5 MB or less."
-          }));
-          event.target.value = "";
-          return;
-        }
-
         setPhoto(URL.createObjectURL(file));
+        setSubmittedProfile(null);
         setErrors((previous) => ({
           ...previous,
           photo: ""
@@ -371,6 +372,7 @@
 
         setSkills((previous) => [...previous, newSkill]);
         setSkillInput("");
+        setSubmittedProfile(null);
         setErrors((previous) => ({
           ...previous,
           skills: ""
@@ -382,6 +384,7 @@
         setSkills((previous) =>
           previous.filter((skill) => skill !== skillToRemove)
         );
+        setSubmittedProfile(null);
         setSuccess("");
       }
 
@@ -459,6 +462,7 @@
                     value={name}
                     onChange={(event) => {
                       setName(event.target.value);
+                      setSubmittedProfile(null);
                       setSuccess("");
                     }}
                     aria-invalid={Boolean(errors.name)}
@@ -481,6 +485,7 @@
                     value={studentId}
                     onChange={(event) => {
                       setStudentId(event.target.value);
+                      setSubmittedProfile(null);
                       setSuccess("");
                     }}
                     aria-invalid={Boolean(errors.studentId)}
@@ -499,6 +504,7 @@
                     value={major}
                     onChange={(event) => {
                       setMajor(event.target.value);
+                      setSubmittedProfile(null);
                       setSuccess("");
                     }}
                     aria-invalid={Boolean(errors.major)}
@@ -529,6 +535,7 @@
                           checked={year === String(number)}
                           onChange={(event) => {
                             setYear(event.target.value);
+                            setSubmittedProfile(null);
                             setSuccess("");
                           }}
                           required={number === 1}
@@ -552,13 +559,18 @@
                     value={bio}
                     onChange={(event) => {
                       setBio(event.target.value);
+                      setSubmittedProfile(null);
                       setSuccess("");
                     }}
                     aria-invalid={Boolean(errors.bio)}
                     aria-describedby={errors.bio ? "bio-error" : undefined}
                   />
-                  <div className="character-count">
-                    {bio.length}/199 characters
+                  <div
+                    className="character-count"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >
+                    {bio.length} / 200 characters
                   </div>
                   {errors.bio && (
                     <div className="error" id="bio-error">{errors.bio}</div>
@@ -566,7 +578,7 @@
                 </div>
 
                 <div className="field">
-                  <label htmlFor="photo">Profile Photo</label>
+                  <label htmlFor="photo">Profile Photo *</label>
                   <input
                     id="photo"
                     type="file"
@@ -591,6 +603,9 @@
                       placeholder="Enter a skill"
                       value={skillInput}
                       onChange={(event) => setSkillInput(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") addSkill(event);
+                      }}
                     />
 
                     <button

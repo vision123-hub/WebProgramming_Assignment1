@@ -69,13 +69,15 @@
         }
 
         /* Invalid field styling */
-        input:invalid:not(:placeholder-shown) {
+        input:invalid:not(:placeholder-shown),
+        select:invalid {
             border-color: #d9534f;
             background-color: #fff7f7;
         }
 
         /* Valid field styling */
-        input:valid:not(:placeholder-shown) {
+        input:valid:not(:placeholder-shown),
+        select:valid {
             border-color: #4caf50;
             background-color: #f6fff7;
         }

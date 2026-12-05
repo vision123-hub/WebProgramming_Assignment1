@@ -51,6 +51,10 @@
             margin-bottom: 8px;
         }
 
+        .required-indicator {
+            color: #b42318;
+        }
+
         input,
         select,
         textarea {
@@ -87,6 +91,10 @@
             color: #c0392b;
             font-size: 14px;
             margin-top: 5px;
+        }
+
+        .error:empty {
+            display: none;
         }
 
         button {
@@ -166,7 +174,10 @@
             ></div>
 
             <div class="form-group">
-                <label for="fullName">Full Name</label>
+                <label for="fullName">
+                    Full Name
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
 
                 <input
                     type="text"
@@ -174,6 +185,7 @@
                     name="fullName"
                     autocomplete="name"
                     aria-describedby="nameHint nameError"
+                    aria-required="true"
                     required
                 >
 
@@ -185,7 +197,10 @@
             </div>
 
             <div class="form-group">
-                <label for="email">Email Address</label>
+                <label for="email">
+                    Email Address
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
 
                 <input
                     type="email"
@@ -193,6 +208,7 @@
                     name="email"
                     autocomplete="email"
                     aria-describedby="emailHint emailError"
+                    aria-required="true"
                     required
                 >
 
@@ -204,7 +220,10 @@
             </div>
 
             <div class="form-group">
-                <label for="studentId">Student ID</label>
+                <label for="studentId">
+                    Student ID
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </label>
 
                 <input
                     type="text"
@@ -214,6 +233,7 @@
                     pattern="[0-9]{10}"
                     maxlength="10"
                     aria-describedby="idHint idError"
+                    aria-required="true"
                     required
                 >
 
@@ -224,28 +244,61 @@
                 <span id="idError" class="error"></span>
             </div>
 
-            <fieldset class="form-group">
-                <legend>Year of Study</legend>
+            <fieldset
+                class="form-group"
+                aria-describedby="yearError"
+            >
+                <legend>
+                    Year of Study
+                    <span class="required-indicator" aria-hidden="true">*</span>
+                </legend>
 
                 <div class="radio-option">
-                    <input type="radio" id="year1" name="year" value="1" required>
+                    <input
+                        type="radio"
+                        id="year1"
+                        name="year"
+                        value="1"
+                        aria-required="true"
+                        required
+                    >
                     <label for="year1">First Year</label>
                 </div>
 
                 <div class="radio-option">
-                    <input type="radio" id="year2" name="year" value="2">
+                    <input
+                        type="radio"
+                        id="year2"
+                        name="year"
+                        value="2"
+                        aria-required="true"
+                    >
                     <label for="year2">Second Year</label>
                 </div>
 
                 <div class="radio-option">
-                    <input type="radio" id="year3" name="year" value="3">
+                    <input
+                        type="radio"
+                        id="year3"
+                        name="year"
+                        value="3"
+                        aria-required="true"
+                    >
                     <label for="year3">Third Year</label>
                 </div>
 
                 <div class="radio-option">
-                    <input type="radio" id="year4" name="year" value="4">
+                    <input
+                        type="radio"
+                        id="year4"
+                        name="year"
+                        value="4"
+                        aria-required="true"
+                    >
                     <label for="year4">Fourth Year</label>
                 </div>
+
+                <p id="yearError" class="error"></p>
             </fieldset>
 
             <div class="form-group">
@@ -317,12 +370,23 @@
             const selectedYear = form.querySelector(
                 'input[name="year"]:checked'
             );
+            const yearError = document.getElementById("yearError");
+            const yearRadios = form.querySelectorAll('input[name="year"]');
 
             if (!selectedYear) {
+                yearRadios.forEach(function(radio) {
+                    radio.setAttribute("aria-invalid", "true");
+                });
+                yearError.textContent = "Please select your year of study.";
                 errors.push({
                     id: "year1",
                     message: "Please select your year of study."
                 });
+            } else {
+                yearRadios.forEach(function(radio) {
+                    radio.removeAttribute("aria-invalid");
+                });
+                yearError.textContent = "";
             }
 
             if (errors.length > 0) {
@@ -352,6 +416,10 @@
             fields.forEach(function(field) {
                 document.getElementById(field.errorId).textContent = "";
                 document.getElementById(field.id).removeAttribute("aria-invalid");
+            });
+            yearError.textContent = "";
+            yearRadios.forEach(function(radio) {
+                radio.removeAttribute("aria-invalid");
             });
         });
     </script>
