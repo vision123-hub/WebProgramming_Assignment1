@@ -6,15 +6,19 @@ const reposUrl =
   'https://api.github.com/users/vision123-hub/repos?sort=updated&per_page=100';
 
 export default function Projects() {
-  const { data: repos, loading, error } = useFetch(reposUrl);
+  const { data: repos, loading, error, refresh } = useFetch(reposUrl);
   const [filter, setFilter] = useState('All');
-  const languages = repos
-    ? ['All', ...new Set(repos.map((repo) => repo.language).filter(Boolean))]
+  const repositoryList = Array.isArray(repos)
+    ? repos.filter((repo) => repo && typeof repo.name === 'string')
+    : [];
+  const invalidResponse = repos !== null && !Array.isArray(repos);
+  const languages = repositoryList.length > 0
+    ? ['All', ...new Set(repositoryList.map((repo) => repo.language).filter(Boolean))]
     : ['All'];
   const visibleRepos =
-    repos && filter === 'All'
-      ? repos
-      : repos?.filter((repo) => repo.language === filter) || [];
+    filter === 'All'
+      ? repositoryList
+      : repositoryList.filter((repo) => repo.language === filter);
 
   return (
     <section className="content-page">
@@ -37,13 +41,25 @@ export default function Projects() {
       {error && (
         <div className="message error" role="alert">
           <p>{error}</p>
-          <button type="button" onClick={() => setFilter('All')}>Reset filter</button>
+          <button className="button" type="button" onClick={refresh}>Try again</button>
+        </div>
+      )}
+      {invalidResponse && !error && (
+        <div className="message error" role="alert">
+          <p>GitHub returned an unexpected repository list.</p>
+          <button className="button" type="button" onClick={refresh}>Try again</button>
         </div>
       )}
       {!loading && !error && visibleRepos.length === 0 && (
         <p className="message" role="status">
-          No repositories match this language.{' '}
-          <button type="button" onClick={() => setFilter('All')}>Reset filter</button>
+          {repositoryList.length === 0
+            ? 'No public repositories were returned.'
+            : 'No repositories match this language. '}
+          {filter !== 'All' && repositoryList.length > 0 && (
+            <button className="button" type="button" onClick={() => setFilter('All')}>
+              Show all repositories
+            </button>
+          )}
         </p>
       )}
       <div className="repo-grid">

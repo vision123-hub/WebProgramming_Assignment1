@@ -317,6 +317,193 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
+        :root {
+            --page: #f0eadf;
+            --surface: #fffdf8;
+            --surface-raised: #f7f1e7;
+            --text: #282520;
+            --muted: #6e675d;
+            --line: #d8cfc0;
+            --blue: #a75950;
+            --violet: #9c5149;
+        }
+        body {
+            background:
+                radial-gradient(ellipse at 86% 9%, rgba(201, 160, 143, 0.16), transparent 34%),
+                repeating-linear-gradient(0deg, rgba(89, 72, 53, 0.018) 0, rgba(89, 72, 53, 0.018) 1px, transparent 1px, transparent 5px),
+                var(--page);
+            color: var(--text);
+        }
+        .site-header {
+            min-height: 0;
+            border-bottom-color: #d1c5b4;
+            background: linear-gradient(115deg, #f8f3e9, #eee5d7);
+        }
+        .site-header::before {
+            background-image: linear-gradient(rgba(82, 68, 51, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(82, 68, 51, 0.035) 1px, transparent 1px);
+            background-size: 46px 46px;
+        }
+        .brand-mark { border-color: #bca89a; border-radius: 50%; background: #e6d9cd; color: #493c35; }
+        .site-nav a { color: #5f574e; }
+        .site-nav a:hover { color: #9c5149; }
+        .site-nav a.portfolio-link { border-color: #cbb8a6; border-radius: 2px; color: #67483e; }
+        .site-nav a.portfolio-link:hover { border-color: #a76b5e; background: #f4e9dc; color: #67483e; }
+        .hero {
+            min-height: 650px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+            padding-block: 4.5rem 5.5rem;
+        }
+        .hero h1 {
+            max-width: 700px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(3.3rem, 6.4vw, 6rem);
+            font-weight: 500;
+            letter-spacing: -0.07em;
+            line-height: 1.02;
+        }
+        .hero-title-label {
+            display: inline-block;
+            margin-bottom: 0.3em;
+            padding: 0.12em 0.32em;
+            border: 1px solid #6f5a4d;
+            color: #59473c;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            font-size: 0.28em;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            transform: rotate(-3deg);
+        }
+        .hero-name { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em; margin-top: 0; }
+        .hero-name span {
+            display: block;
+            width: fit-content;
+            padding: 0 0.12em 0.04em;
+            border: 1.5px solid #282520;
+            background: rgba(255, 253, 248, 0.52);
+            color: #282520;
+            font-size: 0.76em;
+            line-height: 1.05;
+            transform: rotate(-1.6deg);
+        }
+        .hero-name .hero-surname { margin-left: 0.32em; transform: rotate(1.2deg); }
+        .eyebrow { color: #8e5148; }
+        .hero .eyebrow { max-width: 28rem; margin-top: 1.2rem; font-size: 0.9rem; }
+        .hero-copy { color: #5f574e; }
+        .button {
+            border-color: #cbb8a6;
+            border-radius: 2px;
+            background: #fffaf1;
+            color: #493c35;
+        }
+        .button:hover { border-color: #a76b5e; background: #fffdf8; }
+        .button-primary { border-color: #70463e; background: #70463e; box-shadow: 4px 4px 0 rgba(112, 70, 62, 0.14); color: #fffaf1; }
+        .button-primary:hover { background: #805247; }
+        .hero-photo-card {
+            position: relative;
+            margin: 0;
+            padding: 0.75rem 0.75rem 1rem;
+            border: 1px solid #cbbda9;
+            background: #fffdf8;
+            box-shadow: 12px 14px 0 rgba(127, 97, 75, 0.12);
+            transform: rotate(2deg);
+        }
+        .hero-photo-card::before {
+            position: absolute;
+            z-index: 1;
+            top: -0.8rem;
+            left: 43%;
+            width: 5.5rem;
+            height: 1.8rem;
+            background: rgba(201, 160, 143, 0.58);
+            content: "";
+            transform: rotate(-5deg);
+        }
+        .hero-photo-card img { width: 100%; max-height: 480px; aspect-ratio: 0.86; object-fit: cover; filter: grayscale(22%) sepia(10%); }
+        .hero-photo-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 0.2rem 0; color: #6e675d; font-family: Georgia, serif; font-size: 0.78rem; font-style: italic; }
+        main { padding-block: 5rem 6rem; }
+        .section { margin-bottom: 6rem; }
+        .section-kicker { color: #8e5148; }
+        .section-kicker::after { display: inline-block; width: 2rem; margin-left: 0.55rem; border-bottom: 1px solid #a75950; content: ""; transform: rotate(-4deg); }
+        .section-heading h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+        .about-card, .week-card, .assignment-section, .project-card, .skill-card {
+            border-color: #d8cfc0;
+            border-radius: 2px;
+            background: rgba(255, 253, 248, 0.9);
+            box-shadow: 5px 7px 0 rgba(90, 73, 54, 0.07);
+        }
+        .about-card { position: relative; }
+        .about-card::after {
+            position: absolute;
+            top: -0.6rem;
+            right: 2rem;
+            width: 3.8rem;
+            height: 1.2rem;
+            background: rgba(198, 180, 151, 0.45);
+            content: "";
+            transform: rotate(4deg);
+        }
+        .about-card p { color: #5f574e; }
+        .skill-card { border-top: 3px solid #b67a6e; }
+        .skill-card span { color: #6e675d; }
+        .project-card {
+            min-height: 245px;
+            border-width: 1px;
+            padding: 1.55rem;
+            box-shadow: 5px 7px 0 rgba(90, 73, 54, 0.075);
+        }
+        .project-card--featured {
+            border-color: #bca89a;
+            background: linear-gradient(135deg, #fffdf8, #efe3d8);
+        }
+        .project-card:hover { border-color: #a76b5e; background: #fffdf8; }
+        .project-number {
+            display: inline-block;
+            padding: 0.24rem 0.45rem;
+            border: 1px solid #9a6b60;
+            color: #744d45;
+            letter-spacing: 0.1em;
+            transform: rotate(-1deg);
+        }
+        .project-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
+        .project-card p { color: #6e675d; }
+        .project-arrow, .project-card__action { color: #804a43; }
+        .project-card__action { border-color: #cbb8a6; border-radius: 2px; }
+        .project-card__action:hover { border-color: #a76b5e; background: #f4e9dc; }
+        .project-card__action--primary { background: #70463e; color: #fffaf1; }
+        .weeks { gap: 1rem; }
+        .week-card { padding: clamp(1.25rem, 3vw, 1.8rem); }
+        .week-card h3, .week-nine h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+        .task-link { border-color: #e1d7c8; border-radius: 2px; background: #fffcf6; color: #5f574e; }
+        .task-link:hover { border-color: #b67a6e; background: #f4e9dc; color: #593c37; }
+        .task-link__title { color: #493c35; }
+        .task-link__description { color: #71685e; }
+        .coursework-item { border-color: #d8cfc0; }
+        .coursework-item a { color: #804a43; }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-color: #d1c5b4;
+            color: #6e675d;
+            text-align: left;
+        }
+        footer p { margin: 0; }
+        footer a { color: #804a43; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+        @media (max-width: 760px) {
+            .hero { grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem 5rem; }
+            .hero-photo-card { width: min(100%, 480px); margin-inline: auto; }
+            .hero-photo-card img { max-height: 440px; aspect-ratio: 1; }
+        }
+        @media (max-width: 520px) {
+            .nav-wrap { align-items: flex-start; }
+            .site-nav { justify-content: flex-start; gap: 0.8rem; }
+            .site-nav a { font-size: 0.72rem; }
+            .hero h1 { font-size: clamp(3.1rem, 14vw, 4.5rem); }
+            .hero-photo-card { transform: rotate(1deg); }
+            .project-card, .project-card--featured { min-height: 210px; }
+            footer { align-items: flex-start; flex-direction: column; }
+        }
     </style>
 </head>
 
@@ -333,40 +520,25 @@
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
-                <a href="#assignments">Assignments</a>
-                <a href="#projects">Projects</a>
-                <a href="#coursework-highlights">Coursework</a>
-                <a class="portfolio-link" href="https://vision123-hub.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Personal Portfolio <span aria-hidden="true">↗</span></a>
+                <a href="#projects">My Work</a>
+                <a href="#assignments">Coursework</a>
+                <a class="portfolio-link" href="https://github.com/vision123-hub" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
         <div class="hero" id="top">
             <div class="hero-content">
-                <h1>HI, I'M <span class="hero-name"><span>VISION</span> PARAJULI.</span></h1>
+                <h1><span class="hero-title-label">HI, I'M</span><span class="hero-name"><span>VISION</span><span class="hero-surname">PARAJULI.</span></span></h1>
                 <p class="eyebrow">Computer Science Student &amp; Aspiring Software Developer</p>
                 <p class="hero-copy">I'm a Computer Science student at Gachon University, passionate about web development, programming, and building practical projects.</p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#assignments">Explore My Work <span aria-hidden="true">→</span></a>
+                    <a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
                     <a class="button" href="https://github.com/vision123-hub/WebProgramming_Assignment1" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-            <div class="editor-wrap">
-                <div class="code-editor">
-                    <div class="editor-bar" aria-hidden="true">
-                        <span class="editor-dot"></span>
-                        <span class="editor-dot"></span>
-                        <span class="editor-dot"></span>
-                        <span class="editor-file">developer.js</span>
-                    </div>
-                    <pre><code><span class="code-purple">const</span> developer = {
-  name: <span class="code-green">"Vision Parajuli"</span>,
-  university: <span class="code-green">"Gachon University"</span>,
-  major: <span class="code-green">"Computer Science"</span>,
-  skills: [<span class="code-orange">"HTML"</span>, <span class="code-orange">"CSS"</span>,
-           <span class="code-orange">"JavaScript"</span>, <span class="code-orange">"Python"</span>],
-  passion: <span class="code-green">"Building creative web experiences"</span>
-};</code></pre>
-                </div>
-            </div>
+            <figure class="hero-photo-card">
+                <img src="Week%2013_2/images/vision-sunset.jpg" alt="Vision looking out over a city skyline at sunset.">
+                <figcaption><span>Computer Science · Gachon University</span><span>Learning through practice</span></figcaption>
+            </figure>
         </div>
     </header>
 
@@ -413,11 +585,39 @@
             </div>
         </section>
 
+        <section class="section" id="projects" aria-labelledby="projects-heading">
+            <div class="section-heading intro">
+                <p class="section-kicker">Selected coursework</p>
+                <h2 id="projects-heading">MY WORK</h2>
+                <p>Three recent projects from my Web Programming course, each linked to its working assignment page.</p>
+            </div>
+            <div class="projects-grid">
+                <a class="project-card project-card--featured" href="Week%2013_2/index.html">
+                    <span class="project-number">WEEK 13_2 · REACT ROUTER</span>
+                    <h3>React Router Portfolio</h3>
+                    <p>A portfolio rebuilt as a React single-page application with shared navigation and dynamic project routes.</p>
+                    <span class="project-arrow" aria-hidden="true">Open assignment →</span>
+                </a>
+                <a class="project-card" href="Week%2014_1/index.html">
+                    <span class="project-number">WEEK 14_1 · GITHUB API</span>
+                    <h3>GitHub-Powered Portfolio</h3>
+                    <p>A live GitHub REST API portfolio with profile information, repositories, language filters, and recent commits.</p>
+                    <span class="project-arrow" aria-hidden="true">Open assignment →</span>
+                </a>
+                <a class="project-card" href="Week%2014_2/index.html">
+                    <span class="project-number">WEEK 14_2 · NODE.JS</span>
+                    <h3>Node.js Server &amp; Personal Page</h3>
+                    <p>A landing page for the built-in HTTP server and a separate personal page connected to its local endpoints.</p>
+                    <span class="project-arrow" aria-hidden="true">Open both assignments →</span>
+                </a>
+            </div>
+        </section>
+
         <section class="section assignments-section" id="assignments" aria-labelledby="assignments-heading">
             <div class="section-heading intro">
                 <p class="section-kicker">Coursework archive</p>
-                <h2 id="assignments-heading">Web Programming Assignments</h2>
-                <p>Browse the exercises and projects from each week of my Web Programming course.</p>
+                <h2 id="assignments-heading">Earlier Weekly Assignments</h2>
+                <p>Browse earlier exercises and projects from my Web Programming course.</p>
             </div>
 
         <div class="weeks">
@@ -625,42 +825,14 @@
                     <span class="task-link__title">Slide 28 — Code Challenge</span>
                     <span class="task-link__description">Build a four-page routed portfolio with project details.</span>
                 </a>
-                <a class="task-link task-link--assignment" href="Week%2013_2/index.html">
-                    <span class="task-link__title">React Router – Connect Portfolio</span>
-                    <span class="task-link__description">Rebuild the personal portfolio as a React SPA using React Router v6.</span>
-                </a>
             </div>
         </section>
 
-        <section class="week-card week-nine" aria-labelledby="week-fourteen-one-heading">
-            <h3 id="week-fourteen-one-heading">Week 14_1: GitHub-Powered Portfolio</h3>
-            <div class="tasks">
-                <a class="task-link task-link--assignment" href="Week%2014_1/index.html">
-                    <span class="task-link__title">GitHub-Powered Portfolio</span>
-                    <span class="task-link__description">A React portfolio connected to the GitHub REST API, displaying profile information, repositories and recent commits.</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="week-card week-nine" aria-labelledby="week-fourteen-two-heading">
-            <h3 id="week-fourteen-two-heading">Week 14_2: Node.js Assignments</h3>
-            <div class="tasks">
-                <a class="task-link task-link--assignment" href="Week%2014_2/index.html">
-                    <span class="task-link__title">Build a Simple Node.js Server</span>
-                    <span class="task-link__description">Node.js HTTP server with environment variables, time endpoint and JSON file endpoint.</span>
-                </a>
-                <a class="task-link task-link--assignment" href="Week%2014_2/personal-page/index.html">
-                    <span class="task-link__title">Update Personal Page with Node.js Elements</span>
-                    <span class="task-link__description">Personal portfolio connected to a Node.js backend with live server information.</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="section" id="projects" aria-labelledby="projects-heading">
+        <section class="section" id="legacy-projects" aria-labelledby="legacy-projects-heading">
             <div class="section-heading">
-                <p class="section-kicker">Selected work</p>
-                <h2 id="projects-heading">Projects</h2>
-                <p>A few highlights from the assignment archive. Open any project to explore the full work.</p>
+                <p class="section-kicker">Earlier coursework</p>
+                <h2 id="legacy-projects-heading">Project Exercises</h2>
+                <p>Explore several earlier exercises from the course archive.</p>
             </div>
             <div class="projects-grid">
                 <a class="project-card" href="week%206/api-tasks.html">
@@ -735,6 +907,7 @@
 
     <footer id="contact">
         <p>Web Programming Portfolio <span aria-hidden="true">·</span> Vision Parajuli</p>
+        <a href="https://github.com/vision123-hub" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>
     </footer>
 
 </body>

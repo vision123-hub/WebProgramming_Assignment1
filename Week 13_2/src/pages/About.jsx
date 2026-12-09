@@ -80,6 +80,27 @@ export default function About({ basePath = '' }) {
         </ul>
       </section>
 
+      <section className="learning-outlook" aria-labelledby="learning-outlook-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Learning direction</p>
+            <h2 id="learning-outlook-title">A student-focused mission</h2>
+          </div>
+        </div>
+        <div className="learning-note-grid">
+          <article className="learning-note">
+            <p className="eyebrow">My mission</p>
+            <h3>Learn by making useful things.</h3>
+            <p>Keep strengthening my programming fundamentals through practical, accessible web projects.</p>
+          </article>
+          <article className="learning-note">
+            <p className="eyebrow">My direction</p>
+            <h3>Stay curious about software.</h3>
+            <p>Continue exploring programming and web development as a Computer Science student.</p>
+          </article>
+        </div>
+      </section>
+
       <div className="page-cta">
         <p>Want to see what I&apos;ve been working on?</p>
         <Link className="button button--primary" to={assignmentPath(basePath, 'projects')}>

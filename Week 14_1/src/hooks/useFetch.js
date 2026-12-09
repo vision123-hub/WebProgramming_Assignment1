@@ -4,14 +4,18 @@ export default function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(Boolean(url));
   const [error, setError] = useState('');
+  const [requestVersion, setRequestVersion] = useState(0);
 
   useEffect(() => {
     if (!url) {
+      setData(null);
       setLoading(false);
+      setError('');
       return undefined;
     }
 
     const controller = new AbortController();
+    setData(null);
     setLoading(true);
     setError('');
 
@@ -22,11 +26,11 @@ export default function useFetch(url) {
           headers: { Accept: 'application/vnd.github+json' },
         });
         if (!response.ok) {
-          if (response.status === 403) {
+          if (response.status === 403 || response.status === 429) {
             throw new Error('GitHub API rate limit reached. Please try again later.');
           }
           if (response.status === 404) {
-            throw new Error('The requested GitHub repository could not be found.');
+            throw new Error('The requested GitHub profile or repository could not be found.');
           }
           throw new Error(`GitHub request failed (HTTP ${response.status}).`);
         }
@@ -43,7 +47,11 @@ export default function useFetch(url) {
 
     getData();
     return () => controller.abort();
-  }, [url]);
+  }, [url, requestVersion]);
 
-  return { data, loading, error };
+  function refresh() {
+    setRequestVersion((version) => version + 1);
+  }
+
+  return { data, loading, error, refresh };
 }
