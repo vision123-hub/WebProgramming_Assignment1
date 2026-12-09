@@ -68,7 +68,21 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  const filePath = path.join(publicDirectory, request.url);
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  } catch (error) {
+    sendText(response, 400, 'Bad Request');
+    return;
+  }
+  if (requestPath.startsWith('/public/')) {
+    requestPath = requestPath.slice('/public'.length);
+  }
+  const filePath = path.resolve(publicDirectory, `.${requestPath}`);
+  if (!filePath.startsWith(`${publicDirectory}${path.sep}`)) {
+    sendText(response, 404, 'Not Found');
+    return;
+  }
   fs.readFile(filePath, (error, contents) => {
     if (error) {
       sendText(response, 404, 'Not Found');
