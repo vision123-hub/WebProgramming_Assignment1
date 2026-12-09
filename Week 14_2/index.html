@@ -3,34 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Week 14_2 Node.js HTTP server assignment by Vision Parajuli." />
-    <title>Week 14_2 | Node.js Server</title>
+    <meta name="description" content="Week 14_2 Node.js assignments by Vision Parajuli." />
+    <title>Week 14_2 | Node.js Assignments</title>
     <style>
       :root { color: #292536; background: #f7f4ed; font: 16px/1.6 Arial, sans-serif; }
       * { box-sizing: border-box; }
-      body { width: min(760px, calc(100% - 32px)); margin: 4rem auto; }
-      article { padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #e6dfd7; border-radius: 12px; background: #fff; }
+      body { width: min(1000px, calc(100% - 32px)); margin: 3rem auto; }
+      main { padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #e6dfd7; border-radius: 12px; background: #fff; }
       h1 { font-family: Georgia, serif; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; }
-      h2 { margin-top: 2rem; }
-      a { color: #594079; }
+      h2 { margin: 0.3rem 0 0.8rem; font-size: 1.25rem; }
+      a { color: #594079; font-weight: 700; }
       code { padding: 0.15rem 0.35rem; border-radius: 4px; background: #f1edf6; }
-      .note { padding: 1rem; border-left: 3px solid #7657a7; background: #f7f4fb; }
+      .eyebrow { color: #7657a7; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .assignments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+      .assignment { padding: 1.4rem; border: 1px solid #e6dfd7; border-radius: 10px; background: #fcfbff; }
+      .note { margin-top: 1.3rem; padding: 1rem; border-left: 3px solid #7657a7; background: #f7f4fb; }
+      .back-link { display: inline-block; margin-top: 1.5rem; }
+      @media (max-width: 640px) { .assignments { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
-    <article>
-      <p>Week 14_2 · Assignment 1</p>
-      <h1>Build a Simple Node.js Server</h1>
-      <p>A Node.js HTTP server using the built-in <code>http</code> and <code>fs</code> modules, dotenv, a current-time endpoint, and JSON data.</p>
-      <h2>Run locally</h2>
-      <p>From the Week 14_2 folder, run <code>npm install</code> and then <code>npm start</code>. The server listens on port 3000 by default.</p>
-      <ul>
-        <li><code>http://localhost:3000/</code> — welcome message</li>
-        <li><code>http://localhost:3000/time</code> — current server time</li>
-        <li><code>http://localhost:3000/data</code> — data loaded from JSON file</li>
-      </ul>
-      <p class="note">This page is the GitHub Pages assignment description. GitHub Pages serves static files only; the Node.js endpoints require the local server to be running.</p>
-      <p><a href="personal-page/">Open the personal page assignment →</a></p>
-    </article>
+    <main>
+      <p class="eyebrow">Week 14_2 · Node.js Coursework</p>
+      <h1>Two assignments, one week.</h1>
+      <p>Explore the server lab and the personal page connected to Node.js.</p>
+      <div class="assignments">
+        <article class="assignment">
+          <p class="eyebrow">Assignment 1</p>
+          <h2>Build a Simple Node.js Server</h2>
+          <p>A built-in HTTP server with a time endpoint, environment variables, and JSON data read from a file.</p>
+          <p>GitHub Pages cannot execute Node.js. Install dependencies and run the server locally to test its routes.</p>
+          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md">Read how to run and test the server →</a>
+        </article>
+        <article class="assignment">
+          <p class="eyebrow">Assignment 2</p>
+          <h2>Update Personal Page with Node.js Elements</h2>
+          <p>A continuation of my portfolio with a live server-time and data section, loading feedback, and a refresh button.</p>
+          <p>The static page is hosted here. Its live backend demonstration requires the local Node.js server.</p>
+          <a href="personal-page/index.html">Open the personal page →</a>
+        </article>
+      </div>
+      <p class="note">For local testing, follow the README instructions. GitHub Pages hosts static files only; it does not run <code>server.js</code>.</p>
+      <a class="back-link" href="../index.html#assignments">← Back to coursework homepage</a>
+    </main>
   </body>
 </html>
