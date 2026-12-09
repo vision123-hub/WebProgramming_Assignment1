@@ -14,6 +14,7 @@ export const projects = [
     image: 'images/api-applications.png',
     imageAlt: 'Screenshot of the Week 6 API applications assignment.',
     assignmentUrl: `${courseRoot}week%206/api-tasks.html`,
+    githubUrl: repositoryUrl,
   },
   {
     id: 'book-search',
@@ -27,6 +28,7 @@ export const projects = [
     image: 'images/book-search.png',
     imageAlt: 'Screenshot of the Week 7 book-search results.',
     assignmentUrl: `${courseRoot}week%207/search.html`,
+    githubUrl: repositoryUrl,
   },
   {
     id: 'form-validation',
@@ -40,6 +42,7 @@ export const projects = [
     image: 'images/form-validation.png',
     imageAlt: 'Screenshot of the Week 8 form validation assignment.',
     assignmentUrl: `${courseRoot}week%208%20friday/registration-homework.html`,
+    githubUrl: repositoryUrl,
   },
   {
     id: 'accessibility-audit',
@@ -53,6 +56,7 @@ export const projects = [
     image: 'images/accessibility-audit.png',
     imageAlt: 'Screenshot documenting accessibility improvements from Week 9.',
     assignmentUrl: `${courseRoot}week%209/accessibility-report.html`,
+    githubUrl: repositoryUrl,
   },
   {
     id: 'performance-review',
@@ -66,6 +70,7 @@ export const projects = [
     image: 'images/performance-review.png',
     imageAlt: 'Screenshot from the Week 9 performance review.',
     assignmentUrl: `${courseRoot}week%209/updated_performance.html`,
+    githubUrl: repositoryUrl,
   },
   {
     id: 'github-pages',
@@ -79,6 +84,7 @@ export const projects = [
     image: 'images/github-pages.png',
     imageAlt: 'Screenshot of the Week 10 GitHub Pages assignment.',
     assignmentUrl: `${courseRoot}week%2010_2/github-pages.html`,
+    githubUrl: repositoryUrl,
   },
 ];
 

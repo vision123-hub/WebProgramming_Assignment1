@@ -54,6 +54,11 @@ export default function ProjectDetail({ basePath = '' }) {
           <a className="text-link" href={project.assignmentUrl} target="_blank" rel="noreferrer">
             Open the coursework <span aria-hidden="true">↗</span>
           </a>
+          {project.githubUrl && (
+            <a className="text-link" href={project.githubUrl} target="_blank" rel="noreferrer">
+              View repository <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </aside>
       </div>
     </article>
