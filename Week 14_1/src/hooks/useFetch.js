@@ -27,7 +27,22 @@ export default function useFetch(url) {
         });
         if (!response.ok) {
           if (response.status === 403 || response.status === 429) {
-            throw new Error('GitHub API rate limit reached. Please try again later.');
+            const remaining = response.headers.get('x-ratelimit-remaining');
+            const resetAt = Number(response.headers.get('x-ratelimit-reset'));
+            if (response.status === 429 || remaining === '0') {
+              const retryTime = Number.isFinite(resetAt) && resetAt > 0
+                ? new Date(resetAt * 1000).toLocaleTimeString([], {
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })
+                : '';
+              throw new Error(
+                retryTime
+                  ? `GitHub API rate limit reached. Try again at ${retryTime}.`
+                  : 'GitHub API rate limit reached. Please try again later.',
+              );
+            }
+            throw new Error('GitHub denied this request. Please try again later.');
           }
           if (response.status === 404) {
             throw new Error('The requested GitHub profile or repository could not be found.');

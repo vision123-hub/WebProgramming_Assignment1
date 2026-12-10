@@ -5,6 +5,7 @@ import About from './pages/About.jsx';
 import Projects from './pages/Projects.jsx';
 import ProjectDetail from './pages/ProjectDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Exercises from './pages/Exercises.jsx';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:name" element={<ProjectDetail />} />
+        <Route path="exercises" element={<Exercises />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

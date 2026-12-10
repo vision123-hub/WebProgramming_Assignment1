@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "exercise:1": "node exercises/1-file-reading.js",
+    "exercise:2": "node exercises/2-modules.cjs",
+    "exercise:3": "node exercises/3-list-files.js",
+    "exercise:4": "node exercises/4-read-json-safely.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7"

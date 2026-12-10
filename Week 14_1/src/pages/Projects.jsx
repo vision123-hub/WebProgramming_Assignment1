@@ -3,7 +3,8 @@ import useFetch from '../hooks/useFetch.js';
 import RepoCard from '../components/RepoCard.jsx';
 
 const reposUrl =
-  'https://api.github.com/users/vision123-hub/repos?sort=updated&per_page=100';
+  'https://api.github.com/users/vision123-hub/repos?sort=updated&per_page=10';
+const languages = ['All', 'JavaScript', 'CSS', 'Python'];
 
 export default function Projects() {
   const { data: repos, loading, error, refresh } = useFetch(reposUrl);
@@ -12,13 +13,11 @@ export default function Projects() {
     ? repos.filter((repo) => repo && typeof repo.name === 'string')
     : [];
   const invalidResponse = repos !== null && !Array.isArray(repos);
-  const languages = repositoryList.length > 0
-    ? ['All', ...new Set(repositoryList.map((repo) => repo.language).filter(Boolean))]
-    : ['All'];
+  const activeFilter = languages.includes(filter) ? filter : 'All';
   const visibleRepos =
-    filter === 'All'
+    activeFilter === 'All'
       ? repositoryList
-      : repositoryList.filter((repo) => repo.language === filter);
+      : repositoryList.filter((repo) => repo.language === activeFilter);
 
   return (
     <section className="content-page">
@@ -29,8 +28,8 @@ export default function Projects() {
           <button
             type="button"
             key={language}
-            className={filter === language ? 'selected' : ''}
-            aria-pressed={filter === language}
+            className={activeFilter === language ? 'selected' : ''}
+            aria-pressed={activeFilter === language}
             onClick={() => setFilter(language)}
           >
             {language}
@@ -55,7 +54,7 @@ export default function Projects() {
           {repositoryList.length === 0
             ? 'No public repositories were returned.'
             : 'No repositories match this language. '}
-          {filter !== 'All' && repositoryList.length > 0 && (
+          {activeFilter !== 'All' && repositoryList.length > 0 && (
             <button className="button" type="button" onClick={() => setFilter('All')}>
               Show all repositories
             </button>

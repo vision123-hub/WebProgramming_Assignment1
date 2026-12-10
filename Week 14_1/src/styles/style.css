@@ -184,6 +184,24 @@ h1, h2, h3 { line-height: 1.18; }
 .repo-card > p { min-height: 3.2em; color: var(--muted); font-size: 0.82rem; }
 .repo-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; margin: 1rem 0; color: var(--muted); font-size: 0.73rem; }
 .repo-card > a { font-size: 0.78rem; font-weight: 700; }
+.repo-topics { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.repo-topics li { padding: 0.2rem 0.5rem; border: 1px solid #e6d3d0; background: #fff8f6; color: #66595a; font-size: 0.68rem; }
+.repo-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.repo-links a { font-size: 0.78rem; font-weight: 700; }
+.exercise-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.exercise-panel { min-width: 0; padding: clamp(1.2rem, 3vw, 1.7rem); border: 1px solid var(--line); background: var(--surface); }
+.exercise-panel h2 { margin: 0.2rem 0 0.6rem; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
+.exercise-panel > p:not(.eyebrow) { color: var(--muted); }
+.exercise-panel pre { overflow-x: auto; margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--line); background: #f5f0e9; color: var(--ink); font-size: 0.78rem; line-height: 1.6; }
+.post-example { padding: 1rem; border-left: 3px solid var(--rose); background: #fff8f6; }
+.post-example h3 { margin-bottom: 0.45rem; font-family: var(--serif); font-weight: 500; }
+.post-example p { color: var(--muted); }
+.post-example__meta { margin-bottom: 0; font-size: 0.78rem; }
+.response-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.response-details div { min-width: 0; padding: 0.8rem; border: 1px solid var(--line); background: #fff8f6; }
+.response-details dt { color: var(--muted); font-size: 0.72rem; }
+.response-details dd { margin: 0.25rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.exercise-panel button:disabled { cursor: not-allowed; opacity: 0.55; }
 .about-profile {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
