@@ -565,3 +565,18 @@ h1, h2, h3 { line-height: 1.15; }
   .learning-note:nth-child(2) { transform: none; }
   .featured-tile:nth-child(2), .featured-tile:nth-child(3), .skill-item:nth-child(even) { transform: none; }
 }
+
+/* Course portfolio redesign: warm paper, wine ink, sunflower annotation. */
+:root{--paper:#faf5e9;--white:#fffaf0;--ink:#3c2627;--muted:#765f5d;--line:#d9cbb5;--purple:#a25c35;--purple-deep:#783640;--lavender:#f3e3bd;--rose:#d0a43e;--serif:'Source Serif 4',Georgia,serif}
+body{background-color:var(--paper);background-image:linear-gradient(rgba(120,54,64,.035) 1px,transparent 1px);background-size:100% 32px}
+.site-header{background:rgba(250,245,233,.94);border-color:var(--line)}
+.brand__monogram{border-radius:2px;background:#f1dfaa;color:var(--purple-deep);font-family:'Shrikhand',Georgia,serif}
+.brand__name,.home-page h1,.content-page h1,.assignment-card h2,.home-intro h2,.section-heading h2{font-family:'Source Serif 4',Georgia,serif}
+.primary-nav__link::after{background:#c69c35}.primary-nav__link:hover,.primary-nav__link.is-active{color:#783640}
+.hero-panel{border-color:#d8c5a9;border-radius:0;background:#f4ead4;box-shadow:7px 7px 0 #e8d9b9}
+.hero-panel h1{color:#783640}.hero-panel h1>span{color:#a65d36}
+.hero-art{border-color:#cdbb9d;border-radius:0;background:repeating-linear-gradient(0deg,#efe3c9 0 1px,#f7efdF 1px 7px)}
+.hero-art__monogram{color:#783640;font-family:'Shrikhand',Georgia,serif}.hero-art::before,.hero-art::after{border-radius:0;border-color:rgba(120,54,64,.2);transform:translate(-50%,-50%) rotate(45deg)}
+.button--primary{background:#783640}.button--quiet{border-color:#b99e81}.assignment-card,.project-card,.home-note{border-radius:0;box-shadow:3px 3px 0 #e6d8bd}.assignment-card:nth-child(odd){transform:translateY(5px)}
+.stats-strip,.stat{border-color:var(--line)}.stat__value,.accent{color:#a45b35}.eyebrow{color:#8e552d}.skip-link{border-radius:0}
+@media(max-width:760px){.assignment-card:nth-child(odd){transform:none}.hero-panel{box-shadow:4px 4px 0 #e8d9b9}}

@@ -22,8 +22,9 @@ button:disabled{opacity:.55;cursor:wait}
 .error{color:#b91c1c}.success{color:#166534}
 @media(max-width:600px){body{padding:14px}.panel,.card{padding:16px}}
 </style>
+  <link rel="stylesheet" href="../assets/coursework-pages.css">
 </head>
-<body>
+<body data-course-page="w6-data-stream">
 <main>
 <div class="topbar">
 <div><a href="api-tasks.html">← Week 6</a><h1>📡 Data Stream Explorer</h1></div>
@@ -144,5 +145,6 @@ autoButton.addEventListener("click", () => setAutoRefresh(!autoRefreshEnabled));
 setAutoRefresh(true);
 void loadPosts();
 </script>
+  <script src="../assets/coursework-folio.js" defer></script>
 </body>
 </html>

@@ -285,3 +285,14 @@ h1, h2, h3 { line-height: 1.18; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+/* Week 14_1: API field-notes edition, set apart from the other React work. */
+:root{--paper:#f2f3e9;--surface:#fbfcf3;--ink:#26352e;--muted:#65756b;--line:#c9d1bf;--rose:#456858;--rose-deep:#25483b;--rose-pale:#e2eadc;--serif:'DM Sans',Arial,sans-serif}
+body{background-image:linear-gradient(90deg,transparent 39px,rgba(47,86,68,.07) 40px,transparent 41px),linear-gradient(transparent 39px,rgba(47,86,68,.055) 40px,transparent 41px);background-size:40px 40px}
+.site-header{background:rgba(242,243,233,.94);border-color:var(--line)}
+.hero{border-color:#b8c5b3;border-radius:0;background:linear-gradient(118deg,#fbfcf3,#e6eddb 75%,#d8e4d2)}
+.hero h1,.content-page h1{font-family:'Lilita One','DM Sans',sans-serif;font-weight:400;letter-spacing:-.025em}
+.hero h1>span{color:#a27526}.profile-card,.repo-card,.about-card{border-radius:0;box-shadow:5px 5px 0 rgba(46,82,62,.11)}
+.profile-card img{border-radius:3px}.profile-card::before,.repo-card::before,.about-card::before{border-top-color:#e8ca75}
+.button.primary{border-color:#25483b;background:#25483b}.button.primary:hover{background:#38634d}.eyebrow{color:#456858}
+@media(max-width:720px){body{background-size:28px 28px}}

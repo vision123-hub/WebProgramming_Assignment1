@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fbfaff">
+    <meta name="theme-color" content="#f8f1de">
     <meta name="description" content="A web programming portfolio showcasing course assignments, interactive projects, and accessible web experiences.">
-    <title>Vision Parajuli | Developer Portfolio</title>
+    <title>Vision Parajuli — Web Programming Field Notes</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Lilita+One&family=Shrikhand&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -505,9 +508,10 @@
             footer { align-items: flex-start; flex-direction: column; }
         }
     </style>
+    <link rel="stylesheet" href="assets/coursework-home.css">
 </head>
 
-<body>
+<body class="portfolio-home">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -528,8 +532,8 @@
         <div class="hero" id="top">
             <div class="hero-content">
                 <h1><span class="hero-title-label">HI, I'M</span><span class="hero-name"><span>VISION</span><span class="hero-surname">PARAJULI.</span></span></h1>
-                <p class="eyebrow">Computer Science Student &amp; Aspiring Software Developer</p>
-                <p class="hero-copy">I'm a Computer Science student at Gachon University, passionate about web development, programming, and building practical projects.</p>
+                <p class="eyebrow">WEB PROGRAMMING · LEARNING BY BUILDING</p>
+                <p class="hero-copy">I’m a Computer Science student at Gachon University. This field notebook follows what I have learned by making it—from my first HTML pages to interactive JavaScript, React, APIs, and Node.js.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
                     <a class="button" href="https://github.com/vision123-hub/WebProgramming_Assignment1" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
@@ -560,11 +564,23 @@
                 <h2 id="skills-heading">Skills</h2>
             </div>
             <div class="skills-grid">
-                <article class="skill-card"><strong>HTML</strong><span>Semantic structure &amp; forms</span></article>
-                <article class="skill-card"><strong>CSS</strong><span>Responsive layouts &amp; styling</span></article>
-                <article class="skill-card"><strong>JavaScript</strong><span>Interactive behavior &amp; validation</span></article>
-                <article class="skill-card"><strong>Accessibility</strong><span>Inclusive, usable experiences</span></article>
+                <article class="skill-card"><strong>HTML &amp; CSS</strong><span>Semantic pages, responsive layouts, forms</span></article>
+                <article class="skill-card"><strong>JavaScript</strong><span>DOM events, validation, async requests</span></article>
+                <article class="skill-card"><strong>React</strong><span>Components, state, and routed pages</span></article>
+                <article class="skill-card"><strong>APIs &amp; Node.js</strong><span>Fetch, HTTP routes, JSON and files</span></article>
+                <article class="skill-card"><strong>Accessibility</strong><span>Labels, feedback, keyboard use</span></article>
+                <article class="skill-card"><strong>Git &amp; Pages</strong><span>Version control and static publishing</span></article>
             </div>
+        </section>
+
+        <section class="learning-timeline" aria-labelledby="learning-timeline-heading">
+            <div class="timeline-heading"><p class="section-kicker">A semester, in practice</p><h2 id="learning-timeline-heading">From page to <em>server.</em></h2></div>
+            <ol class="timeline-list">
+                <li><span>WEEKS 2–4</span><strong>Structure &amp; style</strong><p>HTML pages, navigation, layout, and CSS.</p></li>
+                <li><span>WEEKS 5–7</span><strong>Interaction &amp; data</strong><p>JavaScript, browser APIs, and progressive book search.</p></li>
+                <li><span>WEEKS 8–10</span><strong>Forms &amp; publishing</strong><p>Validation, accessibility, Git, and GitHub Pages.</p></li>
+                <li><span>WEEKS 11–14</span><strong>Components &amp; routes</strong><p>React, APIs, portfolio routes, and a Node.js server.</p></li>
+            </ol>
         </section>
 
         <section class="section" id="seoulmate-project" aria-labelledby="seoulmate-project-heading">
@@ -627,14 +643,14 @@
                 <h3>Week 2 Monday</h3>
 
                 <div class="tasks">
-                    <a class="task-link" href="week%202%20monday/assignment1.html">Assignment 1</a>
-                    <a class="task-link" href="week%202%20monday/assignment2.html">Assignment 2</a>
-                    <a class="task-link" href="week%202%20monday/assignment3.html">Assignment 3</a>
-                    <a class="task-link" href="week%202%20monday/assignment4.html">Assignment 4</a>
-                    <a class="task-link" href="week%202%20monday/assignment5.html">Assignment 5</a>
-                    <a class="task-link" href="week%202%20monday/assignment6.html">Assignment 6</a>
-                    <a class="task-link" href="week%202%20monday/assignment7.html">Assignment 7</a>
-                    <a class="task-link" href="week%202%20monday/assignment8.html">Assignment 8</a>
+                    <a class="task-link" href="week%202%20monday/assignment1.html">My First Page</a>
+                    <a class="task-link" href="week%202%20monday/assignment2.html">My Favourite Hobby</a>
+                    <a class="task-link" href="week%202%20monday/assignment3.html">My Navigation</a>
+                    <a class="task-link" href="week%202%20monday/assignment4.html">University Students</a>
+                    <a class="task-link" href="week%202%20monday/assignment5.html">My Profile</a>
+                    <a class="task-link" href="week%202%20monday/assignment6.html">My Blog</a>
+                    <a class="task-link" href="week%202%20monday/assignment7.html">My Pasta Recipe</a>
+                    <a class="task-link" href="week%202%20monday/assignment8.html">My Favourites</a>
                 </div>
             </section>
 
@@ -644,14 +660,14 @@
                 <h3>Week 2 Friday</h3>
 
                 <div class="tasks">
-                    <a class="task-link" href="week%202%20friday/task1.html">Task 1</a>
-                    <a class="task-link" href="week%202%20friday/task2.html">Task 2</a>
-                    <a class="task-link" href="week%202%20friday/task3.html">Task 3</a>
-                    <a class="task-link" href="week%202%20friday/task4.html">Task 4</a>
-                    <a class="task-link" href="week%202%20friday/task5.html">Task 5</a>
-                    <a class="task-link" href="week%202%20friday/task6.html">Task 6</a>
-                    <a class="task-link" href="week%202%20friday/task7.html">Task 7</a>
-                    <a class="task-link" href="week%202%20friday/task8.html">Task 8</a>
+                    <a class="task-link" href="week%202%20friday/task1.html">Gachon Blog</a>
+                    <a class="task-link" href="week%202%20friday/task2.html">My Blog Post</a>
+                    <a class="task-link" href="week%202%20friday/task3.html">Figures and Time</a>
+                    <a class="task-link" href="week%202%20friday/task4.html">HTML FAQ</a>
+                    <a class="task-link" href="week%202%20friday/task5.html">Vision - Portfolio</a>
+                    <a class="task-link" href="week%202%20friday/task6.html">My Blog</a>
+                    <a class="task-link" href="week%202%20friday/task7.html">Inspirational Quotes</a>
+                    <a class="task-link" href="week%202%20friday/task8.html">Gachon Tech News</a>
                 </div>
             </section>
 
@@ -661,14 +677,14 @@
                 <h3>Week 3 Monday</h3>
 
                 <div class="tasks">
-                    <a class="task-link" href="week%203%20monday/task1.html">Task 1</a>
-                    <a class="task-link" href="week%203%20monday/task2.html">Task 2</a>
-                    <a class="task-link" href="week%203%20monday/task3.html">Task 3</a>
-                    <a class="task-link" href="week%203%20monday/task4.html">Task 4</a>
-                    <a class="task-link" href="week%203%20monday/task5.html">Task 5</a>
-                    <a class="task-link" href="week%203%20monday/task6.html">Task 6</a>
-                    <a class="task-link" href="week%203%20monday/task7.html">Task 7</a>
-                    <a class="task-link" href="week%203%20monday/task8.html">Task 8</a>
+                    <a class="task-link" href="week%203%20monday/task1.html">My Web Page</a>
+                    <a class="task-link" href="week%203%20monday/task2.html">CSS Methods</a>
+                    <a class="task-link" href="week%203%20monday/task3.html">My Colour Palette</a>
+                    <a class="task-link" href="week%203%20monday/task4.html">Box Model</a>
+                    <a class="task-link" href="week%203%20monday/task5.html">Task 5 - Fixed CSS</a>
+                    <a class="task-link" href="week%203%20monday/task6.html">Task 6 - Navigation Bar</a>
+                    <a class="task-link" href="week%203%20monday/task7.html">Task 7 - Profile Card</a>
+                    <a class="task-link" href="week%203%20monday/task8.html">My CSS Portfolio</a>
                 </div>
             </section>
 
@@ -678,13 +694,13 @@
                 <h3>Week 3 Friday</h3>
 
                 <div class="tasks">
-                    <a class="task-link" href="week%203%20friday/task1.html">Task 1</a>
-                    <a class="task-link" href="week%203%20friday/task2.html">Task 2</a>
-                    <a class="task-link" href="week%203%20friday/task3.html">Task 3</a>
-                    <a class="task-link" href="week%203%20friday/task4.html">Task 4</a>
-                    <a class="task-link" href="week%203%20friday/task5.html">Task 5</a>
-                    <a class="task-link" href="week%203%20friday/task6.html">Task 6</a>
-                    <a class="task-link" href="week%203%20friday/task7.html">Task 7</a>
+                    <a class="task-link" href="week%203%20friday/task1.html">Task 1 - Position the Badge</a>
+                    <a class="task-link" href="week%203%20friday/task2.html">Task 2 - Hover Card Transition</a>
+                    <a class="task-link" href="week%203%20friday/task3.html">Task 3 - Loading Spinner</a>
+                    <a class="task-link" href="week%203%20friday/task4.html">Task 4 - CSS Variables Theme</a>
+                    <a class="task-link" href="week%203%20friday/task5.html">Task 5 - Fixed Navigation Bar</a>
+                    <a class="task-link" href="week%203%20friday/task6.html">Task 6 - Responsive Grid Page</a>
+                    <a class="task-link" href="week%203%20friday/task7.html">My CSS Advanced Portfolio</a>
                 </div>
             </section>
 
@@ -693,10 +709,10 @@
                 <h3>Week 4 Monday</h3>
 
                 <div class="tasks">
-                    <a class="task-link" href="week%204%20monday/task1.html">Task 1</a>
-                    <a class="task-link" href="week%204%20monday/task2.html">Task 2</a>
-                    <a class="task-link" href="week%204%20monday/task3.html">Task 3</a>
-                    <a class="task-link" href="week%204%20monday/task4.html">Task 4</a>
+                    <a class="task-link" href="week%204%20monday/task1.html">Week 4 Monday - Task 1</a>
+                    <a class="task-link" href="week%204%20monday/task2.html">Week 4 Monday - Task 2</a>
+                    <a class="task-link" href="week%204%20monday/task3.html">Week 4 Monday - Task 3</a>
+                    <a class="task-link" href="week%204%20monday/task4.html">Week 4 Monday - Task 4</a>
                 </div>
             </section>
 
@@ -719,6 +735,12 @@
                     <a class="task-link" href="week%206/index.html">Open Week 6 Home</a>
                     <a class="task-link" href="week%206/jokes.html">Week 6 — Random Joke Generator</a>
                     <a class="task-link" href="week%206/api-tasks.html">Week 6 — Six API Applications</a>
+                    <a class="task-link" href="week%206/countries.html">Country Demographics</a>
+                    <a class="task-link" href="week%206/cryptocurrency.html">Cryptocurrency Tracker</a>
+                    <a class="task-link" href="week%206/data-stream.html">Data Stream Explorer</a>
+                    <a class="task-link" href="week%206/dogs.html">Random Dog</a>
+                    <a class="task-link" href="week%206/github.html">GitHub Repositories</a>
+                    <a class="task-link" href="week%206/weather.html">Weather Tracker</a>
                 </div>
             </section>
 
@@ -825,6 +847,10 @@
                     <span class="task-link__title">Slide 28 — Code Challenge</span>
                     <span class="task-link__description">Build a four-page routed portfolio with project details.</span>
                 </a>
+                <a class="task-link task-link--assignment" href="Week%2013_2/">
+                    <span class="task-link__title">Week 13_2 assignment directory</span>
+                    <span class="task-link__description">Open the selector for the React Router homework and code challenge.</span>
+                </a>
                 <a class="task-link task-link--assignment" href="Week%2013_2/homework/">
                     <span class="task-link__title">Slide 39 — Connect Portfolio to React Router</span>
                     <span class="task-link__description">Open the React Router homework portfolio, including project details and the Contact form.</span>
@@ -843,6 +869,10 @@
                     <span class="task-link__title">Week 14_1 API Exercises</span>
                     <span class="task-link__description">Review the API integration exercises and their live request examples.</span>
                 </a>
+                <a class="task-link task-link--assignment" href="Week%2014_1/code-challenge">
+                    <span class="task-link__title">Week 14_1 Code Challenge</span>
+                    <span class="task-link__description">Open the five-commit repository detail exercise.</span>
+                </a>
             </div>
         </section>
 
@@ -852,6 +882,10 @@
                 <a class="task-link task-link--assignment" href="Week%2014_2/index.html">
                     <span class="task-link__title">Node.js Server and Personal Page</span>
                     <span class="task-link__description">Open the landing page for both assignments and local server instructions.</span>
+                </a>
+                <a class="task-link task-link--assignment" href="Week%2014_2/personal-page/index.html">
+                    <span class="task-link__title">Week 14_2 Personal Page</span>
+                    <span class="task-link__description">View the portfolio page connected to its local Node.js API.</span>
                 </a>
             </div>
         </section>
