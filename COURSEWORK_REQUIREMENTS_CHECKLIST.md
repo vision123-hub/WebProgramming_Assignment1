@@ -91,7 +91,8 @@ separate art direction. All 97 HTML documents were opened in Chrome at
 desktop, tablet, and mobile widths. No horizontal overflow or JavaScript
 exceptions were recorded. That smoke test does not validate every legacy page's
 interactive outcomes; those remain **PARTIAL / NOT VERIFIED** unless an earlier
-test above specifically records them.
+test above specifically records them. The per-document inventory is in
+[`COURSEWORK_PAGE_INVENTORY.md`](COURSEWORK_PAGE_INVENTORY.md).
 
 | Source | Location | Requirements and affected work | Status |
 | --- | --- | --- | --- |
