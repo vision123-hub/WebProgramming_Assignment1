@@ -8,6 +8,92 @@ Reviewed against the available course materials and live coursework pages on
 The three Router sources linked from page 39 of the lecture PDF were checked
 individually. Their exact links and relevant requirements are recorded below.
 
+## Re-audit on 2026-12-12
+
+The current source tree was rechecked against the locally available lecture
+PDFs. This section supersedes earlier implementation claims where files on disk
+do not support them.
+
+### Week 13_2 — Router portfolio
+
+Primary source: `~/Downloads/WebPro_Week13_Fri_ReactRouter_v2.pdf`.
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Slide 28: Home, About, Projects, dynamic project detail, shared layout, technology filtering, active links, params, back navigation, and 404 | PASS | `Week 13_2/src/App.jsx`, page components, `data.js`, and `routePath.js`; nested `projects/:id` routes are present |
+| Slide 39: shared React Router portfolio with separate project data and controlled Contact form | PASS | `homework` route tree; `src/pages/Contact.jsx` controls inputs, validates, reports feedback, and logs successful data |
+| BrowserRouter base path and Pages fallback | PASS | `vite.config.js`, `src/main.jsx`, `404.html`, and published folder fallback pages |
+| Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
+| Direct nested project URL after Pages fallback; project filter/detail, assignment selector, and invalid/successful form behavior | PASS | Real Chrome check against the production bundle; 390px viewport had no overflow |
+
+The old entry above claiming `Week 13_2/src/pages/PracticeExercises.jsx`
+exists is stale: that file is not in the current tree. The four StudyGuide
+practice exercises are not part of the two assignment requirements on slides
+28 and 39. They are therefore not counted as required assignment content.
+The earlier search-param filter and protected-route claims also do not describe
+the current Week 13_2 source and must not be used as evidence for this audit.
+
+### Week 14_1 — GitHub API portfolio
+
+Primary source: `~/Downloads/WebPro_Week14_Mon_APIIntegration_v2.pdf`.
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Slides 26, 31, and 39: reusable `useFetch`, checked HTTP status, JSON, loading/error, repository list, filters, profile, and repository detail | PASS | `src/hooks/useFetch.js`, `pages/Home.jsx`, `About.jsx`, `Projects.jsx`, and `ProjectDetail.jsx` |
+| Slide 30 / 39: commit list on repository detail (five for challenge, three for homework) | PASS | `App.jsx` selects `commitCount={5}` for challenge and the detail component defaults to three |
+| Empty lists, absent descriptions/language/topics, HTTP errors and rate limits | PASS | Rendered fallback and error states are present in the page components and `useFetch.js` |
+| Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
+| Live GitHub API behavior and rate-limit state during this re-audit | PASS (rate limit not exhausted) | Real browser loaded the profile, six actual repositories, and 3/3 homework and 5/5 challenge commits; no API errors during the check |
+
+The four-page Exercises route is a supplementary practice section in this
+project; the lecture PDF's graded assignment sections are the portfolio and
+code challenge summarized above.
+
+### Week 14_2 — Node.js server lab
+
+Available primary material: `~/Downloads/WebPro_Week15_Mon_ExpressJS_v2.pdf`.
+This is an Express/capstone lecture, not a detailed Week 14_2 Node lab rubric.
+The friend reference is secondary only. An exact professor rubric for this
+assignment was not found locally, so professor-specific completeness is
+**NOT VERIFIED**. The explicit project requirements in the handover and the
+current user audit were checked directly.
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Built-in HTTP server separated from routes; `/`, `/time`, `/data`, query strings, 404, 405, safe file/JSON errors | PASS | `server.js` delegates to `routes.js`; real HTTP checks and mocked read/parse failures passed |
+| `/data` reads the actual `students.json`; GET-only CORS policy | PASS | Live response matched the file byte-for-value after JSON parsing; `POST` is 405 and preflight advertises GET/OPTIONS |
+| CLI grade validation, threshold boundaries, class statistics, safe output | PASS | `grade-utils.js` validates exactly three finite numeric 0–100 scores; invalid input throws before `grades.json` is written; sample run succeeded |
+| Browser grade editing, validation, downloads, and the three required interactive sections | PASS | Existing jsdom and Chrome regression suites passed, including boundary grades and both JSON downloads |
+| Four CommonJS/filesystem/JSON exercises and commands | PASS | All four npm exercise scripts ran and produced the documented outputs |
+| `.env` handling | PASS | `.env.example` is tracked; `Week 14_2/.gitignore` ignores `.env`; `.env` itself is untracked/ignored |
+| GitHub Pages executing the Node server | NOT APPLICABLE | The published page labels simulated responses; actual server mode targets localhost |
+
+### Whole-course page styling inventory
+
+Re-audit found 97 HTML documents after excluding package build, dependency,
+and Lighthouse-report directories. This includes route fallbacks, two React
+source templates, and duplicate generated entry documents, not 97 unique
+assignments. Ninety-four documents load a stylesheet; the two React source
+templates and Week 14_1 redirect fallback intentionally do not. Older static
+pages use shared subject-specific folio styling; the root page and the Week
+13_2/14_1 React apps and Week 14_2 lab use their own styling. A local
+reference scan found two missing legacy bundle references under
+`week11_1/index.html`; the corresponding directory deletions predate this
+re-audit and were left untouched. Treat that path as **FAIL / unresolved**
+in this local worktree until its intended Week 11_1 tree is restored or its
+link is redirected. The deletions are unstaged and are not part of this
+deployment.
+
+The shared older-week styles now include subject-specific composition families
+(handmade paper, CSS specimen grid, coding bench, API instruments, book archive,
+form studio, editorial reports, terminal notes, and component folios), with
+per-page identifiers and accent marks. Week 13_2, Week 14_1, and Week 14_2 have
+separate art direction. All 97 HTML documents were opened in Chrome at
+desktop, tablet, and mobile widths. No horizontal overflow or JavaScript
+exceptions were recorded. That smoke test does not validate every legacy page's
+interactive outcomes; those remain **PARTIAL / NOT VERIFIED** unless an earlier
+test above specifically records them.
+
 | Source | Location | Requirements and affected work | Status |
 | --- | --- | --- | --- |
 | Week 11 Friday — React Props lecture | `~/Downloads/WebPro_Week11_Fri_ReactProps_v1.pdf` | Props and reusable components; Week 11_2 ProductCard | Checked; ProductCard tests and build pass |

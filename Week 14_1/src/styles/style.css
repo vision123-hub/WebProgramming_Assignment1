@@ -286,6 +286,23 @@ h1, h2, h3 { line-height: 1.18; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
+/* GitHub workbench: a quiet archive palette and split editorial header. */
+.site-header { border-bottom: 2px solid #385141; }
+.brand { font-family:'DM Mono',monospace; font-size:.82rem; letter-spacing:.02em; }
+.site-header nav a[aria-current="page"] { color:var(--rose-deep); box-shadow:inset 0 -3px #c48b43; }
+.hero { min-height:0; grid-template-columns:minmax(0,1fr) minmax(250px,.7fr); padding:clamp(2rem,5vw,4rem) 0; border:0; border-bottom:1px solid var(--line); background:transparent; }
+.hero h1 { max-width:12ch; font-size:clamp(3rem,7vw,6rem); letter-spacing:-.06em; }
+.hero-art { border:1px solid #aeb9a7; border-radius:0; background:#e4e8db; box-shadow:8px 8px 0 #cad1c0; }
+.content-page { padding-block:clamp(2rem,5vw,4rem); }
+.content-page h1 { width:fit-content; padding-bottom:.2em; border-bottom:3px solid #c48b43; }
+.repo-grid { gap:0 1.4rem; border-top:1px solid var(--line); }
+.repo-card { border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; box-shadow:none; }
+.filter-list button { border-radius:0; }
+.filter-list button.selected { background:#385141; }
+.repo-detail { border-top:4px solid #385141; padding-top:1.4rem; }
+.commit-list li { border-left:2px solid #c48b43; border-radius:0; background:#e7e9df; }
+@media(max-width:700px) { .hero { grid-template-columns:1fr; } .repo-grid { grid-template-columns:1fr; } }
+
 /* Week 14_1: API field-notes edition, set apart from the other React work. */
 :root{--paper:#f2f3e9;--surface:#fbfcf3;--ink:#26352e;--muted:#65756b;--line:#c9d1bf;--rose:#456858;--rose-deep:#25483b;--rose-pale:#e2eadc;--serif:'DM Sans',Arial,sans-serif}
 body{background-image:linear-gradient(90deg,transparent 39px,rgba(47,86,68,.07) 40px,transparent 41px),linear-gradient(transparent 39px,rgba(47,86,68,.055) 40px,transparent 41px);background-size:40px 40px}

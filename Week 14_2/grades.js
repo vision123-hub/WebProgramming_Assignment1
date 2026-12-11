@@ -13,12 +13,19 @@ try {
   const contents = fs.readFileSync(studentsPath, 'utf8');
   const students = JSON.parse(contents);
 
-  const results = students.map((student) => {
+  if (!Array.isArray(students) || students.length === 0) {
+    throw new TypeError('students.json must contain a non-empty student array.');
+  }
+
+  const results = students.map((student, index) => {
+    if (!student || typeof student.name !== 'string' || !student.name.trim()) {
+      throw new TypeError(`Student ${index + 1} must have a name.`);
+    }
     const average = calculateAverage(student.scores);
 
     return {
-      name: student.name,
-      scores: student.scores,
+      name: student.name.trim(),
+      scores: [...student.scores],
       average: Number(average.toFixed(1)),
       grade: calculateGrade(average),
       passed: average >= 60

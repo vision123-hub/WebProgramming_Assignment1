@@ -390,6 +390,33 @@ h1, h2, h3 { line-height: 1.15; }
   .site-footer__inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.6rem; padding-block: 1.3rem; }
   .site-footer__inner > p { font-size: 0.88rem; }
 }
+
+/* React Router portfolio: rose-ink editorial folio and an asymmetric project index. */
+body { background: #fbf5ed; }
+.site-header { border-bottom: 1px solid #d8c3b7; background: #fbf5ed; }
+.brand__monogram { border-radius: 0 50% 50%; transform: rotate(-8deg); background: #7c3043; color: #fff7e7; }
+.primary-nav { gap: .35rem; }
+.primary-nav__link { padding-inline: .8rem; }
+.primary-nav__link.is-active { background: #7c3043; color: #fff7e7; }
+.hero-panel { border: 0; border-top: 5px solid #7c3043; border-bottom: 1px solid #cbb3a5; background: linear-gradient(100deg,#fffaf1 0 63%,#f0dfce 63%); }
+.hero-panel__copy { max-width: 650px; }
+.hero-panel h1 { font-size: clamp(3.5rem, 8vw, 7rem); letter-spacing: -.065em; }
+.hero-art { border-radius: 0; box-shadow: 12px 12px 0 #d7b784; }
+.stats-strip { border-block: 1px solid #cbb3a5; background: #f5eadb; }
+.featured-grid { gap: 1.4rem; }
+.featured-tile { border-radius: 0; border-top: 3px solid #a9654b; background: #fffaf1; }
+.featured-tile__image { aspect-ratio: 4 / 3; }
+.projects-page .page-heading { padding: clamp(2rem,6vw,5rem) 0; border-bottom: 1px solid #cbb3a5; }
+.projects-page .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 2rem; border-top: 1px solid #cbb3a5; }
+.projects-page .project-card { border: 0; border-top: 1px solid #cbb3a5; border-radius: 0; box-shadow: none; }
+.project-detail__body { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(230px,.7fr); gap: 2.5rem; }
+.contact-page .contact-form { max-width: 720px; padding: clamp(1.2rem,4vw,2.5rem); border: 1px solid #cbb3a5; border-left: 7px solid #d5ad5e; background: #fffaf1; }
+@media (max-width: 700px) {
+  .hero-panel { background: #fffaf1; }
+  .projects-page .projects-grid, .project-detail__body { grid-template-columns: 1fr; }
+  .primary-nav { gap: 0; }
+  .primary-nav__link { padding-inline: .45rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
