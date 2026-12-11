@@ -11,46 +11,46 @@
     "passed": true
   },
   {
-    "name": "Alex Kim",
+    "name": "Rite Moktan",
     "scores": [
-      75,
-      80,
-      70
+      82,
+      78,
+      84
     ],
-    "average": 75,
+    "average": 81.3,
+    "grade": "B",
+    "passed": true
+  },
+  {
+    "name": "Prashna Rai",
+    "scores": [
+      74,
+      68,
+      77
+    ],
+    "average": 73,
     "grade": "C",
     "passed": true
   },
   {
-    "name": "Mina Park",
+    "name": "Sabhyata Chettri",
     "scores": [
-      95,
-      92,
-      98
+      61,
+      64,
+      67
     ],
-    "average": 95,
-    "grade": "A",
-    "passed": true
-  },
-  {
-    "name": "Sam Lee",
-    "scores": [
-      60,
-      65,
-      70
-    ],
-    "average": 65,
+    "average": 64,
     "grade": "D",
     "passed": true
   },
   {
-    "name": "Jamie Choi",
+    "name": "Kusum Ale Magar",
     "scores": [
-      45,
+      49,
       55,
-      50
+      52
     ],
-    "average": 50,
+    "average": 52,
     "grade": "F",
     "passed": false
   }

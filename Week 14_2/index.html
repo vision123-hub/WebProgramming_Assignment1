@@ -2,79 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Week 14_2 Node.js assignments by Vision Parajuli." />
-    <title>Week 14_2 | Node.js Assignments</title>
-    <style>
-      :root { color: #292536; background: #f7f4ed; font: 16px/1.6 Arial, sans-serif; }
-      * { box-sizing: border-box; }
-      body { width: min(1000px, calc(100% - 32px)); margin: 3rem auto; }
-      main { padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #e6dfd7; border-radius: 12px; background: #fff; }
-      h1 { font-family: Georgia, serif; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; }
-      h2 { margin: 0.3rem 0 0.8rem; font-size: 1.25rem; }
-      a { color: #594079; font-weight: 700; }
-      code { padding: 0.15rem 0.35rem; border-radius: 4px; background: #f1edf6; }
-      .eyebrow { color: #7657a7; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-      .assignments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-      .assignment { padding: 1.4rem; border: 1px solid #e6dfd7; border-radius: 10px; background: #fcfbff; }
-      .note { margin-top: 1.3rem; padding: 1rem; border-left: 3px solid #7657a7; background: #f7f4fb; }
-      .back-link { display: inline-block; margin-top: 1.5rem; }
-      @media (max-width: 640px) { .assignments { grid-template-columns: 1fr; } }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="description" content="An interactive Node.js and server-side JavaScript learning lab by Vision Parajuli." />
+    <title>Week 14_2 — Server Systems Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Week 14_2 · Node.js Coursework</p>
-      <h1>Assignments and practice.</h1>
-      <p>Explore the server lab, personal page, grade calculator, and Node.js exercises.</p>
-      <div class="assignments">
-        <article class="assignment">
-          <p class="eyebrow">Assignment 1</p>
-          <h2>Build a Simple Node.js Server</h2>
-          <p>A built-in HTTP server with routes in a separate module, a time endpoint, and student records read from students.json.</p>
-          <p>GitHub Pages cannot execute Node.js. Install dependencies and run the server locally to test its routes.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#assignment-1-nodejs-http-server">Read how to run and test the server →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Assignment 2</p>
-          <h2>Update Personal Page with Node.js Elements</h2>
-          <p>A continuation of my portfolio with a live server-time and data section, loading feedback, and a refresh button.</p>
-          <p>The static page is hosted here. Its live backend demonstration requires the local Node.js server.</p>
-          <a href="personal-page/index.html">Open the personal page →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Grade calculator</p>
-          <h2>Calculate student grades</h2>
-          <p>Calculate averages, letter grades, and passing status from the provided student scores.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#grade-calculator">Read the instructions and run command →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Exercise 1</p>
-          <h2>Sync vs async file reading</h2>
-          <p>Compare a blocking read with a callback-based asynchronous read.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#exercise-1">Read Exercise 1 instructions →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Exercise 2</p>
-          <h2>CommonJS modules</h2>
-          <p>Use both <code>exports</code> and <code>module.exports</code>.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#exercise-2">Read Exercise 2 instructions →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Exercise 3</p>
-          <h2>List file sizes</h2>
-          <p>Read directory entries and report the size of each regular file.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#exercise-3">Read Exercise 3 instructions →</a>
-        </article>
-        <article class="assignment">
-          <p class="eyebrow">Exercise 4</p>
-          <h2>Read JSON safely</h2>
-          <p>Handle valid, missing, and intentionally invalid JSON files.</p>
-          <a href="https://github.com/vision123-hub/WebProgramming_Assignment1/blob/main/Week%2014_2/README.md#exercise-4">Read Exercise 4 instructions →</a>
-        </article>
-      </div>
-      <p class="note">For local testing, follow the README instructions. GitHub Pages hosts static files only; it does not run <code>server.js</code>.</p>
-      <a class="back-link" href="../index.html#assignments">← Back to coursework homepage</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#overview" aria-label="Server Systems Lab home"><span class="wordmark__mark" aria-hidden="true">14<span>/</span>2</span><span class="wordmark__text">SERVER<br />SYSTEMS LAB</span></a>
+      <nav class="primary-nav" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#request-lab">Request lab</a><a href="#grade-studio">Grade studio</a><a href="#workshop">Practice workshop</a></nav>
+      <a class="back-home" href="../index.html#assignments">Coursework index <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main">
+      <section class="hero" id="overview" aria-labelledby="hero-title">
+        <div class="hero__copy"><p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> WEB PROGRAMMING · FIELD STUDY 14.2</p><h1 id="hero-title">JavaScript<br />steps <em>outside</em><br />the browser.</h1><p class="hero__intro">A hands-on notebook for the other side of the request: Node.js, files, routes, and the data that moves between them.</p><a class="text-link" href="#request-lab">Enter the lab <span aria-hidden="true">↓</span></a></div>
+        <aside class="hero__plate" aria-label="Assignment overview"><div class="plate-top"><span>LAB NOTE / 014.2</span><span>NODE.JS</span></div><div class="plate-diagram" aria-hidden="true"><div class="diagram-node diagram-node--browser">BROWSER<span>request</span></div><div class="diagram-wire"><span>HTTP</span></div><div class="diagram-node diagram-node--server">SERVER<span>response</span></div><div class="diagram-file">↳ students.json</div></div><div class="plate-bottom"><span>THREE INTERACTIVE STUDIES</span><span>01 — 03</span></div></aside>
+        <div class="hero__index" aria-hidden="true">NODE / 14.2</div>
+      </section>
+      <section class="overview-strip" aria-label="Learning objectives"><div><span class="strip-number">01</span><p><strong>Send a request</strong><br />Explore routes and responses</p></div><div><span class="strip-number">02</span><p><strong>Shape the data</strong><br />Edit, calculate, and export grades</p></div><div><span class="strip-number">03</span><p><strong>Read the source</strong><br />Trace four Node.js exercises</p></div></section>
+
+      <section class="lab-section request-section" id="request-lab" aria-labelledby="request-title">
+        <div class="section-heading"><div class="section-heading__index">01 <span>/ REQUEST LAB</span></div><div><p class="eyebrow">A server is a conversation</p><h2 id="request-title">Request <em>bench</em></h2></div><p class="section-heading__note">Choose a route, send a method, and inspect what comes back. Start in browser simulation; connect to your local server when it is running.</p></div>
+        <div class="request-layout">
+          <div class="request-console">
+            <div class="console-bar"><span class="console-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>HTTP / INSPECTOR</span><span id="connection-badge" class="mode-badge">SIMULATED</span></div>
+            <form id="request-form" class="request-form"><label for="request-method">Method</label><label for="request-path">Path or URL</label><select id="request-method" name="method"><option value="GET">GET</option><option value="POST">POST</option></select><input id="request-path" name="path" value="/time?source=lab" autocomplete="url" spellcheck="false" required /><button class="button button--signal" type="submit">Send request <span aria-hidden="true">↗</span></button></form>
+            <div class="route-picks" aria-label="Example requests"><span>TRY A ROUTE</span><button type="button" data-method="GET" data-path="/">GET /</button><button type="button" data-method="GET" data-path="/time?source=lab">GET /time</button><button type="button" data-method="GET" data-path="/data">GET /data</button><button type="button" data-method="GET" data-path="/unknown">GET /unknown</button><button type="button" data-method="POST" data-path="/time">POST /time</button><button type="button" data-method="GET" data-path="/data?simulateError=read" data-simulation-only>SIMULATE 500</button></div>
+            <div class="server-connection"><label for="server-origin">Local server address</label><div class="server-connection__row"><input id="server-origin" type="url" value="http://localhost:3000" spellcheck="false" /><button id="use-local-server" class="button button--outline" type="button" aria-pressed="false">Use local server</button></div><p>Start the Node server in another terminal with <code>cd "Week 14_2" &amp;&amp; npm start</code>. Local mode sends real HTTP requests. If it cannot connect, the response panel will explain what to check.</p></div>
+            <div class="response-block" aria-live="polite" aria-atomic="true"><div class="response-title"><div><span class="eyebrow">RESPONSE</span><h3 id="response-label">Ready when you are</h3></div><span id="response-status" class="status-chip status-chip--idle">—</span></div><div class="response-meta"><span id="response-source">Browser simulator · no server required</span><span id="response-duration">—</span></div><pre id="response-body" class="response-body"><code>Choose an example route or enter a path, then send your request.</code></pre><details class="response-headers"><summary>Response headers</summary><pre id="response-header-list">No response yet.</pre></details></div>
+          </div>
+          <aside class="request-aside"><div class="history-panel"><div class="aside-heading"><div><span class="eyebrow">SESSION LOG</span><h3>Request history</h3></div><button type="button" id="clear-history" class="quiet-button">Clear</button></div><ol id="request-history" class="history-list"><li class="history-empty">Requests from this visit will appear here.</li></ol></div>
+            <div class="concept-note"><span class="note-label">UNDER THE HOOD</span><h3>One listener.<br />Many paths.</h3><p><code>http.createServer()</code> creates a listener. The handler reads the method and parsed URL, then routes the request to a response.</p><div class="status-key"><p><b>200</b><span>request handled</span></p><p><b>404</b><span>route not found</span></p><p><b>405</b><span>method not supported</span></p><p><b>500</b><span>server could not read data</span></p></div><p class="async-note">The <code>/data</code> route uses callback-based <code>fs.readFile()</code>. Node can keep handling other work while the file is read.</p><details class="source-details"><summary>Read the actual server and route handlers</summary><figure><figcaption><code>server.js</code></figcaption><pre><code data-source="server.js">Loading source…</code></pre></figure><figure><figcaption><code>routes.js</code></figcaption><pre><code data-source="routes.js">Loading source…</code></pre></figure></details></div></aside>
+        </div>
+        <div class="mode-explainer"><span class="mode-explainer__mark" aria-hidden="true">i</span><p><strong>Two modes, clearly labelled.</strong> Published GitHub Pages cannot run Node.js. Simulation demonstrates the expected routes in your browser. Local mode calls the actual server and reports its real response.</p></div>
+      </section>
+
+      <section class="lab-section grade-section" id="grade-studio" aria-labelledby="grade-title">
+        <div class="section-heading"><div class="section-heading__index">02 <span>/ GRADE STUDIO</span></div><div><p class="eyebrow">A small study in averages</p><h2 id="grade-title">Grade <em>studio</em></h2></div><p class="section-heading__note">Edit a working roster. Averages, letter grades, and class statistics recalculate as you type. These scores are demonstration data.</p></div>
+        <div class="stats-grid" id="class-statistics" aria-live="polite" aria-label="Class statistics"><div class="stat-cell"><span>Total students</span><strong id="stat-total">—</strong><small>in this roster</small></div><div class="stat-cell"><span>Class average</span><strong id="stat-average">—</strong><small>mean of valid averages</small></div><div class="stat-cell"><span>Passing</span><strong id="stat-passing">—</strong><small>grade D or higher</small></div><div class="stat-cell"><span>Needs support</span><strong id="stat-failing">—</strong><small>grade F</small></div></div>
+        <div class="grade-toolbar"><div><span class="eyebrow">LIVE ROSTER</span><p>Three scores per student · 0–100 points</p></div><div class="toolbar-actions"><button class="button button--outline" id="add-student" type="button">＋ Add student</button><button class="button button--outline" id="reset-students" type="button">Reset sample</button></div></div>
+        <div class="table-scroll" role="region" aria-label="Editable student grade table" tabindex="0"><table class="grade-table"><thead><tr><th scope="col">Student</th><th scope="col">Score 1</th><th scope="col">Score 2</th><th scope="col">Score 3</th><th scope="col">Average</th><th scope="col">Grade</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="student-rows"></tbody></table></div>
+        <p id="grade-validation" class="validation-message" role="status"></p>
+        <div class="grade-lower"><div class="distribution-panel"><div class="aside-heading"><div><span class="eyebrow">CLASS SNAPSHOT</span><h3>Grade distribution</h3></div><span id="distribution-count" class="distribution-count">0 valid</span></div><div id="grade-distribution" class="distribution-list"></div></div><div class="results-panel"><div class="aside-heading"><div><span class="eyebrow">CALCULATED RESULTS</span><h3>Roster summary</h3></div></div><div class="results-scroll"><table class="results-table"><thead><tr><th scope="col">Student</th><th scope="col">Average</th><th scope="col">Grade</th></tr></thead><tbody id="results-rows"></tbody></table></div></div></div>
+        <div class="download-row"><div class="download-copy"><span class="eyebrow">TAKE YOUR DATA</span><p>Downloads use the current valid roster in this browser. They do not edit files on the Node server.</p></div><button id="download-students" class="button button--dark" type="button">Download students.json <span aria-hidden="true">↓</span></button><button id="download-grades" class="button button--signal" type="button">Download grades.json <span aria-hidden="true">↓</span></button></div>
+        <div class="grade-explainer-grid"><div class="grade-rules"><span class="eyebrow">GRADE SCALE</span><h3>Three scores.<br />One average.</h3><p>Average = (score 1 + score 2 + score 3) ÷ 3. A student passes with a D or above.</p><ul><li><b>A</b><span>90 and above</span></li><li><b>B</b><span>80–89.9</span></li><li><b>C</b><span>70–79.9</span></li><li><b>D</b><span>60–69.9</span></li><li><b>F</b><span>below 60</span></li></ul></div>
+          <div class="terminal-demo"><div class="terminal-top"><span class="console-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>REAL NODE.JS RUN · SAMPLE DATA</span></div><pre id="grades-terminal"><code>$ npm run grades
+Student Grade Results
+Vision Parajuli: Average 90, Grade A
+Rite Moktan: Average 81.3, Grade B
+Prashna Rai: Average 73, Grade C
+Sabhyata Chettri: Average 64, Grade D
+Kusum Ale Magar: Average 52, Grade F
+Class average: 72.07
+Passing students: 4</code></pre><p>This terminal is a recorded example, not a live shell. The Node script reads <code>students.json</code>, applies <code>grade-utils.js</code>, and writes <code>grades.json</code>. The browser calculator only updates its page and downloads.</p><div class="source-links"><a href="./grades.js">grades.js ↗</a><a href="./grade-utils.js">grade-utils.js ↗</a><a href="./students.json">students.json ↗</a><a href="./grades.json">grades.json ↗</a></div></div></div>
+      </section>
+
+      <section class="lab-section workshop-section" id="workshop" aria-labelledby="workshop-title">
+        <div class="section-heading"><div class="section-heading__index">03 <span>/ PRACTICE WORKSHOP</span></div><div><p class="eyebrow">Four scripts, four ideas</p><h2 id="workshop-title">Practice <em>workshop</em></h2></div><p class="section-heading__note">Read the actual scripts beside their output. Each one runs locally with Node; the examples below are explanations, not browser execution.</p></div>
+        <div class="workshop-intro"><p>Run commands from the <code>Week 14_2</code> folder. Expand “Read the actual source” to inspect the file included in this project.</p><a class="text-link" href="./README.md">Read setup notes <span aria-hidden="true">↗</span></a></div>
+        <div class="exercise-list">
+          <article class="exercise" id="exercise-1"><div class="exercise__number">EX<br /><strong>01</strong></div><div class="exercise__content"><p class="eyebrow">FILESYSTEM · ORDER OF EXECUTION</p><h3>Sync vs async file reading</h3><p class="exercise__objective">Observe how synchronous work finishes before the next line, while a callback-based file read completes later without blocking that line.</p><div class="exercise__details"><div><h4>What to notice</h4><p><code>readFileSync()</code> returns the contents before execution continues. <code>readFile()</code> starts the read and registers a callback; Node can continue to the next statement while I/O is pending.</p><p class="run-command"><span>RUN LOCALLY</span><code>npm run exercise:1</code></p><details class="source-details"><summary>Read the actual source · <code>exercises/1-file-reading.js</code></summary><pre><code data-source="exercises/1-file-reading.js">Loading source…</code></pre></details></div><div class="output-card"><span class="output-label">EXPECTED TERMINAL OUTPUT</span><pre><code>1. sync read finished: 5 students
+2. this line ran while the async read was still going
+3. async read finished: Vision Parajuli is first</code></pre><p>The middle line appears before the async callback prints its result.</p></div></div></div></article>
+          <article class="exercise" id="exercise-2"><div class="exercise__number">EX<br /><strong>02</strong></div><div class="exercise__content"><p class="eyebrow">COMMONJS · MODULE BOUNDARIES</p><h3><code>module.exports</code> and <code>exports</code></h3><p class="exercise__objective">Compare adding named properties to the shared exports object with replacing the module export with one function.</p><div class="exercise__details"><div><h4>What to notice</h4><p><code>student.cjs</code> attaches a name, course, and method to <code>exports</code>. <code>greet.cjs</code> assigns the function to <code>module.exports</code>, so <code>require()</code> returns the function itself.</p><p class="run-command"><span>RUN LOCALLY</span><code>npm run exercise:2</code></p><details class="source-details"><summary>Read the actual source files</summary><figure><figcaption><code>exercises/student.cjs</code></figcaption><pre><code data-source="exercises/student.cjs">Loading source…</code></pre></figure><figure><figcaption><code>exercises/greet.cjs</code></figcaption><pre><code data-source="exercises/greet.cjs">Loading source…</code></pre></figure><figure><figcaption><code>exercises/2-modules.cjs</code></figcaption><pre><code data-source="exercises/2-modules.cjs">Loading source…</code></pre></figure></details></div><div class="output-card"><span class="output-label">EXPECTED TERMINAL OUTPUT</span><pre><code>Hello, Vision Parajuli!
+Vision Parajuli studies Web Programming
+student exports: name, course, describe
+greet is a function: true</code></pre><p>The first import is an object with properties; the second is callable.</p></div></div></div></article>
+          <article class="exercise" id="exercise-3"><div class="exercise__number">EX<br /><strong>03</strong></div><div class="exercise__content"><p class="eyebrow">FILESYSTEM · DIRECTORY ENTRIES</p><h3>List files with their sizes</h3><p class="exercise__objective">Read a directory, keep only regular files, and measure each file in bytes.</p><div class="exercise__details"><div><h4>What to notice</h4><p><code>readdir()</code> returns directory entries. The script filters with <code>isFile()</code> before calling <code>stat()</code>; directories such as <code>node_modules</code> are not traversed.</p><p class="run-command"><span>RUN LOCALLY</span><code>npm run exercise:3</code></p><details class="source-details"><summary>Read the actual source · <code>exercises/3-list-files.js</code></summary><pre><code data-source="exercises/3-list-files.js">Loading source…</code></pre></details></div><div class="output-card"><span class="output-label">EXAMPLE OUTPUT · BYTE SIZES VARY</span><pre><code>README.md: … bytes
+package.json: … bytes
+routes.js: … bytes
+students.json: … bytes</code></pre><p>File sizes depend on the current contents. Directories are skipped.</p></div></div></div></article>
+          <article class="exercise" id="exercise-4"><div class="exercise__number">EX<br /><strong>04</strong></div><div class="exercise__content"><p class="eyebrow">FILESYSTEM · SAFE PARSING</p><h3>Read JSON safely</h3><p class="exercise__objective">Handle a valid file, a missing path, and malformed JSON without letting one failure crash the whole exercise.</p><div class="exercise__details"><div><h4>What to notice</h4><p>The helper catches file-system and parse errors separately. <code>ENOENT</code> becomes a clear missing-file message, while <code>SyntaxError</code> identifies invalid JSON.</p><p class="run-command"><span>RUN LOCALLY</span><code>npm run exercise:4</code></p><details class="source-details"><summary>Read the actual source · <code>exercises/4-read-json-safely.js</code></summary><pre><code data-source="exercises/4-read-json-safely.js">Loading source…</code></pre></details></div><div class="output-card"><span class="output-label">EXPECTED TERMINAL OUTPUT</span><pre><code>students.json  ok, 5 items
+missing.json  failed: file not found: missing.json
+broken.json  failed: invalid JSON (SyntaxError)</code></pre><p>Each case is reported, and the script completes without an uncaught error.</p></div></div></div></article>
+        </div>
+      </section>
     </main>
+    <footer class="site-footer"><a class="wordmark wordmark--footer" href="#overview"><span class="wordmark__mark" aria-hidden="true">14<span>/</span>2</span><span class="wordmark__text">SERVER<br />SYSTEMS LAB</span></a><p>Week 14_2 · Node.js and server-side JavaScript<br />Vision Parajuli · Web Programming</p><a class="footer-top" href="#overview">Back to top ↑</a></footer>
   </body>
 </html>

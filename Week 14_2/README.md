@@ -1,100 +1,87 @@
-# Week 14_2
+# Week 14_2 — Server Systems Lab
 
-This folder contains the Node.js HTTP server assignment, a personal page that
-uses the server, a grade calculator, and four Node.js exercises.
+An interactive study of Node.js HTTP routing, asynchronous file reads, CommonJS modules, and student grade calculations. The assignment page includes a browser-side Request Lab, editable Grade Studio, and a Practice Workshop that displays the actual source files for all four exercises.
 
-## Assignment 1: Node.js HTTP server
+## Project structure
 
-From the repository root, install the server dependency and start the server:
+- `index.html`, `style.css`, `app.js` — the responsive, interactive assignment page.
+- `server.js` — creates and starts the built-in Node HTTP server.
+- `routes.js` — handles HTTP methods and route responses.
+- `students.json` — shared five-student demonstration dataset used by `/data`, the grade calculator, and the Grade Studio.
+- `grades.js`, `grade-utils.js`, `grades.json` — Node grade calculator, reusable grade functions, and generated output.
+- `exercises/` — four independently runnable Node exercises.
+- `personal-page/` — the separate Week 14_2 personal-page assignment and its server.
+
+## Install and start the HTTP server
+
+Use Node.js and npm. From this directory:
 
 ```bash
-cd "Week 14_2"
 npm install
+```
+
+Set the server port in the local `.env` file. Start from the example if needed:
+
+```bash
+cp .env.example .env
+```
+
+Then run:
+
+```bash
 npm start
 ```
 
-The server uses Node's built-in `http` module and reads `PORT` from `.env`.
-The default port is 3000; `.env.example` shows the expected setting.
+The default port is 3000. The server reads `PORT` from `.env`; do not commit `.env`. `.gitignore` excludes `.env` and `node_modules/`.
 
-| URL | Result |
+### Server endpoints
+
+| Method and path | Response |
 | --- | --- |
-| `http://localhost:3000/` | Welcome message |
-| `http://localhost:3000/time` | Current server time as JSON |
-| `http://localhost:3000/data` | Student records from `students.json` |
-| `http://localhost:3000/unknown` | HTTP 404 |
+| `GET /` | Plain text welcome message |
+| `GET /time` | JSON containing the server's current ISO time |
+| `GET /data` | Parsed contents of `students.json` |
+| `GET /unknown` | Plain text 404 response |
+| `POST /time` | 405 response because this server supports GET routes only |
 
-Routing is implemented in `routes.js`; `server.js` creates and starts the HTTP
-server. Non-GET requests return HTTP 405. The `/data` route reads and parses
-`students.json` on each request. File-read and JSON-parse errors return an HTTP
-500 JSON response instead of stopping the server.
+Query strings do not change route matching: `/time?source=lab` still uses `/time`. The `/data` route calls callback-based `fs.readFile()` and parses the file on each request. A file read or JSON parse failure returns JSON with status 500. The server also answers CORS preflight requests so the published page can call a server running on your own machine when local mode is enabled.
 
-## Assignment 2: Personal page
+## Use the browser assignment
 
-The existing personal page is in `personal-page/`. Start its separate server:
+Open `index.html` directly from GitHub Pages or serve this folder statically. The page has three sections:
 
-```bash
-cd "Week 14_2/personal-page"
-npm install
-npm start
-```
+1. **Request Lab** simulates the routes in your browser, displays status, body, response headers, duration, and recent request history. The simulated 500 examples are explicitly marked. Choose **Use local server** to send real requests to the address field; GitHub Pages itself never runs this Node server.
+2. **Grade Studio** edits names and three scores, validates each row, calculates averages to one decimal, letter grades, class statistics, and grade distribution immediately. It can add/remove rows, restore the sample, and download valid `students.json` or calculated `grades.json`. Browser edits only affect this page and its downloads.
+3. **Practice Workshop** explains each exercise, shows the expected output and run command, and loads the corresponding project source file into an expandable code panel. These are source explanations; the browser does not execute the Node scripts.
 
-Open `http://localhost:3001/`. The page uses `fetch()` to request the server's
-time and data endpoints. Its refresh button reloads both responses.
+The initial demonstration data is `Vision Parajuli`, `Rite Moktan`, `Prashna Rai`, `Sabhyata Chettri`, and `Kusum Ale Magar`, in that order. The scores are examples, not real academic records. The grade thresholds are A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, and F < 60. A grade of D or higher is passing.
 
-GitHub Pages hosts static files and cannot run Node.js backend code. Run the
-backend locally as shown above, or host it on a Node.js-compatible service and
-configure the page to use that server.
+## Run the Node grade calculator
 
-## Grade calculator
-
-From the `Week 14_2` directory, calculate each student's average, letter grade,
-and passing status and write the results to `grades.json`:
+From this directory:
 
 ```bash
 npm run grades
 ```
 
-The input data is in `students.json`; the grade rules are in `grade-utils.js`.
+The script reads `students.json`, calculates each average and grade using `grade-utils.js`, then writes the actual local `grades.json`. This is separate from the browser Grade Studio: browser edits do not write to the server's files.
 
-## Exercises
+## Run the four exercises
 
-Run each command from the `Week 14_2` directory:
-
-<a id="exercise-1"></a>
-### Exercise 1: Sync vs async file reading
+Run these commands from this directory:
 
 ```bash
 npm run exercise:1
-```
-
-Reads `students.json` synchronously, then asynchronously to show when the
-callback completes.
-
-<a id="exercise-2"></a>
-### Exercise 2: `module.exports` vs `exports`
-
-```bash
 npm run exercise:2
-```
-
-Shows properties added with `exports` and a function exported with
-`module.exports`.
-
-<a id="exercise-3"></a>
-### Exercise 3: List files with their sizes
-
-```bash
 npm run exercise:3
-```
-
-Lists regular files in this directory and prints each file's size in bytes.
-
-<a id="exercise-4"></a>
-### Exercise 4: Read JSON safely
-
-```bash
 npm run exercise:4
 ```
 
-Checks the valid `students.json`, missing `missing.json`, and intentionally
-invalid `broken.json` files, reporting failures without crashing.
+- **Exercise 1 — Sync vs async reading:** compares `readFileSync()` with callback-based `readFile()` and shows execution order.
+- **Exercise 2 — CommonJS modules:** compares named properties added through `exports` with a function assigned to `module.exports`.
+- **Exercise 3 — List files:** uses `readdir()` and `stat()` to report regular file sizes without traversing folders such as `node_modules`.
+- **Exercise 4 — Safe JSON reading:** handles valid JSON, a missing file, and an intentionally malformed JSON fixture without an uncaught error.
+
+## GitHub Pages and the Node backend
+
+GitHub Pages serves the static HTML, CSS, JavaScript, JSON, and source panels. It cannot execute `server.js`. The published Request Lab therefore starts in a clearly labelled browser simulation. To inspect actual server responses, install dependencies and start Node locally, then enable local mode and use the correct `http://localhost:<PORT>` address. The separate `personal-page/` app also has its own local server and instructions.

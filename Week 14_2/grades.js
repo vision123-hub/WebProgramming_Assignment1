@@ -19,16 +19,16 @@ try {
     return {
       name: student.name,
       scores: student.scores,
-      average: Number(average.toFixed(2)),
+      average: Number(average.toFixed(1)),
       grade: calculateGrade(average),
       passed: average >= 60
     };
   });
 
-  const classAverage = results.reduce(
-    (total, student) => total + student.average,
+  const classAverage = students.reduce(
+    (total, student) => total + calculateAverage(student.scores),
     0
-  ) / results.length;
+  ) / students.length;
 
   const passingStudents = results.filter(
     (student) => student.passed
