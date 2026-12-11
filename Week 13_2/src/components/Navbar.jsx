@@ -20,6 +20,7 @@ export default function Navbar({
         { to: '/', label: 'Assignments', end: true },
         { to: '/code-challenge/', label: 'Code Challenge' },
         { to: '/homework/', label: 'Homework' },
+        { to: '/exercises/', label: 'Forms Practice' },
       ];
 
   return (

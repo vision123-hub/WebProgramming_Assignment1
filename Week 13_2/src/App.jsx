@@ -7,12 +7,20 @@ import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ProjectDetail from './pages/ProjectDetail.jsx';
 import Projects from './pages/Projects.jsx';
+import FormsExercise from './pages/FormsExercise.jsx';
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout assignmentLabel="Week 13_2 · Assignments" />}>
         <Route index element={<AssignmentsHome />} />
+      </Route>
+
+      <Route
+        path="exercises"
+        element={<Layout assignmentLabel="Week 13_2 · Forms Practice" />}
+      >
+        <Route index element={<FormsExercise />} />
       </Route>
 
       <Route

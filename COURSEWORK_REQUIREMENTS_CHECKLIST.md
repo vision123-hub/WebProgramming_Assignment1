@@ -26,6 +26,7 @@ Primary source: `~/Downloads/WebPro_Week13_Fri_ReactRouter_v2.pdf`.
 | Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
 | Deployed nested project URL after the site-level Pages fallback; project filter/detail, assignment selector, and invalid/successful form behavior | PASS | Real Chrome check against the deployed site; 390px viewport had no overflow |
 | Assignment guide clarity and distinct portfolio/homework entry pages | PASS | Two-part selector has a genuine coursework image preview and homework route map; challenge and homework homepage copy/CTAs differ; original project/detail/contact functionality retained |
+| Optional React Forms practice inspired by the supplied Week 13 Friday reference | ADDED | `Week 13_2/src/pages/FormsExercise.jsx` adds controlled profile fields, validation, a capped bio, array-based skill selection, a live preview, and profile JSON copy; it remains separate from the two graded Router assignments |
 
 The old entry above claiming `Week 13_2/src/pages/PracticeExercises.jsx`
 exists is stale: that file is not in the current tree. The four StudyGuide

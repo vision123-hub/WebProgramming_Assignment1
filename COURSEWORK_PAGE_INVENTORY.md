@@ -1,6 +1,6 @@
 # Coursework HTML page inventory
 
-Generated 2026-12-12 from **99 HTML documents** outside dependency, build, and Lighthouse-report folders. This includes fallbacks, Vite source templates, and route entry documents; it is a file inventory, not a unique-assignment count. The table records each page title, page key, visual treatment, and loaded style source.
+Generated 2026-12-12 from **100 HTML documents** outside dependency, build, and Lighthouse-report folders. This includes fallbacks, Vite source templates, and route entry documents; it is a file inventory, not a unique-assignment count. The table records each page title, page key, visual treatment, and loaded style source.
 
 All original assignment content and controls are retained. The local `week11_1/` and `week11_2/` source trees are preexisting deletions not included in these commits; their deployed pages and assets were checked separately.
 
@@ -26,6 +26,7 @@ All original assignment content and controls are retained. The local `week11_1/`
 | `Week 13_1/student-profile-editor.html` | Student Profile Editor | `w13-1-student-profile-editor` | Accessible form studio with validation hierarchy, page-specific key/accent | shared coursework page art direction |
 | `Week 13_2/404.html` | Vision Parajuli — Portfolio | `—` | Week 13_2 rose-ink router fallback shell, page-specific key/accent | inline/app/redirect styles |
 | `Week 13_2/code-challenge/index.html` | Vision Parajuli — Portfolio | `—` | Rose-ink React Router portfolio and assignment folio, page-specific key/accent | inline/app/redirect styles |
+| `Week 13_2/exercises/index.html` | Vision Parajuli — Portfolio | `—` | Rose-ink React Forms practice studio, page-specific key/accent | inline/app/redirect styles |
 | `Week 13_2/homework/index.html` | Vision Parajuli — Portfolio | `—` | Rose-ink React Router portfolio and assignment folio, page-specific key/accent | inline/app/redirect styles |
 | `Week 13_2/index.html` | Vision Parajuli — Portfolio | `—` | Rose-ink React Router portfolio and assignment folio, page-specific key/accent | inline/app/redirect styles |
 | `Week 13_2/src/index.html` | Vision Parajuli — Portfolio | `—` | React/Vite source template; not independently deployed, page-specific key/accent | inline/app/redirect styles |

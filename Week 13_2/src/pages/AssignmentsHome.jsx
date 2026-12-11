@@ -79,6 +79,16 @@ export default function AssignmentsHome() {
           </article>
         ))}
       </section>
+
+      <aside className="forms-practice-callout">
+        <div className="forms-practice-callout__index">PRACTICE / 03</div>
+        <div>
+          <p className="eyebrow">OPTIONAL REACT FORMS LAB</p>
+          <h2>Turn form state into a live preview.</h2>
+          <p>Explore controlled inputs, validation, checkbox arrays, and a student profile card while keeping the two Router assignments above clear.</p>
+        </div>
+        <Link className="assignment-feature__link" to="/exercises/">Open Forms Practice <span aria-hidden="true">↗</span></Link>
+      </aside>
     </div>
   );
 }

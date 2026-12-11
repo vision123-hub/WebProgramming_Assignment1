@@ -12,7 +12,7 @@ await copyFile(
   new URL('index.html', distribution),
   new URL('404.html', projectRoot),
 );
-for (const assignment of ['code-challenge', 'homework']) {
+for (const assignment of ['code-challenge', 'homework', 'exercises']) {
   const assignmentDirectory = new URL(`${assignment}/`, projectRoot);
   await mkdir(assignmentDirectory, { recursive: true });
   await copyFile(
