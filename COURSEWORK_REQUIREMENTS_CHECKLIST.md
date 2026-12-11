@@ -24,7 +24,7 @@ Primary source: `~/Downloads/WebPro_Week13_Fri_ReactRouter_v2.pdf`.
 | Slide 39: shared React Router portfolio with separate project data and controlled Contact form | PASS | `homework` route tree; `src/pages/Contact.jsx` controls inputs, validates, reports feedback, and logs successful data |
 | BrowserRouter base path and Pages fallback | PASS | `vite.config.js`, `src/main.jsx`, `404.html`, and published folder fallback pages |
 | Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
-| Direct nested project URL after Pages fallback; project filter/detail, assignment selector, and invalid/successful form behavior | PASS | Real Chrome check against the production bundle; 390px viewport had no overflow |
+| Deployed nested project URL after the site-level Pages fallback; project filter/detail, assignment selector, and invalid/successful form behavior | PASS | Real Chrome check against the deployed site; 390px viewport had no overflow |
 
 The old entry above claiming `Week 13_2/src/pages/PracticeExercises.jsx`
 exists is stale: that file is not in the current tree. The four StudyGuide
@@ -41,7 +41,7 @@ Primary source: `~/Downloads/WebPro_Week14_Mon_APIIntegration_v2.pdf`.
 | --- | --- | --- |
 | Slides 26, 31, and 39: reusable `useFetch`, checked HTTP status, JSON, loading/error, repository list, filters, profile, and repository detail | PASS | `src/hooks/useFetch.js`, `pages/Home.jsx`, `About.jsx`, `Projects.jsx`, and `ProjectDetail.jsx` |
 | Slide 30 / 39: commit list on repository detail (five for challenge, three for homework) | PASS | `App.jsx` selects `commitCount={5}` for challenge and the detail component defaults to three |
-| Empty lists, absent descriptions/language/topics, HTTP errors and rate limits | PASS | Rendered fallback and error states are present in the page components and `useFetch.js` |
+| Empty lists, absent descriptions/language/topics, HTTP errors and rate limits | PASS (source handling) | Fallback and error states are present in the components and `useFetch.js`; no live API error was returned during verification |
 | Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
 | Live GitHub API behavior and rate-limit state during this re-audit | PASS (rate limit not exhausted) | Real browser loaded the profile, six actual repositories, and 3/3 homework and 5/5 challenge commits; no API errors during the check |
 
@@ -76,13 +76,12 @@ source templates, and duplicate generated entry documents, not 97 unique
 assignments. Ninety-four documents load a stylesheet; the two React source
 templates and Week 14_1 redirect fallback intentionally do not. Older static
 pages use shared subject-specific folio styling; the root page and the Week
-13_2/14_1 React apps and Week 14_2 lab use their own styling. A local
-reference scan found two missing legacy bundle references under
-`week11_1/index.html`; the corresponding directory deletions predate this
-re-audit and were left untouched. Treat that path as **FAIL / unresolved**
-in this local worktree until its intended Week 11_1 tree is restored or its
-link is redirected. The deletions are unstaged and are not part of this
-deployment.
+13_2/14_1 React apps and Week 14_2 lab use their own styling. The preexisting
+worktree has local deletions under `week11_1/` and `week11_2/`, so those local
+source trees were not rebuilt or staged. Both deployed Week 11 pages and their
+referenced JS, CSS, shared stylesheet, and folio script returned HTTP 200. The
+local inventory therefore remains **PARTIAL**, while the published routes are
+available. Those preexisting deletions remain outside this commit.
 
 The shared older-week styles now include subject-specific composition families
 (handmade paper, CSS specimen grid, coding bench, API instruments, book archive,
