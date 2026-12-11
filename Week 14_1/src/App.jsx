@@ -22,7 +22,7 @@ export default function App() {
           element={
             <ProjectDetail
               commitCount={5}
-              backTo="/code-challenge"
+              backTo="/code-challenge/"
               backLabel="Code Challenge"
             />
           }

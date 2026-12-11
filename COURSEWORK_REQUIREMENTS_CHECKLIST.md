@@ -22,9 +22,10 @@ Primary source: `~/Downloads/WebPro_Week13_Fri_ReactRouter_v2.pdf`.
 | --- | --- | --- |
 | Slide 28: Home, About, Projects, dynamic project detail, shared layout, technology filtering, active links, params, back navigation, and 404 | PASS | `Week 13_2/src/App.jsx`, page components, `data.js`, and `routePath.js`; nested `projects/:id` routes are present |
 | Slide 39: shared React Router portfolio with separate project data and controlled Contact form | PASS | `homework` route tree; `src/pages/Contact.jsx` controls inputs, validates, reports feedback, and logs successful data |
-| BrowserRouter base path and Pages fallback | PASS | `vite.config.js`, `src/main.jsx`, `404.html`, and published folder fallback pages |
+| BrowserRouter base path and Pages refresh behavior | PASS | `vite.config.js`, `src/main.jsx`, and `scripts/publish.mjs`; homepage, `code-challenge/`, and `exercises/` each have published route entry pages; the 404 fallback remains for dynamic details |
 | Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
 | Deployed nested project URL after the site-level Pages fallback; project filter/detail, assignment selector, and invalid/successful form behavior | PASS | Real Chrome check against the deployed site; 390px viewport had no overflow |
+| Assignment guide clarity and distinct portfolio/homework entry pages | PASS | Two-part selector has a genuine coursework image preview and homework route map; challenge and homework homepage copy/CTAs differ; original project/detail/contact functionality retained |
 
 The old entry above claiming `Week 13_2/src/pages/PracticeExercises.jsx`
 exists is stale: that file is not in the current tree. The four StudyGuide
@@ -43,6 +44,7 @@ Primary source: `~/Downloads/WebPro_Week14_Mon_APIIntegration_v2.pdf`.
 | Slide 30 / 39: commit list on repository detail (five for challenge, three for homework) | PASS | `App.jsx` selects `commitCount={5}` for challenge and the detail component defaults to three |
 | Empty lists, absent descriptions/language/topics, HTTP errors and rate limits | PASS (source handling) | Fallback and error states are present in the components and `useFetch.js`; no live API error was returned during verification |
 | Production build | PASS | `npm run build` completed on 2026-12-12 after the portfolio style update |
+| Challenge/Exercises direct URLs, refresh, navigation history, filters, and detail commit limit | PASS | Physical route shells published by the build; Chrome used live API data, confirmed all four filters, five challenge commits, and back/forward |
 | Live GitHub API behavior and rate-limit state during this re-audit | PASS (rate limit not exhausted) | Real browser loaded the profile, six actual repositories, and 3/3 homework and 5/5 challenge commits; no API errors during the check |
 
 The four-page Exercises route is a supplementary practice section in this
@@ -70,11 +72,12 @@ current user audit were checked directly.
 
 ### Whole-course page styling inventory
 
-Re-audit found 97 HTML documents after excluding package build, dependency,
+Re-audit found 99 HTML documents after excluding package build, dependency,
 and Lighthouse-report directories. This includes route fallbacks, two React
-source templates, and duplicate generated entry documents, not 97 unique
-assignments. Ninety-four documents load a stylesheet; the two React source
-templates and Week 14_1 redirect fallback intentionally do not. Older static
+source templates, explicit Week 14_1 route entries, and duplicate generated
+entry documents, not 99 unique assignments. Ninety-six documents load a
+stylesheet; the two React source templates and Week 14_1 redirect fallback
+intentionally do not. Older static
 pages use shared subject-specific folio styling; the root page and the Week
 13_2/14_1 React apps and Week 14_2 lab use their own styling. The preexisting
 worktree has local deletions under `week11_1/` and `week11_2/`, so those local
@@ -87,7 +90,7 @@ The shared older-week styles now include subject-specific composition families
 (handmade paper, CSS specimen grid, coding bench, API instruments, book archive,
 form studio, editorial reports, terminal notes, and component folios), with
 per-page identifiers and accent marks. Week 13_2, Week 14_1, and Week 14_2 have
-separate art direction. All 97 HTML documents were opened in Chrome at
+separate art direction. The current 99 HTML documents were opened in Chrome at
 desktop, tablet, and mobile widths. No horizontal overflow or JavaScript
 exceptions were recorded. That smoke test does not validate every legacy page's
 interactive outcomes; those remain **PARTIAL / NOT VERIFIED** unless an earlier

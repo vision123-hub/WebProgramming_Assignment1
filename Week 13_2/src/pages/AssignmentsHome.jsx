@@ -2,44 +2,80 @@ import { Link } from 'react-router-dom';
 
 const assignments = [
   {
-    label: 'Slide 28 · Code Challenge',
-    title: '4-Page Portfolio App',
+    number: '01',
+    label: 'SLIDE 28 · CODE CHALLENGE',
+    title: 'Build the portfolio routes',
     description:
-      'Build a shared-layout portfolio with Home, About, Projects, and dynamic project detail pages using React Router v6.',
+      'Create a four-page portfolio with a shared layout, a technology-filtered project index, and a detail page for each project.',
     to: '/code-challenge/',
-    link: 'Open the Code Challenge',
+    action: 'Open the Code Challenge',
+    preview: 'portfolio',
   },
   {
-    label: 'Slide 39 · Homework',
-    title: 'Connect Portfolio to React Router',
+    number: '02',
+    label: 'SLIDE 39 · HOMEWORK',
+    title: 'Connect the portfolio to Router',
     description:
-      'Rebuild the portfolio as a React single-page app with shared navigation, project data in data.js, project details, and a controlled Contact form.',
+      'Turn the portfolio into a React single-page app, keep project data separate, and add a controlled Contact form with validation.',
     to: '/homework/',
-    link: 'Open the Homework',
+    action: 'Open the Homework',
+    preview: 'routes',
   },
 ];
 
 export default function AssignmentsHome() {
   return (
     <div className="content-page assignment-index">
-      <header className="page-heading">
-        <p className="eyebrow">Week 13_2 · React Router v6</p>
-        <h1>Two assignments.<br /><em>Kept distinct.</em></h1>
+      <header className="assignment-intro">
+        <p className="eyebrow">WEEK 13_2 · REACT ROUTER</p>
+        <h1>One portfolio.<br /><em>Two assignments.</em></h1>
         <p>
-          These are the two tasks specified in the lecture slides. Choose an
-          assignment to open its own portfolio route and navigation.
+          Start with the four-page Code Challenge, then open the Homework to
+          see the portfolio extended with a Contact form. Each part has its own
+          routes and navigation.
         </p>
       </header>
 
-      <section className="assignment-grid" aria-label="Week 13_2 assignments">
+      <section className="assignment-pair" aria-label="Week 13_2 assignment parts">
         {assignments.map((assignment) => (
-          <article className="assignment-card" key={assignment.label}>
-            <p className="eyebrow">{assignment.label}</p>
-            <h2>{assignment.title}</h2>
-            <p>{assignment.description}</p>
-            <Link className="text-link" to={assignment.to}>
-              {assignment.link} <span aria-hidden="true">→</span>
-            </Link>
+          <article
+            className={`assignment-feature assignment-feature--${assignment.preview}`}
+            key={assignment.label}
+          >
+            <div className="assignment-feature__preview">
+              {assignment.preview === 'portfolio' ? (
+                <>
+                  <div className="preview-window-bar" aria-hidden="true"><i /><i /><i /><span>PROJECT INDEX</span></div>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/api-applications.png`}
+                    alt="Screenshot of the API applications coursework project featured in the portfolio."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <p className="preview-caption"><span>01 / SELECTED WORK</span><span>PROJECT → DETAIL</span></p>
+                </>
+              ) : (
+                <div className="route-preview" aria-label="Homework route map">
+                  <p className="route-preview__label">HOMEWORK ROUTE MAP</p>
+                  <ol>
+                    <li><span>01</span><code>/</code><small>Home</small></li>
+                    <li><span>02</span><code>/about</code><small>About</small></li>
+                    <li><span>03</span><code>/projects</code><small>Index</small></li>
+                    <li><span>04</span><code>/projects/:id</code><small>Detail</small></li>
+                    <li><span>05</span><code>/contact</code><small>Form</small></li>
+                  </ol>
+                  <p className="route-preview__note">Shared layout · controlled fields · submission feedback</p>
+                </div>
+              )}
+            </div>
+            <div className="assignment-feature__copy">
+              <p className="assignment-feature__label"><span>{assignment.number}</span>{assignment.label}</p>
+              <h2>{assignment.title}</h2>
+              <p>{assignment.description}</p>
+              <Link className="assignment-feature__link" to={assignment.to}>
+                {assignment.action}<span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </article>
         ))}
       </section>

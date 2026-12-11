@@ -21,32 +21,57 @@ const statistics = [
 ];
 
 export default function Home({ basePath = '' }) {
+  const isHomework = basePath === 'homework';
+  const isCodeChallenge = basePath === 'code-challenge';
+
   return (
-    <div className="home-page">
+    <div className={`home-page${isCodeChallenge ? ' home-page--challenge' : ''}${isHomework ? ' home-page--homework' : ''}`}>
       <section className="hero-panel" aria-labelledby="home-title">
         <div className="hero-panel__copy">
           <p className="eyebrow">
             <span className="eyebrow__rule" />
-            Computer Science · Gachon University
+            {isCodeChallenge
+              ? 'SLIDE 28 · CODE CHALLENGE'
+              : isHomework
+                ? 'SLIDE 39 · HOMEWORK'
+                : 'WEEK 13_2 · REACT ROUTER'}
           </p>
           <h1 id="home-title">
             Hello, I&apos;m
             <span>Vision<span className="accent">.</span></span>
           </h1>
-          <p className="hero-panel__role">A student who likes to make things for the web.</p>
+          <p className="hero-panel__role">
+            {isCodeChallenge
+              ? 'A four-page portfolio, connected with React Router.'
+              : isHomework
+                ? 'My coursework portfolio, with a working Contact form.'
+                : 'A student who likes to make things for the web.'}
+          </p>
           <p className="hero-panel__intro">
-            I&apos;m a Computer Science student at Gachon University, interested
-            in programming, web development, and practical software projects.
-            This is a collection of things I&apos;ve been learning by building.
+            {isCodeChallenge
+              ? 'This challenge brings Home, About, Projects, and dynamic project details together in one shared portfolio layout.'
+              : isHomework
+                ? 'The homework keeps the shared portfolio routes and adds a controlled Contact form with validation and clear submission feedback.'
+                : 'I’m a Computer Science student at Gachon University. This portfolio gathers practical projects I’ve made while learning for the web.'}
           </p>
           <div className="button-row">
             <Link className="button button--primary" to={assignmentPath(basePath, 'projects')}>
-              Explore my projects <span aria-hidden="true">↗</span>
+              {isHomework ? 'View homework projects' : 'Browse my projects'} <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="button button--quiet" to={assignmentPath(basePath, 'about')}>
-              A little about me
-            </Link>
+            {isHomework ? (
+              <Link className="button button--quiet" to={assignmentPath(basePath, 'contact')}>Open the Contact form</Link>
+            ) : (
+              <Link className="button button--quiet" to={assignmentPath(basePath, 'about')}>A little about me</Link>
+            )}
           </div>
+          {(isCodeChallenge || isHomework) && (
+            <p className="portfolio-route-note">
+              <span>{isCodeChallenge ? 'ROUTE STUDY' : 'HOMEWORK ADDITION'}</span>
+              {isCodeChallenge
+                ? 'Home  /  About  /  Projects  /projects/:id'
+                : 'Contact  /  controlled fields  /  validation  /  feedback'}
+            </p>
+          )}
           <p className="hero-panel__location">
             <span className="status-dot" aria-hidden="true" />
             Learning, building, and growing one project at a time
