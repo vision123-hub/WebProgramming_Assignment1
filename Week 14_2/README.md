@@ -20,11 +20,13 @@ The default port is 3000; `.env.example` shows the expected setting.
 | --- | --- |
 | `http://localhost:3000/` | Welcome message |
 | `http://localhost:3000/time` | Current server time as JSON |
-| `http://localhost:3000/data` | Contents of `data.json` |
+| `http://localhost:3000/data` | Student records from `students.json` |
 | `http://localhost:3000/unknown` | HTTP 404 |
 
-Non-GET requests return HTTP 405. File-read and JSON-parse errors from `/data`
-return an HTTP 500 JSON response instead of stopping the server.
+Routing is implemented in `routes.js`; `server.js` creates and starts the HTTP
+server. Non-GET requests return HTTP 405. The `/data` route reads and parses
+`students.json` on each request. File-read and JSON-parse errors return an HTTP
+500 JSON response instead of stopping the server.
 
 ## Assignment 2: Personal page
 
