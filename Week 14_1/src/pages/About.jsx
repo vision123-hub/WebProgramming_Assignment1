@@ -48,12 +48,13 @@ export default function About() {
           )}
           <div>
             <p className="eyebrow">GitHub profile</p>
-            <h2>{profile.name || profile.login || 'vision123-hub'}</h2>
-            {profile.bio && <p>{profile.bio}</p>}
+            <h2>{profile.name || 'Vision Parajuli'}</h2>
+            <p className="profile-username">@{profile.login || 'vision123-hub'}</p>
+            <p>{profile.bio || 'No bio provided on GitHub.'}</p>
             <p><strong>{profile.followers ?? '—'}</strong> followers · <strong>{profile.following ?? '—'}</strong> following</p>
             <p><strong>{profile.public_repos ?? '—'}</strong> public repositories</p>
             {profile.html_url && (
-              <a className="button" href={profile.html_url} target="_blank" rel="noreferrer">View GitHub Profile ↗</a>
+              <a className="button" href={profile.html_url} target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
             )}
           </div>
         </article>

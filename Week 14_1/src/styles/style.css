@@ -135,6 +135,7 @@ h1, h2, h3 { line-height: 1.18; }
 .profile-card h2 { margin: 0.25rem 0 0.65rem; font-family: var(--serif); font-size: 1.8rem; font-weight: 500; }
 .profile-card > p:not(.eyebrow) { color: var(--muted); font-size: 0.84rem; }
 .profile-card a { font-size: 0.82rem; font-weight: 700; }
+.profile-username { margin-bottom: 0.55rem; color: var(--muted); font-size: 0.8rem; }
 .message {
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
@@ -186,9 +187,13 @@ h1, h2, h3 { line-height: 1.18; }
 .repo-card > a { font-size: 0.78rem; font-weight: 700; }
 .repo-topics { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.9rem; padding: 0; list-style: none; }
 .repo-topics li { padding: 0.2rem 0.5rem; border: 1px solid #e6d3d0; background: #fff8f6; color: #66595a; font-size: 0.68rem; }
+.repo-topic-empty { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.74rem; }
 .repo-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .repo-links a { font-size: 0.78rem; font-weight: 700; }
 .exercise-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.exercise-nav, .exercise-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.exercise-demo-result { margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--rose); background: #fff8f6; }
+.exercise-demo-result p:last-child { margin-bottom: 0; }
 .exercise-panel { min-width: 0; padding: clamp(1.2rem, 3vw, 1.7rem); border: 1px solid var(--line); background: var(--surface); }
 .exercise-panel h2 { margin: 0.2rem 0 0.6rem; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
 .exercise-panel > p:not(.eyebrow) { color: var(--muted); }

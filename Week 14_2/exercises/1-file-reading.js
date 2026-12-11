@@ -1,31 +1,43 @@
 const fs = require('fs');
 const path = require('path');
 
-const dataPath = path.join(__dirname, '..', 'data.json');
+const filePath = path.join(__dirname, '..', 'students.json');
 
-console.log('Synchronous read:');
 try {
-  const contents = fs.readFileSync(dataPath, 'utf8');
-  console.log(JSON.stringify(JSON.parse(contents), null, 2));
+  const syncData = fs.readFileSync(filePath, 'utf8');
+  const students = JSON.parse(syncData);
+
+  console.log(
+    '1. sync read finished:',
+    students.length,
+    'students'
+  );
 } catch (error) {
-  console.error(`Could not read the data synchronously: ${error.message}`);
+  console.error('Sync read failed:', error.message);
   process.exitCode = 1;
 }
 
-console.log('Asynchronous read:');
-fs.readFile(dataPath, 'utf8', (error, contents) => {
+console.log(
+  '2. this line ran while the async read was still going'
+);
+
+fs.readFile(filePath, 'utf8', (error, contents) => {
   if (error) {
-    console.error(`Could not read the data asynchronously: ${error.message}`);
+    console.error('Async read failed:', error.message);
     process.exitCode = 1;
     return;
   }
 
   try {
-    console.log(JSON.stringify(JSON.parse(contents), null, 2));
+    const students = JSON.parse(contents);
+
+    console.log(
+      '3. async read finished:',
+      students[0].name,
+      'is first'
+    );
   } catch (parseError) {
-    console.error(`The data file is not valid JSON: ${parseError.message}`);
+    console.error('Invalid JSON:', parseError.message);
     process.exitCode = 1;
   }
 });
-
-console.log('This line runs before the asynchronous read finishes.');

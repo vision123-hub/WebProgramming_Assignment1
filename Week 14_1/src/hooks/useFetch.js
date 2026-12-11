@@ -50,9 +50,9 @@ export default function useFetch(url) {
           throw new Error(`GitHub request failed (HTTP ${response.status}).`);
         }
         const result = await response.json();
-        setData(result);
+        if (!controller.signal.aborted) setData(result);
       } catch (requestError) {
-        if (requestError.name !== 'AbortError') {
+        if (!controller.signal.aborted && requestError.name !== 'AbortError') {
           setError(requestError.message || 'Could not connect to the GitHub API.');
         }
       } finally {

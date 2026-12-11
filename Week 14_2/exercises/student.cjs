@@ -1,2 +1,6 @@
 exports.name = 'Vision Parajuli';
-exports.major = 'Computer Science';
+exports.course = 'Web Programming';
+
+exports.describe = function () {
+  return `${this.name} studies ${this.course}`;
+};

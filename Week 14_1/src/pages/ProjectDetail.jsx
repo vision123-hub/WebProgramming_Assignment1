@@ -1,18 +1,22 @@
 import { useParams, Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch.js';
 
-export default function ProjectDetail() {
+export default function ProjectDetail({
+  commitCount = 3,
+  backTo = '/projects',
+  backLabel = 'projects',
+}) {
   const { name } = useParams();
   const safeName = encodeURIComponent(name || '');
   const repoUrl = `https://api.github.com/repos/vision123-hub/${safeName}`;
-  const commitsUrl = `${repoUrl}/commits?per_page=3`;
+  const commitsUrl = `${repoUrl}/commits?per_page=${commitCount}`;
   const repoRequest = useFetch(repoUrl);
   const commitsRequest = useFetch(commitsUrl);
   const commits = Array.isArray(commitsRequest.data) ? commitsRequest.data : [];
 
   return (
     <section className="content-page">
-      <Link className="back-link" to="/projects">← Back to projects</Link>
+      <Link className="back-link" to={backTo}>← Back to {backLabel}</Link>
       {repoRequest.loading && <p role="status">Loading repository...</p>}
       {repoRequest.error && (
         <div className="message error" role="alert">
@@ -35,12 +39,20 @@ export default function ProjectDetail() {
             <div><dt>Created</dt><dd>{repoRequest.data.created_at ? new Date(repoRequest.data.created_at).toLocaleDateString() : 'Not listed'}</dd></div>
             <div><dt>Updated</dt><dd>{repoRequest.data.updated_at ? new Date(repoRequest.data.updated_at).toLocaleDateString() : 'Not listed'}</dd></div>
           </dl>
+          <section aria-label="Repository topics">
+            <h2>Topics</h2>
+            {Array.isArray(repoRequest.data.topics) && repoRequest.data.topics.length > 0 ? (
+              <ul className="repo-topics">
+                {repoRequest.data.topics.map((topic) => <li key={topic}>{topic}</li>)}
+              </ul>
+            ) : <p className="repo-topic-empty">No topics listed.</p>}
+          </section>
           {repoRequest.data.html_url && (
-            <a className="button primary" href={repoRequest.data.html_url} target="_blank" rel="noreferrer">
+            <a className="button primary" href={repoRequest.data.html_url} target="_blank" rel="noopener noreferrer">
               Open repository on GitHub ↗
             </a>
           )}
-          <h2>Latest commits</h2>
+          <h2>Last {commitCount} commits</h2>
           {commitsRequest.loading && <p role="status">Loading commits...</p>}
           {commitsRequest.error && (
             <div className="message error" role="alert">
@@ -53,7 +65,7 @@ export default function ProjectDetail() {
           )}
           {commits.length > 0 && (
             <ul className="commit-list">
-              {commits.slice(0, 3).map((commit) => (
+              {commits.slice(0, commitCount).map((commit) => (
                 <li key={commit.sha}>
                   <strong>{commit.commit?.message || 'Commit message unavailable'}</strong>
                   <p>

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Vision Parajuli",
+    "scores": [
+      90,
+      85,
+      95
+    ],
+    "average": 90,
+    "grade": "A",
+    "passed": true
+  },
+  {
+    "name": "Alex Kim",
+    "scores": [
+      75,
+      80,
+      70
+    ],
+    "average": 75,
+    "grade": "C",
+    "passed": true
+  },
+  {
+    "name": "Mina Park",
+    "scores": [
+      95,
+      92,
+      98
+    ],
+    "average": 95,
+    "grade": "A",
+    "passed": true
+  },
+  {
+    "name": "Sam Lee",
+    "scores": [
+      60,
+      65,
+      70
+    ],
+    "average": 65,
+    "grade": "D",
+    "passed": true
+  },
+  {
+    "name": "Jamie Choi",
+    "scores": [
+      45,
+      55,
+      50
+    ],
+    "average": 50,
+    "grade": "F",
+    "passed": false
+  }
+]

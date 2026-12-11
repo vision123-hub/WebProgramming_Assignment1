@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Vision Parajuli",
+    "scores": [90, 85, 95]
+  },
+  {
+    "name": "Alex Kim",
+    "scores": [75, 80, 70]
+  },
+  {
+    "name": "Mina Park",
+    "scores": [95, 92, 98]
+  },
+  {
+    "name": "Sam Lee",
+    "scores": [60, 65, 70]
+  },
+  {
+    "name": "Jamie Choi",
+    "scores": [45, 55, 50]
+  }
+]

@@ -2,31 +2,58 @@ const fs = require('fs/promises');
 const path = require('path');
 
 async function readJson(filePath) {
-  let contents;
-
   try {
-    contents = await fs.readFile(filePath, 'utf8');
-  } catch (error) {
-    throw new Error(`Could not read ${path.basename(filePath)}: ${error.message}`);
-  }
-
-  try {
+    const contents = await fs.readFile(filePath, 'utf8');
     return JSON.parse(contents);
   } catch (error) {
-    throw new Error(`${path.basename(filePath)} contains invalid JSON: ${error.message}`);
+    if (error.code === 'ENOENT') {
+      throw new Error(
+        `file not found: ${path.basename(filePath)}`
+      );
+    }
+
+    if (error instanceof SyntaxError) {
+      throw new Error(
+        `invalid JSON (${error.name})`
+      );
+    }
+
+    throw error;
   }
 }
 
-const filePath = path.resolve(
-  process.argv[2] || path.join(__dirname, '..', 'data.json'),
-);
+async function checkFile(filePath) {
+  try {
+    const data = await readJson(filePath);
 
-readJson(filePath)
-  .then((data) => {
-    console.log('JSON data loaded successfully:');
-    console.log(JSON.stringify(data, null, 2));
-  })
-  .catch((error) => {
-    console.error(error.message);
-    process.exitCode = 1;
-  });
+    const itemCount = Array.isArray(data)
+      ? data.length
+      : Object.keys(data).length;
+
+    console.log(
+      `${path.relative(process.cwd(), filePath)}  ok, ${itemCount} items`
+    );
+  } catch (error) {
+    console.log(
+      `${path.relative(process.cwd(), filePath)}  failed: ${error.message}`
+    );
+  }
+}
+
+async function main() {
+  const baseDirectory = path.join(__dirname, '..');
+
+  await checkFile(
+    path.join(baseDirectory, 'students.json')
+  );
+
+  await checkFile(
+    path.join(baseDirectory, 'missing.json')
+  );
+
+  await checkFile(
+    path.join(baseDirectory, 'broken.json')
+  );
+}
+
+main();

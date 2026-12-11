@@ -8,6 +8,7 @@ export default function Navbar() {
         <NavLink to="/">Home</NavLink>
         <NavLink to="/about">About</NavLink>
         <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/code-challenge">Code Challenge</NavLink>
         <NavLink to="/exercises">Exercises</NavLink>
       </nav>
     </header>
