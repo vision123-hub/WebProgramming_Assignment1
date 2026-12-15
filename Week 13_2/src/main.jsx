@@ -12,13 +12,18 @@ if (window.location.protocol === 'file:') {
 } else {
   appBase = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
 }
-if (window.location.pathname === `${appBase}index.html`) {
-  window.history.replaceState(
-    null,
-    '',
-    `${appBase}${window.location.search}${window.location.hash}`,
-  );
-}
+// GitHub Pages serves index.html for directory URLs, but React Router
+  // needs the path without the trailing index.html segment to match routes.
+  const pathname = window.location.pathname;
+  if (pathname.endsWith('/index.html')) {
+    window.history.replaceState(
+      null,
+      '',
+      pathname.slice(0, -'index.html'.length) +
+        window.location.search +
+        window.location.hash,
+    );
+  }
 
 const fallbackLocation = new URLSearchParams(window.location.search).get('p');
 if (window.location.protocol !== 'file:' && fallbackLocation?.startsWith('/') && !fallbackLocation.startsWith('//')) {
