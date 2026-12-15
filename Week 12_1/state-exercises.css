@@ -1,0 +1,258 @@
+/* Week 12_1 · Study Guide state exercises — taped index cards
+   on graph paper. A practice notebook page, deliberately unlike the
+   scoreboard counter and the market cart next to it. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+  background-color: #eef3ec;
+  background-image:
+    linear-gradient(rgb(46 125 79 / 12%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(46 125 79 / 12%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: #26332a;
+}
+
+.exercises-page {
+  width: min(100% - 2rem, 46rem);
+  margin: 0 auto;
+  padding: 2.2rem 0 4rem;
+}
+
+.exercises-back {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: #2e7d4f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.exercises-back:hover {
+  text-decoration: underline;
+}
+
+.exercises-header {
+  margin-bottom: 2rem;
+}
+
+.exercises-header p {
+  margin: 0 0 0.35rem;
+  color: #b5461f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exercises-header h1 {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.6rem, 8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.exercises-header .lede {
+  max-width: 36rem;
+  margin-top: 0.7rem;
+  color: #5d6f61;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.exercise-card {
+  position: relative;
+  margin-bottom: 1.6rem;
+  padding: 1.9rem 1.5rem 1.5rem;
+  border: 2px solid #26332a;
+  border-radius: 4px;
+  background: #fffef8;
+  box-shadow: 5px 6px 0 rgb(38 51 42 / 18%);
+}
+
+.exercise-card::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgb(255 233 168 / 85%);
+  border-left: 2px dashed rgb(38 51 42 / 25%);
+  border-right: 2px dashed rgb(38 51 42 / 25%);
+}
+
+.exercise-card:nth-of-type(odd) {
+  transform: rotate(-0.5deg);
+}
+
+.exercise-card:nth-of-type(even) {
+  transform: rotate(0.6deg);
+}
+
+.exercise-card h2 {
+  margin: 0 0 0.4rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.exercise-card .task {
+  margin: 0 0 1.1rem;
+  color: #5d6f61;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.toggle-detail button,
+.task-form button,
+.scoreboard button {
+  border: 2px solid #26332a;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  background: #2e7d4f;
+  color: #fffef8;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.toggle-detail button:hover,
+.task-form button:hover,
+.scoreboard button:hover {
+  background: #256b41;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e4572e;
+  outline-offset: 3px;
+}
+
+.detail-text {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 6px solid #ffcf56;
+  background: #fdf3da;
+  line-height: 1.6;
+}
+
+.task-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.task-form input {
+  flex: 1 1 14rem;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #26332a;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.task-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.2rem;
+  border-bottom: 2px dotted #b9c8ba;
+  font-weight: 600;
+}
+
+.task-remove {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #fffef8 !important;
+  color: #b3261e !important;
+  font-size: 1rem !important;
+}
+
+.task-remove:hover {
+  background: #ffe9e5 !important;
+}
+
+.task-empty {
+  margin: 1rem 0 0;
+  color: #8a9a8d;
+  font-style: italic;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.player-score {
+  padding: 1rem;
+  border: 2px dashed #2e7d4f;
+  border-radius: 10px;
+  background: #f2f8f0;
+  text-align: center;
+}
+
+.player-score h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.player-score .score {
+  margin: 0 0 0.8rem;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.player-score .controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.player-score .controls button {
+  min-width: 46px;
+}
+
+.scoreboard-total {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+}

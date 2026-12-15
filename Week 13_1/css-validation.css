@@ -1,0 +1,184 @@
+/* CSS Validation — instrument specimen sheet.
+   Two-column gauge layout. Validity is shown with a thick side bar and
+   tint (:valid always; :invalid only once the field was touched, via
+   :user-invalid, so the sheet does not open covered in red).
+   Standalone file for this page; the submit script is unchanged. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 54px 18px 60px;
+  font-family: 'Archivo', Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(rgb(20 40 70 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 40 70 / 7%) 1px, transparent 1px),
+    #eef2f5;
+  background-size: 34px 34px;
+  color: #14284a;
+}
+
+.page-back {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 7px 13px;
+  border: 2px solid #14284a;
+  background: #fff;
+  color: #14284a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #14284a;
+}
+
+.page-back:hover {
+  background: #ffcf56;
+}
+
+.container {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 34px 36px 30px;
+  border-top: 10px solid #14284a;
+  background: #fff;
+  box-shadow: 0 18px 44px rgb(20 40 70 / 16%);
+}
+
+.container::before {
+  content: 'SPECIMEN 13_1-A · CSS VALIDITY PSEUDO-CLASSES';
+  display: block;
+  margin-bottom: 10px;
+  color: #53708f;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.description {
+  max-width: 56ch;
+  margin: 12px 0 28px;
+  color: #53708f;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+.form-group {
+  min-width: 0;
+  margin: 0 0 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 2px solid #9db4cc;
+  border-left-width: 9px;
+  border-radius: 3px;
+  background: #fbfdff;
+  color: #14284a;
+  font: inherit;
+  font-size: 15px;
+}
+
+input:valid,
+select:valid {
+  border-color: #1e7a4c;
+  border-left-color: #1e7a4c;
+  background: #eefaf1;
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: #b3261e;
+  border-left-color: #b3261e;
+  background: #fff1ef;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid rgb(228 87 46 / 45%);
+  outline-offset: 2px;
+}
+
+.hint {
+  display: block;
+  margin-top: 6px;
+  color: #6b829e;
+  font-size: 12.5px;
+}
+
+button {
+  grid-column: 1 / -1;
+  min-height: 50px;
+  margin-top: 6px;
+  border: 2px solid #14284a;
+  border-radius: 3px;
+  background: #14284a;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4572e;
+  border-color: #e4572e;
+}
+
+button:focus-visible {
+  outline: 3px solid #e4572e;
+  outline-offset: 3px;
+}
+
+.result {
+  min-height: 1.5em;
+  margin: 18px 0 0;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 26px 20px 24px;
+  }
+}

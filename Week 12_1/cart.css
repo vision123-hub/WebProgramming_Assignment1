@@ -1,0 +1,309 @@
+/* Week 12_1 · Interactive Shopping Cart — neighbourhood market poster.
+   Striped awning header, price-sticker product cards, and a cart panel
+   that reads like a till receipt. Standalone file, nothing shared. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+  background: #fdf3da;
+  color: #22301f;
+}
+
+header {
+  padding: 30px 7% 26px;
+  border-bottom: 4px solid #22301f;
+  background:
+    repeating-linear-gradient(90deg, #2e7d4f 0 44px, #fdf3da 44px 88px);
+  background-position: 0 0;
+  background-size: 100% 14px;
+  background-repeat: no-repeat;
+  background-color: #2e7d4f;
+  color: #fff7e0;
+}
+
+header h1 {
+  margin: 14px 0 4px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 0;
+  color: #dcefd9;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.store-back {
+  color: #ffe9a8;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.store-back:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 34px auto;
+  padding: 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  align-items: start;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.section-title::after {
+  content: ' · five everyday things';
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8a7a52;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #22301f;
+  border-radius: 16px;
+  background: #fffdf4;
+  box-shadow: 5px 5px 0 #22301f;
+}
+
+.product-card img {
+  width: 100%;
+  height: 185px;
+  display: block;
+  object-fit: cover;
+  background: #eee4c8;
+}
+
+.product-info {
+  padding: 18px 18px 20px;
+}
+
+.product-info h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.price {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 3px 12px;
+  border: 2px solid #22301f;
+  border-radius: 999px;
+  background: #ffcf56;
+  color: #22301f;
+  font-size: 15px;
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #e4572e;
+  outline-offset: 3px;
+}
+
+.add-button {
+  width: 100%;
+  border: 2px solid #22301f;
+  background: #2e7d4f;
+  color: #fff7e0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.add-button:hover {
+  background: #256b41;
+}
+
+.cart-panel {
+  position: sticky;
+  top: 20px;
+  padding: 22px 22px 24px;
+  border: 2px solid #22301f;
+  border-radius: 6px 6px 16px 16px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 25px, rgb(34 48 31 / 6%) 25px 26px),
+    #fffdf4;
+  box-shadow: 5px 5px 0 #22301f;
+}
+
+.cart-panel::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 10px;
+  background: linear-gradient(45deg, transparent 8px, #fffdf4 0) 0 0 / 16px 16px repeat-x;
+}
+
+.cart-panel h2 {
+  margin: 4px 0 18px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 18px 4px 24px;
+  color: #8a7a52;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.cart-item {
+  padding: 15px 0;
+  border-bottom: 2px dashed #d8c9a3;
+}
+
+.cart-item h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.item-price {
+  color: #8a7a52;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.quantity-controls button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #22301f;
+  border-radius: 50%;
+  background: #ffcf56;
+  color: #22301f;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.quantity-controls button:hover {
+  background: #2e7d4f;
+  color: #fff7e0;
+}
+
+.remove-button {
+  padding: 6px 4px;
+  background: transparent;
+  color: #b3261e;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.total-section {
+  padding-top: 18px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.item-count {
+  margin-top: 8px;
+  color: #8a7a52;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.clear-button {
+  width: 100%;
+  margin-top: 16px;
+  border: 2px solid #22301f;
+  background: #fffdf4;
+  color: #22301f;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.clear-button:hover:not(:disabled) {
+  background: #ffcf56;
+}
+
+.clear-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+footer {
+  padding: 26px 15px 34px;
+  color: #8a7a52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 750px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 450px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

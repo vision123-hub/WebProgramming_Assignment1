@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="Week 13 React forms code challenge: a validated three-step registration wizard.">
+  <title>Multi-Step Registration · Week 13_1</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="multi-step.css">
+</head>
+<body data-course-page="w13-1-multi-step-registration">
+    <a class="page-back" href="../index.html">← Coursework archive</a>
+  <main class="wizard-shell">
+    <a class="wizard-back" href="../index.html#week-thirteen-heading">← Back to the coursework homepage</a>
+    <div id="root"></div>
+  </main>
+  <script type="text/babel">
+    const { useState } = React;
+    const initialValues = {
+      name: '', email: '', username: '', password: '', confirmPassword: '',
+      role: '', subscribe: false
+    };
+
+    function validateStep(step, values) {
+      const errors = {};
+      if (step === 1) {
+        if (values.name.trim().length < 2) errors.name = 'Enter a name with at least 2 characters.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
+      }
+      if (step === 2) {
+        if (values.username.trim().length < 3) errors.username = 'Username must contain at least 3 characters.';
+        else if (/\s/.test(values.username)) errors.username = 'Username cannot contain spaces.';
+        if (values.password.length < 8) errors.password = 'Password must contain at least 8 characters.';
+        if (!values.confirmPassword || values.confirmPassword !== values.password) errors.confirmPassword = 'Passwords must match.';
+      }
+      if (step === 3 && !values.role) errors.role = 'Choose a role to continue.';
+      return errors;
+    }
+
+    function RegistrationWizard() {
+      const [step, setStep] = useState(1);
+      const [values, setValues] = useState(initialValues);
+      const [touched, setTouched] = useState({});
+      const [submitted, setSubmitted] = useState(false);
+      const stepErrors = validateStep(step, values);
+      const canContinue = Object.keys(stepErrors).length === 0;
+
+      function update(field, value) {
+        setValues((current) => ({ ...current, [field]: value }));
+        setSubmitted(false);
+      }
+
+      function fieldError(field) {
+        const error = stepErrors[field];
+        if (!error || !touched[field]) return null;
+        return <span className="wizard-error" id={`${field}-error`}>{error}</span>;
+      }
+
+      function handleNext() {
+        setTouched((current) => ({ ...current, ...Object.fromEntries(Object.keys(stepErrors).map((field) => [field, true])) }));
+        if (canContinue && step < 3) setStep((current) => current + 1);
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        const errors = validateStep(3, values);
+        if (Object.keys(errors).length) return;
+        const fullFormObject = { ...values };
+        console.log('Week 13_1 registration form:', fullFormObject);
+        setSubmitted(true);
+      }
+
+      return (
+        <section className="wizard-card" aria-labelledby="wizard-title">
+          <p className="assignment__eyebrow">WEEK 13_1 · REACT FORMS CODE CHALLENGE</p>
+          <h1 id="wizard-title">Multi-Step Registration</h1>
+          <p className="wizard-intro">Three stops: your details, your account, then a role and a final check of the ticket. Going back never loses what you typed.</p>
+          <ol className="wizard-progress" aria-label="Registration progress">
+            {['Personal Info', 'Account Setup', 'Preferences & Review'].map((label, index) => (
+              <li key={label} aria-current={step === index + 1 ? 'step' : undefined}>
+                <span>Step {index + 1}</span>{label}
+              </li>
+            ))}
+          </ol>
+
+          <form onSubmit={handleSubmit} noValidate>
+            {step === 1 && (
+              <section className="wizard-step" aria-labelledby="step-one-title">
+                <h2 id="step-one-title">Personal information</h2>
+                <div className="wizard-field">
+                  <label htmlFor="wizard-name">Name</label>
+                  <input id="wizard-name" autoComplete="name" value={values.name} onChange={(event) => update('name', event.target.value)} onBlur={() => setTouched((current) => ({ ...current, name: true }))} aria-invalid={Boolean(touched.name && stepErrors.name)} aria-describedby={touched.name && stepErrors.name ? 'name-error' : undefined} />
+                  {fieldError('name')}
+                </div>
+                <div className="wizard-field">
+                  <label htmlFor="wizard-email">Email</label>
+                  <input id="wizard-email" type="email" autoComplete="email" value={values.email} onChange={(event) => update('email', event.target.value)} onBlur={() => setTouched((current) => ({ ...current, email: true }))} aria-invalid={Boolean(touched.email && stepErrors.email)} aria-describedby={touched.email && stepErrors.email ? 'email-error' : undefined} />
+                  {fieldError('email')}
+                </div>
+              </section>
+            )}
+
+            {step === 2 && (
+              <section className="wizard-step" aria-labelledby="step-two-title">
+                <h2 id="step-two-title">Account setup</h2>
+                <div className="wizard-field">
+                  <label htmlFor="wizard-username">Username</label>
+                  <input id="wizard-username" autoComplete="username" value={values.username} onChange={(event) => update('username', event.target.value)} onBlur={() => setTouched((current) => ({ ...current, username: true }))} aria-invalid={Boolean(touched.username && stepErrors.username)} aria-describedby={touched.username && stepErrors.username ? 'username-error' : undefined} />
+                  {fieldError('username')}
+                  <small className="wizard-hint">At least 3 characters; no spaces.</small>
+                </div>
+                <div className="wizard-field">
+                  <label htmlFor="wizard-password">Password</label>
+                  <input id="wizard-password" type="password" autoComplete="new-password" value={values.password} onChange={(event) => update('password', event.target.value)} onBlur={() => setTouched((current) => ({ ...current, password: true }))} aria-invalid={Boolean(touched.password && stepErrors.password)} aria-describedby={touched.password && stepErrors.password ? 'password-error' : undefined} />
+                  {fieldError('password')}
+                  <small className="wizard-hint">At least 8 characters.</small>
+                </div>
+                <div className="wizard-field">
+                  <label htmlFor="wizard-confirm-password">Confirm password</label>
+                  <input id="wizard-confirm-password" type="password" autoComplete="new-password" value={values.confirmPassword} onChange={(event) => update('confirmPassword', event.target.value)} onBlur={() => setTouched((current) => ({ ...current, confirmPassword: true }))} aria-invalid={Boolean(touched.confirmPassword && stepErrors.confirmPassword)} aria-describedby={touched.confirmPassword && stepErrors.confirmPassword ? 'confirmPassword-error' : undefined} />
+                  {fieldError('confirmPassword')}
+                </div>
+              </section>
+            )}
+
+            {step === 3 && (
+              <section className="wizard-step" aria-labelledby="step-three-title">
+                <h2 id="step-three-title">Preferences and review</h2>
+                <fieldset className="wizard-field" aria-describedby={stepErrors.role && touched.role ? 'role-error' : undefined}>
+                  <legend>Role</legend>
+                  {['Student', 'TA', 'Instructor'].map((role) => (
+                    <label className="wizard-field" key={role}>
+                      <input type="radio" name="wizard-role" value={role} checked={values.role === role} onChange={() => update('role', role)} onBlur={() => setTouched((current) => ({ ...current, role: true }))} aria-invalid={Boolean(touched.role && stepErrors.role)} />
+                      {role}
+                    </label>
+                  ))}
+                  {fieldError('role')}
+                </fieldset>
+                <label className="wizard-check">
+                  <input type="checkbox" checked={values.subscribe} onChange={(event) => update('subscribe', event.target.checked)} />
+                  Subscribe to the course newsletter
+                </label>
+                <h2>Review your information</h2>
+                <dl className="wizard-review">
+                  <dt>Name</dt><dd>{values.name}</dd>
+                  <dt>Email</dt><dd>{values.email}</dd>
+                  <dt>Username</dt><dd>{values.username}</dd>
+                  <dt>Password</dt><dd>{'•'.repeat(values.password.length)}</dd>
+                  <dt>Confirm password</dt><dd>{values.password === values.confirmPassword ? 'Matches password' : 'Does not match'}</dd>
+                  <dt>Role</dt><dd>{values.role || 'Not selected'}</dd>
+                  <dt>Newsletter</dt><dd>{values.subscribe ? 'Subscribed' : 'Not subscribed'}</dd>
+                </dl>
+              </section>
+            )}
+
+            <div className="wizard-actions">
+              {step > 1 ? <button type="button" onClick={() => setStep((current) => current - 1)}>Previous</button> : <span />}
+              {step < 3 ? (
+                <button className="primary" type="button" onClick={handleNext} disabled={!canContinue}>Next</button>
+              ) : (
+                <button className="primary" type="submit" disabled={!canContinue}>Submit registration</button>
+              )}
+            </div>
+            {submitted && <p className="wizard-success" role="status">Registration submitted. The complete form object was logged to the browser console.</p>}
+          </form>
+        </section>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<RegistrationWizard />);
+  </script>
+</body>
+</html>

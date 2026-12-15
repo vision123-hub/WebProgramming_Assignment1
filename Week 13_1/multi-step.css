@@ -1,0 +1,308 @@
+/* Multi-Step Registration — a train ticket with three stations.
+   The progress list is a route line with station dots; the card is
+   punched like a ticket, and the review reads like the stub end.
+   Standalone file for this page; wizard logic unchanged. */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ticket-ink: #1d2440;
+  --ticket-muted: #5d6785;
+  --ticket-line: #d5d9e8;
+  --ticket-accent: #e4572e;
+  --ticket-visited: #1e7a4c;
+}
+
+body {
+  margin: 0;
+  font-family: 'Archivo', Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(42rem 24rem at 85% -6rem, rgb(228 87 46 / 25%), transparent 70%),
+    linear-gradient(160deg, #141a33 0%, #232c52 55%, #2d3a68 100%);
+  color: var(--ticket-ink);
+}
+
+.page-back {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 7px 13px;
+  border: 2px solid #ffedb8;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffedb8;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.page-back:hover {
+  background: #ffedb8;
+  color: #1d2440;
+}
+
+.wizard-shell {
+  width: min(880px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(3.4rem, 8vw, 5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.wizard-card {
+  position: relative;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle 9px at 0 62%, #232c52 8px, transparent 9px),
+    radial-gradient(circle 9px at 100% 62%, #232c52 8px, transparent 9px),
+    #fffdf6;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 40%);
+}
+
+.assignment__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--ticket-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.wizard-card h1 {
+  margin: 0.1rem 0 0.6rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.wizard-intro {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--ticket-muted);
+  line-height: 1.6;
+}
+
+/* Route line: stations joined by a track. */
+.wizard-progress {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 2.2rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wizard-progress::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: 16%;
+  left: 16%;
+  border-top: 3px dashed var(--ticket-line);
+}
+
+.wizard-progress li {
+  position: relative;
+  padding-top: 34px;
+  color: var(--ticket-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wizard-progress li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  border: 3px solid var(--ticket-line);
+  border-radius: 50%;
+  background: #fffdf6;
+}
+
+.wizard-progress li[aria-current='step'] {
+  color: var(--ticket-ink);
+}
+
+.wizard-progress li[aria-current='step']::before {
+  border-color: var(--ticket-accent);
+  background: var(--ticket-accent);
+  box-shadow: 0 0 0 5px rgb(228 87 46 / 22%);
+}
+
+.wizard-progress span {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wizard-step h2 {
+  margin: 0 0 1.2rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.wizard-field {
+  margin: 0 0 1.05rem;
+}
+
+.wizard-field label,
+.wizard-field legend {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 800;
+}
+
+.wizard-field input:not([type='radio']):not([type='checkbox']) {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #aab3cc;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ticket-ink);
+  font: inherit;
+}
+
+.wizard-field input[aria-invalid='true'] {
+  border-color: #b3261e;
+  background: #fff6f4;
+}
+
+.wizard-field fieldset,
+.wizard-fieldset {
+  padding: 0;
+  border: 0;
+}
+
+.wizard-field label:has(input[type='radio']),
+.wizard-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.55rem 0;
+  font-weight: 600;
+}
+
+.wizard-field input[type='radio'],
+.wizard-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ticket-accent);
+}
+
+.wizard-hint,
+.wizard-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.wizard-hint {
+  color: var(--ticket-muted);
+}
+
+.wizard-error {
+  color: #a11d17;
+  font-weight: 700;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ticket-accent);
+  outline-offset: 3px;
+}
+
+/* Review stub: perforated top edge like the tear-off end of a ticket. */
+.wizard-review {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.45rem 1.2rem;
+  margin: 0 0 1rem;
+  padding: 1.2rem 1.3rem;
+  border: 2px dashed #aab3cc;
+  border-radius: 10px;
+  background: #f4f6fc;
+}
+
+.wizard-review dt {
+  color: var(--ticket-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wizard-review dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1.7rem;
+}
+
+.wizard-actions button {
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--ticket-ink);
+  border-radius: 999px;
+  background: #fffdf6;
+  color: var(--ticket-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wizard-actions button:hover:not(:disabled) {
+  background: #f4f6fc;
+}
+
+.wizard-actions .primary {
+  border-color: var(--ticket-accent);
+  background: var(--ticket-accent);
+  color: #fff7e0;
+}
+
+.wizard-actions .primary:hover:not(:disabled) {
+  background: #c7431f;
+}
+
+.wizard-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wizard-success {
+  margin-top: 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--ticket-visited);
+  border-radius: 10px;
+  background: #ebf7ef;
+  color: #14532d;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .wizard-review {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-progress li {
+    font-size: 0.75rem;
+  }
+}

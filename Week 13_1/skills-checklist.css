@@ -1,0 +1,192 @@
+/* Exercise 3 · Skills Checklist — a clipboard on the workshop bench.
+   Kraft board, metal clip, chalk counter, and strip-by-strip rows.
+   Standalone file for this page only. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 56px 18px 64px;
+  font-family: 'Archivo', Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(36rem 20rem at 15% 0%, rgb(255 233 168 / 18%), transparent 70%),
+    #24463a;
+  color: #22301f;
+}
+
+.page-back {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 7px 13px;
+  border: 2px solid #101d17;
+  border-radius: 999px;
+  background: #ffe9a8;
+  color: #101d17;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #101d17;
+}
+
+.page-back:hover {
+  background: #fffdf4;
+}
+
+.container {
+  position: relative;
+  max-width: 540px;
+  margin: 18px auto 0;
+  padding: 46px 30px 30px;
+  border: 3px solid #101d17;
+  border-radius: 10px;
+  background: #e9dcbc;
+  box-shadow: 10px 12px 0 rgb(0 0 0 / 35%);
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 132px;
+  height: 40px;
+  transform: translateX(-50%);
+  border: 3px solid #101d17;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #cfd6dd, #9aa7b4);
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 44px;
+  height: 20px;
+  transform: translateX(-50%);
+  border: 3px solid #101d17;
+  border-radius: 50%;
+  background: #6b7c8c;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 0 0 20px;
+  color: #5d6b4a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.counter {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #101d17;
+  color: #ffe9a8;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 2px solid #101d17;
+  border-radius: 6px;
+  background: #fffdf4;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skill-option:hover {
+  background: #fdf3da;
+}
+
+.skill-option:has(input:checked) {
+  background: #cdeeda;
+}
+
+.skill-option input {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  accent-color: #1e7a4c;
+  cursor: pointer;
+}
+
+.warning {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 2px solid #b3261e;
+  border-radius: 8px;
+  background: #ffe9e5;
+  color: #8c1d17;
+  font-weight: 800;
+  text-align: center;
+}
+
+.success {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 2px dashed #1e7a4c;
+  border-radius: 8px;
+  color: #1e7a4c;
+  font-weight: 800;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: 3px solid #101d17;
+  border-radius: 8px;
+  background: #ffcf56;
+  color: #101d17;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #101d17;
+}
+
+button:hover {
+  background: #ffe9a8;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e4572e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 42px 20px 24px;
+  }
+}

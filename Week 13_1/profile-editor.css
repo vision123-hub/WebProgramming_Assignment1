@@ -1,0 +1,431 @@
+/* Student Profile Editor — make your student ID card.
+   The form stays a plain work sheet on the left; the preview panel
+   becomes the finished ID card itself, dark navy with a gold chip
+   strip and monospace printed details. Standalone file. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 52px 16px 60px;
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 6%) 1px, transparent 1px),
+    #1c2740;
+  background-size: 30px 30px;
+  color: #26304a;
+}
+
+.page-back {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 7px 13px;
+  border: 2px solid #ffd166;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffd166;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.page-back:hover {
+  background: #ffd166;
+  color: #1c2740;
+}
+
+.container {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.container > h1 {
+  margin: 0 0 4px;
+  color: #fff7e0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 0 26px;
+  color: #9db4dd;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  padding: 26px 26px 28px;
+  border-radius: 14px;
+  background: #fffdf8;
+  box-shadow: 0 20px 48px rgb(0 0 0 / 35%);
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field input[type='text'],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 2px solid #a9b4cc;
+  border-radius: 8px;
+  background: #fff;
+  color: #26304a;
+  font: inherit;
+  font-size: 15px;
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field input[type='file'] {
+  width: 100%;
+  padding: 10px;
+  border: 2px dashed #a9b4cc;
+  border-radius: 8px;
+  background: #f4f6fc;
+  font: inherit;
+  font-size: 14px;
+}
+
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: #b3261e;
+  background: #fff6f4;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e4572e;
+  outline-offset: 3px;
+}
+
+.year-field {
+  padding: 0;
+  border: 0;
+}
+
+.year-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.year-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 2px solid #a9b4cc;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.year-options label:has(input:checked) {
+  border-color: #26304a;
+  background: #26304a;
+  color: #fff7e0;
+}
+
+.year-options input {
+  accent-color: #e4572e;
+}
+
+.character-count {
+  margin-top: 6px;
+  color: #71809f;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.error {
+  margin-top: 6px;
+  color: #a11d17;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.error-summary {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 2px solid #a11d17;
+  border-radius: 8px;
+  background: #fdf0ee;
+  color: #7c1712;
+  font-size: 14px;
+}
+
+.error-summary p {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-summary a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.skills-input {
+  display: flex;
+  gap: 8px;
+}
+
+.skills-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-button {
+  padding: 0 18px;
+  border: 2px solid #26304a;
+  border-radius: 8px;
+  background: #ffd166;
+  color: #26304a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #ffcf56;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 2px solid #26304a;
+  border-radius: 999px;
+  background: #eef2fb;
+  color: #26304a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.remove-skill {
+  border: none;
+  background: transparent;
+  color: #b3261e;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px;
+  border: 2px solid #26304a;
+  border-radius: 10px;
+  background: #e4572e;
+  color: #fff7e0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background: #c7431f;
+}
+
+.success {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px solid #1e7a4c;
+  border-radius: 8px;
+  background: #ebf7ef;
+  color: #14532d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* The preview is the finished ID card. */
+.preview {
+  position: sticky;
+  top: 20px;
+  padding: 30px 26px 26px;
+  border: 2px solid #ffd166;
+  background:
+    radial-gradient(16rem 10rem at 88% 0%, rgb(255 209 102 / 22%), transparent 70%),
+    linear-gradient(155deg, #26365e 0%, #16223f 100%);
+  color: #e8eefc;
+  text-align: center;
+  transform: rotate(1.2deg);
+}
+
+.preview::before {
+  content: 'STUDENT ID · GACHON UNIVERSITY';
+  display: block;
+  margin-bottom: 18px;
+  color: #ffd166;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.preview h2 {
+  color: #fff7e0;
+}
+
+.profile-photo {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 14px;
+  border: 3px solid #ffd166;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #2c3d66;
+}
+
+.placeholder-photo {
+  display: flex;
+  width: 128px;
+  height: 128px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  border: 3px dashed #7d90b8;
+  border-radius: 10px;
+  background: #2c3d66;
+  color: #9db4dd;
+  font-size: 46px;
+}
+
+.preview-name {
+  margin-bottom: 4px;
+  color: #fff7e0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.preview-major {
+  margin-bottom: 18px;
+  color: #ffd166;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.preview-info {
+  margin-top: 16px;
+  padding: 15px 17px;
+  border: 2px dashed rgb(255 209 102 / 45%);
+  border-radius: 10px;
+  background: rgb(10 16 32 / 45%);
+  font-family: 'Space Mono', ui-monospace, monospace;
+  text-align: left;
+}
+
+.preview-info p {
+  margin: 7px 0;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.preview-bio {
+  margin-top: 16px;
+  color: #c3d2f2;
+  font-size: 14.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.preview-skills {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.preview-skills h3 {
+  margin: 0 0 10px;
+  color: #ffd166;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.preview-skills .skill-tag {
+  border-color: #ffd166;
+  background: transparent;
+  color: #fff7e0;
+}
+
+.empty-message {
+  color: #9db4dd;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    position: static;
+  }
+}
