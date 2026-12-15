@@ -5,125 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercise 2 - Contact Form</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f5f9;
-            color: #333;
-            margin: 0;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 550px;
-            margin: 0 auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            text-align: center;
-            color: #303b59;
-            margin-bottom: 10px;
-        }
-
-        .description {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ccc;
-            border-radius: 6px;
-            font-family: Arial, sans-serif;
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        input:focus-visible,
-        textarea:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #647fc1;
-            outline-offset: 2px;
-        }
-
-        input[aria-invalid="true"],
-        textarea[aria-invalid="true"] {
-            border-color: #d9534f;
-        }
-
-        .error {
-            display: block;
-            color: #c0392b;
-            font-size: 13px;
-            margin-top: 6px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #303b59;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #46577f;
-        }
-
-        .success {
-            margin-top: 20px;
-            padding: 12px;
-            color: #278443;
-            background: #effaf1;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 20px 12px;
-            }
-
-            .container {
-                padding: 22px;
-            }
-        }
-    </style>
-  <link rel="stylesheet" href="../assets/coursework-pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact-form.css">
 </head>
 
 <body data-course-page="w13-1-exercise-2-contact-form">
+    <a class="page-back" href="../index.html">← Coursework archive</a>
     <div id="root"></div>
 
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -203,7 +92,7 @@
                     <h1>Contact Form</h1>
 
                     <p className="description">
-                        Please fill out all fields to send your message.
+                        Write it like a letter. All three parts have to be there before it gets sealed.
                     </p>
 
                     <form onSubmit={handleSubmit} noValidate>
@@ -286,6 +175,5 @@
 
         root.render(<ContactForm />);
     </script>
-  <script src="../assets/coursework-folio.js" defer></script>
 </body>
 </html>

@@ -3,511 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f1de">
+    <meta name="theme-color" content="#fffdfa">
     <meta name="description" content="A web programming portfolio showcasing course assignments, interactive projects, and accessible web experiences.">
-    <title>Vision Parajuli — Web Programming Field Notes</title>
+    <title>Vision Parajuli | Developer Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Lilita+One&family=Shrikhand&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            color-scheme: light;
-            --page: #ffffff;
-            --surface: #ffffff;
-            --surface-raised: #f7f5ff;
-            --text: #201a35;
-            --muted: #6f6980;
-            --line: #e9e5f2;
-            --blue: #7754d8;
-            --violet: #895ee8;
-            --content: 1120px;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-        body {
-            margin: 0;
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(232, 224, 255, 0.3), transparent 42%),
-                var(--page);
-            color: var(--text);
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.6;
-        }
-        a { color: inherit; }
-        a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-        .skip-link {
-            position: absolute;
-            top: -5rem;
-            left: 1rem;
-            z-index: 100;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            background: var(--text);
-            color: #fff;
-        }
-        .skip-link:focus { top: 1rem; }
-        .site-header {
-            position: relative;
-            overflow: hidden;
-            min-height: 700px;
-            border-bottom: 1px solid var(--line);
-            background:
-                radial-gradient(ellipse at 83% 55%, rgba(218, 202, 255, 0.62), transparent 34%),
-                radial-gradient(ellipse at 45% 88%, rgba(243, 236, 255, 0.92), transparent 48%),
-                linear-gradient(120deg, #fff 4%, #fcfaff 55%, #f7f2ff 100%);
-        }
-        .site-header::before {
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(rgba(120, 91, 184, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 91, 184, 0.035) 1px, transparent 1px);
-            background-size: 64px 64px;
-            content: "";
-            mask-image: linear-gradient(to bottom, black, transparent 82%);
-            pointer-events: none;
-        }
-        .nav-wrap, .hero, main, footer { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
-        .nav-wrap {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            min-height: 82px;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--line);
-        }
-        .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; font-weight: 750; letter-spacing: 0.02em; }
-        .brand-mark {
-            display: grid;
-            width: 2.25rem;
-            aspect-ratio: 1;
-            place-items: center;
-            border: 1px solid rgba(137, 94, 232, 0.22);
-            border-radius: 0.7rem;
-            background: linear-gradient(145deg, #eee8ff, #faf7ff);
-            color: #7047c8;
-            font-size: 0.85rem;
-        }
-        .site-nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 2rem); }
-        .site-nav a { color: var(--muted); font-size: 0.88rem; text-decoration: none; transition: color 180ms ease; }
-        .site-nav a:hover { color: var(--violet); }
-        .site-nav a.portfolio-link {
-            padding: 0.35rem 0.7rem;
-            border: 1px solid #ded5f3;
-            border-radius: 0.6rem;
-            background: #fff;
-            color: #5636a1;
-            font-weight: 700;
-        }
-        .site-nav a.portfolio-link:hover { border-color: #bda9e8; background: #f4efff; color: #5636a1; }
-        .hero {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            min-height: 618px;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
-            align-items: center;
-            gap: clamp(2.5rem, 6vw, 5.5rem);
-            padding-block: 5rem 6rem;
-            animation: arrive 700ms ease-out both;
-        }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin: 0 0 1.25rem;
-            color: #695b82;
-            font-size: clamp(0.9rem, 1.4vw, 1rem);
-            font-weight: 700;
-            letter-spacing: 0.015em;
-        }
-        .hero h1 {
-            max-width: 620px;
-            margin: 0;
-            font-size: clamp(3.6rem, 6.4vw, 5.8rem);
-            font-weight: 850;
-            letter-spacing: -0.075em;
-            line-height: 0.99;
-            text-wrap: pretty;
-        }
-        .hero-name { display: block; margin-top: 0.14em; }
-        .hero-name span {
-            display: block;
-            width: fit-content;
-            background: linear-gradient(100deg, #9d68ee, #6941cb 72%, #8151dc);
-            background-clip: text;
-            color: transparent;
-        }
-        .hero-copy { max-width: 520px; margin: 1.15rem 0 0; color: #625c70; font-size: clamp(1rem, 1.45vw, 1.1rem); }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
-        .button {
-            display: inline-flex;
-            min-height: 48px;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1.15rem;
-            border: 1px solid #ded5f3;
-            border-radius: 0.75rem;
-            background: rgba(255, 255, 255, 0.74);
-            color: #43365f;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-        }
-        .button:hover { transform: translateY(-2px); border-color: #a98be4; background: #fff; }
-        .button-primary { border-color: transparent; background: linear-gradient(105deg, #8758df, #704bc9); box-shadow: 0 8px 24px rgba(110, 75, 201, 0.2); color: #fff; }
-        .button-primary:hover { background: linear-gradient(105deg, #956be6, #805bd5); }
-        .editor-wrap { perspective: 1000px; }
-        .code-editor {
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.86);
-            border-radius: 1.15rem;
-            background: rgba(255, 255, 255, 0.77);
-            box-shadow: 0 30px 80px rgba(74, 49, 126, 0.16), 0 5px 18px rgba(89, 63, 137, 0.08);
-            backdrop-filter: blur(18px);
-            transform: rotate(1.2deg);
-            animation: float 6s ease-in-out infinite;
-        }
-        .editor-bar {
-            display: flex;
-            min-height: 54px;
-            align-items: center;
-            gap: 0.45rem;
-            padding-inline: 1.1rem;
-            border-bottom: 1px solid #eeeaf5;
-            background: rgba(255, 255, 255, 0.72);
-        }
-        .editor-dot { width: 0.62rem; height: 0.62rem; border-radius: 50%; }
-        .editor-dot:nth-child(1) { background: #f18b9c; }
-        .editor-dot:nth-child(2) { background: #f2c56f; }
-        .editor-dot:nth-child(3) { background: #80c99b; }
-        .editor-file { margin-left: 0.65rem; color: #7c728c; font-size: 0.75rem; font-weight: 650; }
-        .code-editor pre {
-            overflow-x: auto;
-            margin: 0;
-            padding: clamp(1.2rem, 3vw, 1.8rem);
-            color: #4c4658;
-            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-            font-size: clamp(0.7rem, 1.06vw, 0.84rem);
-            line-height: 1.9;
-            tab-size: 2;
-        }
-        .code-purple { color: #7848c8; }
-        .code-blue { color: #3e6bb5; }
-        .code-green { color: #438260; }
-        .code-orange { color: #b36a3d; }
-        main { padding-block: 5.5rem 6rem; }
-        .section { margin-bottom: 6rem; scroll-margin-top: 6rem; }
-        .section-heading { max-width: 680px; margin-bottom: 2rem; }
-        .section-kicker { margin-bottom: 0.45rem; color: var(--violet); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.17em; text-transform: uppercase; }
-        .section-heading h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.055em; line-height: 1.1; }
-        .section-heading > p:last-child { max-width: 620px; margin-top: 0.8rem; color: var(--muted); }
-        .about-card, .week-card, .assignment-section, .project-card, .skill-card {
-            border: 1px solid var(--line);
-            border-radius: 1rem;
-            background: linear-gradient(145deg, #fff, #fbfaff);
-            box-shadow: 0 14px 38px rgba(68, 49, 111, 0.055);
-        }
-        .about-card { padding: clamp(1.4rem, 4vw, 2.4rem); }
-        .about-card p { max-width: 800px; color: #625c70; font-size: 1.05rem; }
-        .about-card p + p { margin-top: 0.9rem; }
-        .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
-        .skill-card { padding: 1.15rem; }
-        .skill-card strong { display: block; font-size: 1rem; }
-        .skill-card span { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.83rem; }
-        .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-        .project-card {
-            position: relative;
-            display: flex;
-            min-height: 205px;
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 1.4rem;
-            text-decoration: none;
-            transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
-        }
-        .project-card--featured {
-            grid-column: span 2;
-            min-height: 235px;
-            border-color: #cdbdf0;
-            background: linear-gradient(125deg, #fff, #f4efff);
-        }
-        .project-card:hover { transform: translateY(-4px); border-color: #c3afea; background: linear-gradient(145deg, #fff, #f8f4ff); }
-        .project-number { color: var(--blue); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.12em; }
-        .project-card h3 { margin-top: 1.25rem; font-size: 1.15rem; letter-spacing: -0.02em; }
-        .project-card p { margin-top: 0.5rem; color: var(--muted); font-size: 0.88rem; }
-        .project-arrow { margin-top: auto; padding-top: 1.2rem; color: #704bc9; }
-        .project-card__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: auto; padding-top: 1.2rem; }
-        .project-card__action { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem 0.85rem; border: 1px solid #ded5f3; border-radius: 0.65rem; background: #fff; color: #5636a1; font-size: 0.84rem; font-weight: 700; text-align: center; text-decoration: none; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
-        .project-card__action:hover { border-color: #bda9e8; background: #f4efff; }
-        .project-card__action--primary { border-color: transparent; background: linear-gradient(105deg, #8758df, #704bc9); color: #fff; }
-        .project-card__action--primary:hover { background: linear-gradient(105deg, #956be6, #805bd5); }
-        .assignments-section { padding-top: 0.5rem; }
-        .intro { margin-bottom: 2rem; }
-        .weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-        .week-card { min-width: 0; padding: clamp(1.2rem, 3vw, 1.7rem); }
-        .week-card h3, .week-nine h2 { margin: 0 0 1.1rem; color: var(--text); font-size: 1.2rem; letter-spacing: -0.025em; }
-        .tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-        .task-link {
-            display: flex;
-            min-height: 44px;
-            align-items: center;
-            justify-content: center;
-            padding: 0.65rem 0.75rem;
-            border: 1px solid #eeeaf4;
-            border-radius: 0.6rem;
-            background: rgba(255, 255, 255, 0.8);
-            color: #625a73;
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-align: center;
-            text-decoration: none;
-            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
-        }
-        .task-link:hover { transform: translateY(-2px); border-color: #bda9e8; background: #f4efff; color: #5636a1; }
-        .task-link--assignment { min-height: 84px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.25rem; text-align: left; }
-        .task-link__title { color: #43365b; font-weight: 750; }
-        .task-link__description { color: #756d83; font-size: 0.72rem; font-weight: 400; line-height: 1.45; }
-        .week-seven, .week-nine { margin-top: 1rem; }
-        .week-seven .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
-        .assignment-section { margin-top: 1rem; padding: clamp(1.2rem, 3vw, 1.7rem); }
-        .assignment-section > h2 { margin: 0 0 1.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); font-size: 1.55rem; letter-spacing: -0.04em; }
-        .assignment-day + .assignment-day { margin-top: 1.7rem; }
-        .assignment-day h3 { margin: 0 0 0.8rem; color: #6f687d; font-size: 0.95rem; }
-        .assignment-day .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
-        .week-nine .tasks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-        .coursework-groups { display: grid; gap: 2.5rem; }
-        .coursework-group h3 { margin: 0 0 0.5rem; color: var(--text); font-size: 1.2rem; letter-spacing: -0.025em; }
-        .coursework-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
-        .coursework-item { padding: 0.85rem 0 1rem; border-top: 1px solid var(--line); }
-        .coursework-item a { color: #5636a1; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-        .coursework-item p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.86rem; }
-        footer { padding: 1.7rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
-        @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes float { 0%, 100% { transform: translateY(0) rotate(1.2deg); } 50% { transform: translateY(-10px) rotate(0deg); } }
-        @media (max-width: 760px) {
-            .site-header { min-height: 0; }
-            .hero { min-height: 0; grid-template-columns: 1fr; gap: 3rem; padding-block: 5rem 6rem; }
-            .hero h1 { font-size: clamp(3.6rem, 12vw, 5.8rem); }
-            .editor-wrap { width: min(100%, 620px); margin-inline: auto; }
-            .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .projects-grid { grid-template-columns: 1fr; }
-            .project-card { min-height: 175px; }
-            .project-card--featured { grid-column: auto; min-height: 205px; }
-            .weeks { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 520px) {
-            .nav-wrap, .hero, main, footer { width: min(var(--content), calc(100% - 2rem)); }
-            .nav-wrap { min-height: 72px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 0.45rem; padding-block: 0.7rem; }
-            .brand { font-size: 0.9rem; }
-            .brand-mark { width: 1.8rem; border-radius: 0.55rem; }
-            .site-nav { gap: 0.85rem; }
-            .site-nav a { font-size: 0.76rem; }
-            .site-header { min-height: 0; }
-            .hero { min-height: 0; gap: 2.5rem; padding-block: 4rem 4.5rem; }
-            .hero h1 { font-size: clamp(3.15rem, 15vw, 4.5rem); }
-            .code-editor { transform: none; animation: none; }
-            .code-editor pre { font-size: 0.68rem; padding: 1rem; }
-            main { padding-top: 4rem; }
-            .section { margin-bottom: 4.5rem; }
-            .tasks { grid-template-columns: 1fr; }
-            .assignment-day .tasks, .week-seven .tasks, .week-nine .tasks { grid-template-columns: 1fr; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-        }
-        :root {
-            --page: #f0eadf;
-            --surface: #fffdf8;
-            --surface-raised: #f7f1e7;
-            --text: #282520;
-            --muted: #6e675d;
-            --line: #d8cfc0;
-            --blue: #a75950;
-            --violet: #9c5149;
-        }
-        body {
-            background:
-                radial-gradient(ellipse at 86% 9%, rgba(201, 160, 143, 0.16), transparent 34%),
-                repeating-linear-gradient(0deg, rgba(89, 72, 53, 0.018) 0, rgba(89, 72, 53, 0.018) 1px, transparent 1px, transparent 5px),
-                var(--page);
-            color: var(--text);
-        }
-        .site-header {
-            min-height: 0;
-            border-bottom-color: #d1c5b4;
-            background: linear-gradient(115deg, #f8f3e9, #eee5d7);
-        }
-        .site-header::before {
-            background-image: linear-gradient(rgba(82, 68, 51, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(82, 68, 51, 0.035) 1px, transparent 1px);
-            background-size: 46px 46px;
-        }
-        .brand-mark { border-color: #bca89a; border-radius: 50%; background: #e6d9cd; color: #493c35; }
-        .site-nav a { color: #5f574e; }
-        .site-nav a:hover { color: #9c5149; }
-        .site-nav a.portfolio-link { border-color: #cbb8a6; border-radius: 2px; color: #67483e; }
-        .site-nav a.portfolio-link:hover { border-color: #a76b5e; background: #f4e9dc; color: #67483e; }
-        .hero {
-            min-height: 650px;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-            padding-block: 4.5rem 5.5rem;
-        }
-        .hero h1 {
-            max-width: 700px;
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(3.3rem, 6.4vw, 6rem);
-            font-weight: 500;
-            letter-spacing: -0.07em;
-            line-height: 1.02;
-        }
-        .hero-title-label {
-            display: inline-block;
-            margin-bottom: 0.3em;
-            padding: 0.12em 0.32em;
-            border: 1px solid #6f5a4d;
-            color: #59473c;
-            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-            font-size: 0.28em;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            transform: rotate(-3deg);
-        }
-        .hero-name { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em; margin-top: 0; }
-        .hero-name span {
-            display: block;
-            width: fit-content;
-            padding: 0 0.12em 0.04em;
-            border: 1.5px solid #282520;
-            background: rgba(255, 253, 248, 0.52);
-            color: #282520;
-            font-size: 0.76em;
-            line-height: 1.05;
-            transform: rotate(-1.6deg);
-        }
-        .hero-name .hero-surname { margin-left: 0.32em; transform: rotate(1.2deg); }
-        .eyebrow { color: #8e5148; }
-        .hero .eyebrow { max-width: 28rem; margin-top: 1.2rem; font-size: 0.9rem; }
-        .hero-copy { color: #5f574e; }
-        .button {
-            border-color: #cbb8a6;
-            border-radius: 2px;
-            background: #fffaf1;
-            color: #493c35;
-        }
-        .button:hover { border-color: #a76b5e; background: #fffdf8; }
-        .button-primary { border-color: #70463e; background: #70463e; box-shadow: 4px 4px 0 rgba(112, 70, 62, 0.14); color: #fffaf1; }
-        .button-primary:hover { background: #805247; }
-        .hero-photo-card {
-            position: relative;
-            margin: 0;
-            padding: 0.75rem 0.75rem 1rem;
-            border: 1px solid #cbbda9;
-            background: #fffdf8;
-            box-shadow: 12px 14px 0 rgba(127, 97, 75, 0.12);
-            transform: rotate(2deg);
-        }
-        .hero-photo-card::before {
-            position: absolute;
-            z-index: 1;
-            top: -0.8rem;
-            left: 43%;
-            width: 5.5rem;
-            height: 1.8rem;
-            background: rgba(201, 160, 143, 0.58);
-            content: "";
-            transform: rotate(-5deg);
-        }
-        .hero-photo-card img { width: 100%; max-height: 480px; aspect-ratio: 0.86; object-fit: cover; filter: grayscale(22%) sepia(10%); }
-        .hero-photo-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 0.2rem 0; color: #6e675d; font-family: Georgia, serif; font-size: 0.78rem; font-style: italic; }
-        main { padding-block: 5rem 6rem; }
-        .section { margin-bottom: 6rem; }
-        .section-kicker { color: #8e5148; }
-        .section-kicker::after { display: inline-block; width: 2rem; margin-left: 0.55rem; border-bottom: 1px solid #a75950; content: ""; transform: rotate(-4deg); }
-        .section-heading h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-        .about-card, .week-card, .assignment-section, .project-card, .skill-card {
-            border-color: #d8cfc0;
-            border-radius: 2px;
-            background: rgba(255, 253, 248, 0.9);
-            box-shadow: 5px 7px 0 rgba(90, 73, 54, 0.07);
-        }
-        .about-card { position: relative; }
-        .about-card::after {
-            position: absolute;
-            top: -0.6rem;
-            right: 2rem;
-            width: 3.8rem;
-            height: 1.2rem;
-            background: rgba(198, 180, 151, 0.45);
-            content: "";
-            transform: rotate(4deg);
-        }
-        .about-card p { color: #5f574e; }
-        .skill-card { border-top: 3px solid #b67a6e; }
-        .skill-card span { color: #6e675d; }
-        .project-card {
-            min-height: 245px;
-            border-width: 1px;
-            padding: 1.55rem;
-            box-shadow: 5px 7px 0 rgba(90, 73, 54, 0.075);
-        }
-        .project-card--featured {
-            border-color: #bca89a;
-            background: linear-gradient(135deg, #fffdf8, #efe3d8);
-        }
-        .project-card:hover { border-color: #a76b5e; background: #fffdf8; }
-        .project-number {
-            display: inline-block;
-            padding: 0.24rem 0.45rem;
-            border: 1px solid #9a6b60;
-            color: #744d45;
-            letter-spacing: 0.1em;
-            transform: rotate(-1deg);
-        }
-        .project-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
-        .project-card p { color: #6e675d; }
-        .project-arrow, .project-card__action { color: #804a43; }
-        .project-card__action { border-color: #cbb8a6; border-radius: 2px; }
-        .project-card__action:hover { border-color: #a76b5e; background: #f4e9dc; }
-        .project-card__action--primary { background: #70463e; color: #fffaf1; }
-        .weeks { gap: 1rem; }
-        .week-card { padding: clamp(1.25rem, 3vw, 1.8rem); }
-        .week-card h3, .week-nine h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-        .task-link { border-color: #e1d7c8; border-radius: 2px; background: #fffcf6; color: #5f574e; }
-        .task-link:hover { border-color: #b67a6e; background: #f4e9dc; color: #593c37; }
-        .task-link__title { color: #493c35; }
-        .task-link__description { color: #71685e; }
-        .coursework-item { border-color: #d8cfc0; }
-        .coursework-item a { color: #804a43; }
-        footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            border-color: #d1c5b4;
-            color: #6e675d;
-            text-align: left;
-        }
-        footer p { margin: 0; }
-        footer a { color: #804a43; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-        @media (max-width: 760px) {
-            .hero { grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem 5rem; }
-            .hero-photo-card { width: min(100%, 480px); margin-inline: auto; }
-            .hero-photo-card img { max-height: 440px; aspect-ratio: 1; }
-        }
-        @media (max-width: 520px) {
-            .nav-wrap { align-items: flex-start; }
-            .site-nav { justify-content: flex-start; gap: 0.8rem; }
-            .site-nav a { font-size: 0.72rem; }
-            .hero h1 { font-size: clamp(3.1rem, 14vw, 4.5rem); }
-            .hero-photo-card { transform: rotate(1deg); }
-            .project-card, .project-card--featured { min-height: 210px; }
-            footer { align-items: flex-start; flex-direction: column; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/coursework-home.css">
 </head>
 
@@ -532,11 +34,25 @@
         <div class="hero" id="top">
             <div class="hero-content">
                 <h1><span class="hero-title-label">HI, I'M</span><span class="hero-name"><span>VISION</span><span class="hero-surname">PARAJULI.</span></span></h1>
-                <p class="eyebrow">WEB PROGRAMMING · LEARNING BY BUILDING</p>
-                <p class="hero-copy">I’m a Computer Science student at Gachon University. This field notebook follows what I have learned by making it—from my first HTML pages to interactive JavaScript, React, APIs, and Node.js.</p>
+                <p class="eyebrow">Computer Science Student &amp; Aspiring Software Developer</p>
+                <p class="hero-copy">I'm a Computer Science student at Gachon University, passionate about web development, programming, and building practical projects.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">→</span></a>
                     <a class="button" href="https://github.com/vision123-hub/WebProgramming_Assignment1" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="mochi-sticker" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" focusable="false">
+                        <path d="M25 39 17 12l25 17M75 39l8-27-25 17" fill="#ffb7c5" stroke="#c77f95" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="m25 31 15 4M75 31l-15 4" stroke="#ffd8e1" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="50" cy="54" r="31" fill="#ffb7c5" stroke="#c77f95" stroke-width="2.5"/>
+                        <ellipse cx="37" cy="59" rx="4" ry="2.5" fill="#f28fa6" opacity=".8"/>
+                        <ellipse cx="63" cy="59" rx="4" ry="2.5" fill="#f28fa6" opacity=".8"/>
+                        <ellipse cx="40" cy="49" rx="3" ry="4" fill="#333238"/>
+                        <ellipse cx="60" cy="49" rx="3" ry="4" fill="#333238"/>
+                        <path d="m47 55 3-2 3 2-3 3z" fill="#e97891"/>
+                        <path d="M47 61q3 4 6 0" fill="none" stroke="#333238" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M8 43l3 3 4-1-2 4 2 4-5-1-3 3v-5l-4-2 5-1zM88 68l2 2 3-1-1 3 2 3-4-1-2 3v-4l-3-2 3-1z" fill="#fff1cc" stroke="#e4c47a" stroke-width="1"/>
+                    </svg>
                 </div>
             </div>
             <figure class="hero-photo-card">
@@ -564,23 +80,11 @@
                 <h2 id="skills-heading">Skills</h2>
             </div>
             <div class="skills-grid">
-                <article class="skill-card"><strong>HTML &amp; CSS</strong><span>Semantic pages, responsive layouts, forms</span></article>
-                <article class="skill-card"><strong>JavaScript</strong><span>DOM events, validation, async requests</span></article>
-                <article class="skill-card"><strong>React</strong><span>Components, state, and routed pages</span></article>
-                <article class="skill-card"><strong>APIs &amp; Node.js</strong><span>Fetch, HTTP routes, JSON and files</span></article>
-                <article class="skill-card"><strong>Accessibility</strong><span>Labels, feedback, keyboard use</span></article>
-                <article class="skill-card"><strong>Git &amp; Pages</strong><span>Version control and static publishing</span></article>
+                <article class="skill-card"><strong>HTML</strong><span>Semantic structure &amp; forms</span></article>
+                <article class="skill-card"><strong>CSS</strong><span>Responsive layouts &amp; styling</span></article>
+                <article class="skill-card"><strong>JavaScript</strong><span>Interactive behavior &amp; validation</span></article>
+                <article class="skill-card"><strong>Accessibility</strong><span>Inclusive, usable experiences</span></article>
             </div>
-        </section>
-
-        <section class="learning-timeline" aria-labelledby="learning-timeline-heading">
-            <div class="timeline-heading"><p class="section-kicker">A semester, in practice</p><h2 id="learning-timeline-heading">From page to <em>server.</em></h2></div>
-            <ol class="timeline-list">
-                <li><span>WEEKS 2–4</span><strong>Structure &amp; style</strong><p>HTML pages, navigation, layout, and CSS.</p></li>
-                <li><span>WEEKS 5–7</span><strong>Interaction &amp; data</strong><p>JavaScript, browser APIs, and progressive book search.</p></li>
-                <li><span>WEEKS 8–10</span><strong>Forms &amp; publishing</strong><p>Validation, accessibility, Git, and GitHub Pages.</p></li>
-                <li><span>WEEKS 11–14</span><strong>Components &amp; routes</strong><p>React, APIs, portfolio routes, and a Node.js server.</p></li>
-            </ol>
         </section>
 
         <section class="section" id="seoulmate-project" aria-labelledby="seoulmate-project-heading">
@@ -608,7 +112,7 @@
                 <p>Three recent projects from my Web Programming course, each linked to its working assignment page.</p>
             </div>
             <div class="projects-grid">
-                <a class="project-card project-card--featured" href="Week%2013_2/homework/">
+                <a class="project-card project-card--featured" href="Week%2013_2/homework/index.html">
                     <span class="project-number">WEEK 13_2 · REACT ROUTER</span>
                     <h3>React Router Portfolio</h3>
                     <p>A portfolio rebuilt as a React single-page application with shared navigation and dynamic project routes.</p>
@@ -625,6 +129,10 @@
                     <h3>Node.js Server &amp; Personal Page</h3>
                     <p>A landing page for the built-in HTTP server and a separate personal page connected to its local endpoints.</p>
                     <span class="project-arrow" aria-hidden="true">Open both assignments →</span>
+                </a>
+                <a class="task-link task-link--assignment" href="Week%2014_2/personal-page/index.html">
+                    <span class="task-link__title">Week 14_2 Personal Page</span>
+                    <span class="task-link__description">View the portfolio page connected to its local Node.js API.</span>
                 </a>
             </div>
         </section>
@@ -735,12 +243,12 @@
                     <a class="task-link" href="week%206/index.html">Open Week 6 Home</a>
                     <a class="task-link" href="week%206/jokes.html">Week 6 — Random Joke Generator</a>
                     <a class="task-link" href="week%206/api-tasks.html">Week 6 — Six API Applications</a>
-                    <a class="task-link" href="week%206/countries.html">Country Demographics</a>
-                    <a class="task-link" href="week%206/cryptocurrency.html">Cryptocurrency Tracker</a>
-                    <a class="task-link" href="week%206/data-stream.html">Data Stream Explorer</a>
-                    <a class="task-link" href="week%206/dogs.html">Random Dog</a>
-                    <a class="task-link" href="week%206/github.html">GitHub Repositories</a>
-                    <a class="task-link" href="week%206/weather.html">Weather Tracker</a>
+                <a class="task-link" href="week%206/countries.html">Country Demographics</a>
+                <a class="task-link" href="week%206/cryptocurrency.html">Cryptocurrency Tracker</a>
+                <a class="task-link" href="week%206/data-stream.html">Data Stream Explorer</a>
+                <a class="task-link" href="week%206/dogs.html">Random Dog</a>
+                <a class="task-link" href="week%206/github.html">GitHub Repositories</a>
+                <a class="task-link" href="week%206/weather.html">Weather Tracker</a>
                 </div>
             </section>
 
@@ -808,7 +316,7 @@
         <section class="week-card week-nine" aria-labelledby="week-eleven-heading">
             <h3 id="week-eleven-heading">Week 11: React Assignments</h3>
             <div class="tasks">
-                <a class="task-link" href="week11_1/index.html">Week 11_1 — Portfolio Gallery Component</a>
+                <a class="task-link" href="week%2011_1/index.html">Week 11_1 — Portfolio Gallery Component</a>
                 <a class="task-link" href="week%2011_2/index.html">Week 11_2 — ProductCard Component</a>
             </div>
         </section>
@@ -837,21 +345,22 @@
                 <a class="task-link" href="Week%2013_1/exercise-1-character-counter.html">Exercise 1 — Character Counter</a>
                 <a class="task-link" href="Week%2013_1/exercise-2-contact-form.html">Exercise 2 — Contact Form</a>
                 <a class="task-link" href="Week%2013_1/exercise-3-skills-checklist.html">Exercise 3 — Skills Checklist</a>
+                <a class="task-link" href="Week%2013_1/multi-step-registration.html">Code Challenge — Multi-Step Registration</a>
             </div>
         </section>
 
         <section class="week-card week-nine week-thirteen-two" aria-labelledby="week-thirteen-two-heading">
             <h3 id="week-thirteen-two-heading">Week 13_2 — React Router Portfolio</h3>
             <div class="tasks">
-                <a class="task-link task-link--assignment" href="Week%2013_2/code-challenge/">
+                <a class="task-link task-link--assignment" href="Week%2013_2/code-challenge/index.html">
                     <span class="task-link__title">Slide 28 — Code Challenge</span>
                     <span class="task-link__description">Build a four-page routed portfolio with project details.</span>
                 </a>
-                <a class="task-link task-link--assignment" href="Week%2013_2/">
+                <a class="task-link task-link--assignment" href="Week%2013_2/index.html">
                     <span class="task-link__title">Week 13_2 assignment directory</span>
                     <span class="task-link__description">Open the selector for the React Router homework and code challenge.</span>
                 </a>
-                <a class="task-link task-link--assignment" href="Week%2013_2/homework/">
+                <a class="task-link task-link--assignment" href="Week%2013_2/homework/index.html">
                     <span class="task-link__title">Slide 39 — Connect Portfolio to React Router</span>
                     <span class="task-link__description">Open the React Router homework portfolio, including project details and the Contact form.</span>
                 </a>
@@ -882,10 +391,6 @@
                 <a class="task-link task-link--assignment" href="Week%2014_2/index.html">
                     <span class="task-link__title">Node.js Server and Personal Page</span>
                     <span class="task-link__description">Open the landing page for both assignments and local server instructions.</span>
-                </a>
-                <a class="task-link task-link--assignment" href="Week%2014_2/personal-page/index.html">
-                    <span class="task-link__title">Week 14_2 Personal Page</span>
-                    <span class="task-link__description">View the portfolio page connected to its local Node.js API.</span>
                 </a>
             </div>
         </section>
@@ -939,8 +444,8 @@
                     <ul class="coursework-list">
                         <li class="coursework-item"><a href="week%205/counter.html">Week 5: counter</a><p>The counter after I clicked Add twice.</p></li>
                         <li class="coursework-item"><a href="week%206/api-tasks.html">Week 6: API exercises</a><p>The page linking my six API projects.</p></li>
-                        <li class="coursework-item"><a href="week%206/weather.html">Week 6: weather app</a><p>Weather for Kathmandu loaded from Open-Meteo.</p></li>
-                        <li class="coursework-item"><a href="week%206/dogs.html">Week 6: random dog</a><p>A dog photo loaded from the Dog CEO API.</p></li>
+                        <li class="coursework-item"><a class="task-link" href="week%206/weather.html">Weather Tracker</a><p>Weather for Kathmandu loaded from Open-Meteo.</p></li>
+                        <li class="coursework-item"><a class="task-link" href="week%206/dogs.html">Random Dog</a><p>A dog photo loaded from the Dog CEO API.</p></li>
                         <li class="coursework-item"><a href="week%207/search.html">Week 7: book search</a><p>Search results for “The Hobbit” from Open Library.</p></li>
                     </ul>
                 </div>

@@ -1,7 +1,11 @@
-# Week 11_2 — React ProductCard
+# Week 11_2 — React Components and Props
 
-A separate React Code Challenge project for building a reusable `ProductCard`
-component. It accepts a product name, KRW price, 0–5 rating, and stock status.
+This existing React project keeps the ProductCard code challenge and includes
+the Week 11 Friday Course Catalog and Study Guide exercises 1–3 in the same app.
+The catalog uses the three course records and required/elective badges from the
+professor's VideoLecture. The practice sections demonstrate a defaulted
+ProfileCard avatar, a keyed notification list, and a reusable Card using
+`props.children`.
 
 ## Run locally
 
@@ -17,6 +21,8 @@ npm test -- --watchAll=false
 npm run build
 ```
 
-`src/ProductCard.js` contains the reusable component. `src/App.js` demonstrates
-the professor's Wireless Earbuds example and a second product that is out of
-stock.
+`src/ProductCard.js` contains the original reusable product component.
+`src/CourseCard.js` and `src/CourseCatalog.js` implement the VideoLecture
+challenge. `src/ProfileCard.js`, `src/NotificationList.js`, and `src/Card.js`
+support the three Friday Study Guide exercises. `src/App.js` links all sections
+without removing the existing ProductCard example.

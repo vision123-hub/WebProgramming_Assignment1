@@ -5,140 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Form Validation</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f5f9;
-            margin: 0;
-            padding: 40px 20px;
-            color: #333;
-        }
-
-        .container {
-            max-width: 550px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            text-align: center;
-            color: #303b59;
-            margin-bottom: 10px;
-        }
-
-        .description {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input:focus,
-        select:focus {
-            outline: none;
-            border-color: #647fc1;
-            box-shadow: 0 0 0 3px rgba(100, 127, 193, 0.15);
-        }
-
-        /* Invalid field styling */
-        input:invalid:not(:placeholder-shown),
-        select:invalid {
-            border-color: #d9534f;
-            background-color: #fff7f7;
-        }
-
-        /* Valid field styling */
-        input:valid:not(:placeholder-shown),
-        select:valid {
-            border-color: #4caf50;
-            background-color: #f6fff7;
-        }
-
-        input:required:placeholder-shown {
-            border-color: #ccc;
-        }
-
-        .hint {
-            display: block;
-            margin-top: 6px;
-            color: #666;
-            font-size: 13px;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            background: #303b59;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #46577f;
-        }
-
-        button:focus-visible {
-            outline: 3px solid #647fc1;
-            outline-offset: 3px;
-        }
-
-        .result {
-            margin-top: 18px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 20px 12px;
-            }
-
-            .container {
-                padding: 22px;
-            }
-        }
-    </style>
-  <link rel="stylesheet" href="../assets/coursework-pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css-validation.css">
 </head>
 
 <body data-course-page="w13-1-css-validation">
+    <a class="page-back" href="../index.html">← Coursework archive</a>
     <main class="container">
         <h1>CSS Form Validation</h1>
 
         <p class="description">
-            This form demonstrates CSS validation styles.
-            Enter information to see valid and invalid field states.
+            No JavaScript decides these colours. Start typing and each field picks up its valid or invalid side bar.
         </p>
 
         <form id="validationForm" novalidate>
@@ -216,6 +95,5 @@
             }
         });
     </script>
-  <script src="../assets/coursework-folio.js" defer></script>
 </body>
 </html>

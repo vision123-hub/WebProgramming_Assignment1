@@ -9,304 +9,18 @@
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 35px 15px;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #e8efff, #f5f0ff);
-      color: #29364b;
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      text-align: center;
-      color: #394d7a;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #77829a;
-      margin-bottom: 30px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .panel {
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(57, 77, 122, 0.09);
-    }
-
-    h2 {
-      color: #394d7a;
-      margin-top: 0;
-      margin-bottom: 22px;
-      font-size: 21px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      font-size: 14px;
-      margin-bottom: 8px;
-      color: #465775;
-    }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d2d9e8;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: Arial, sans-serif;
-      outline: none;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: #718bd0;
-      box-shadow: 0 0 0 3px rgba(113, 139, 208, 0.12);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .year-options {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .year-field {
-      min-width: 0;
-      padding: 0;
-      border: 0;
-    }
-
-    .year-field legend {
-      margin-bottom: 8px;
-      color: #465775;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .year-options label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: normal;
-      margin: 0;
-    }
-
-    .year-options input {
-      accent-color: #647fc1;
-    }
-
-    input[type="file"] {
-      width: 100%;
-      font-size: 13px;
-    }
-
-    .character-count {
-      text-align: right;
-      font-size: 12px;
-      color: #7b879d;
-      margin-top: 6px;
-    }
-
-    .error {
-      color: #c03939;
-      font-size: 12px;
-      margin-top: 6px;
-    }
-
-    .skills-input {
-      display: flex;
-      gap: 8px;
-    }
-
-    .skills-input input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .add-button {
-      background: #647fc1;
-      color: white;
-      padding: 0 16px;
-    }
-
-    .skill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .skill-tag {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      background: #edf1fc;
-      color: #465f9a;
-      border-radius: 20px;
-      font-size: 13px;
-    }
-
-    .remove-skill {
-      border: none;
-      background: transparent;
-      color: #a34b59;
-      padding: 0;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .submit-button {
-      width: 100%;
-      background: #536fae;
-      color: white;
-      padding: 14px;
-      margin-top: 8px;
-      font-size: 15px;
-    }
-
-    .submit-button:hover,
-    .add-button:hover {
-      background: #405b98;
-    }
-
-    .success {
-      background: #eaf7ee;
-      color: #267343;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 14px;
-      font-size: 13px;
-    }
-
-    .preview {
-      text-align: center;
-    }
-
-    .profile-photo {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #edf1fc;
-      border: 4px solid #e3e9f8;
-      margin-bottom: 15px;
-    }
-
-    .placeholder-photo {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      margin: 0 auto 15px;
-      background: #edf1fc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      color: #8293bc;
-      border: 4px solid #e3e9f8;
-    }
-
-    .preview-name {
-      font-size: 23px;
-      font-weight: bold;
-      color: #394d7a;
-      margin-bottom: 7px;
-      overflow-wrap: anywhere;
-    }
-
-    .preview-major {
-      color: #647fc1;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
-
-    .preview-info {
-      text-align: left;
-      background: #f6f7fc;
-      padding: 15px;
-      border-radius: 10px;
-      margin-top: 18px;
-    }
-
-    .preview-info p {
-      margin: 9px 0;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .preview-bio {
-      text-align: left;
-      margin-top: 18px;
-      line-height: 1.6;
-      color: #5d6b82;
-      overflow-wrap: anywhere;
-    }
-
-    .preview-skills {
-      text-align: left;
-      margin-top: 20px;
-    }
-
-    .preview-skills h3 {
-      color: #394d7a;
-      font-size: 15px;
-    }
-
-    .empty-message {
-      color: #8994a7;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    @media (max-width: 750px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="../assets/coursework-pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=DM+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile-editor.css">
 </head>
 
 <body data-course-page="w13-1-student-profile-editor">
+    <a class="page-back" href="../index.html">← Coursework archive</a>
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useEffect, useState } = React;
+    const { useEffect, useRef, useState } = React;
 
     function StudentProfileEditor() {
       const [name, setName] = useState("");
@@ -321,6 +35,13 @@
       const [errors, setErrors] = useState({});
       const [submittedProfile, setSubmittedProfile] = useState(null);
       const [success, setSuccess] = useState("");
+      const errorSummaryRef = useRef(null);
+
+      useEffect(() => {
+        if (Object.keys(errors).length > 0) {
+          errorSummaryRef.current?.focus();
+        }
+      }, [errors]);
 
       useEffect(() => {
         return () => {
@@ -445,12 +166,23 @@
         <div className="container">
           <h1>🎓 Student Profile Editor</h1>
           <p className="subtitle">
-            Create and preview your student profile
+            Fill in the sheet, submit, and watch it get printed on the card.
           </p>
 
           <div className="layout">
             <div className="panel">
               <h2>Edit Your Profile</h2>
+
+              {Object.keys(errors).length > 0 && (
+                <div className="error-summary" role="alert" aria-live="assertive" tabIndex="-1" ref={errorSummaryRef}>
+                  <p>Please correct these fields:</p>
+                  <ul>
+                    {Object.entries(errors).map(([field, message]) => (
+                      <li key={field}><a href={`#${field === 'year' ? 'year-1' : field}`}>{message}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <form onSubmit={handleSubmit} noValidate>
                 <div className="field">
@@ -531,6 +263,7 @@
                       <label key={number}>
                         <input
                           type="radio"
+                          id={`year-${number}`}
                           name="year"
                           value={number}
                           checked={year === String(number)}
@@ -540,6 +273,8 @@
                             setSuccess("");
                           }}
                           required={number === 1}
+                          aria-invalid={Boolean(errors.year)}
+                          aria-describedby={errors.year ? "year-error" : undefined}
                         />
                         Year {number}
                       </label>
@@ -721,6 +456,5 @@
 
     root.render(<StudentProfileEditor />);
   </script>
-  <script src="../assets/coursework-folio.js" defer></script>
 </body>
 </html>

@@ -1,83 +1,404 @@
+/* Week 11_2 — campus shop shelf.
+   Price-tag product cards, a timetable-style course catalog, and
+   sticky-note practice cards. Nothing here is shared with other weeks. */
+
 .assignment {
-  width: min(100% - 2rem, 58rem);
+  width: min(100% - 2rem, 62rem);
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 5rem) 0;
+  padding: 0 0 4.5rem;
+}
+
+.assignment__back {
+  display: inline-block;
+  margin: 1.1rem 0 0;
+  color: #6e4a2f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.assignment__back:hover {
+  text-decoration: underline;
 }
 
 .assignment__header {
-  max-width: 42rem;
-  margin-bottom: 3.5rem;
+  position: relative;
+  margin: 1rem 0 2rem;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.2rem, 5vw, 3rem);
+  overflow: hidden;
+  border: 2px solid #26221c;
+  border-radius: 6px 26px 6px 26px;
+  background:
+    radial-gradient(10rem 10rem at 88% 12%, rgb(255 217 168 / 75%), transparent 70%),
+    #ffe9c9;
+  box-shadow: 8px 8px 0 #26221c;
+}
+
+.assignment__header::after {
+  content: 'props in → UI out';
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px dashed #26221c;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: #6e4a2f;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transform: rotate(-3deg);
 }
 
 .assignment__eyebrow {
-  margin: 0 0 0.9rem;
-  color: #9a5d42;
+  margin: 0 0 0.6rem;
+  color: #b5461f;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
 
 .assignment__header h1 {
   margin: 0;
-  color: #29251f;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.8rem, 9vw, 4.5rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
+  color: #26221c;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.9rem, 10vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 .assignment__intro {
-  max-width: 38rem;
+  max-width: 34rem;
   margin: 1rem 0 0;
-  color: #625e56;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  color: #5d4f3a;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 3rem;
+}
+
+.section-nav a {
+  padding: 0.5rem 0.9rem;
+  border: 2px solid #26221c;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: #3c3428;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.section-nav a:hover {
+  background: #ffd9a8;
+  transform: translateY(-2px) rotate(-1deg);
 }
 
 .assignment__section-heading {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.3rem;
 }
 
 .assignment__section-heading h2,
 .assignment__usage h2 {
   margin: 0;
-  color: #29251f;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.55rem;
-  font-weight: 600;
+  color: #26221c;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .assignment__section-heading p {
-  margin: 0.45rem 0 0;
-  color: #716b61;
-  font-size: 0.92rem;
+  margin: 0.4rem 0 0;
+  color: #71634c;
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.4rem;
+}
+
+/* Course catalog: timetable cards with a colour spine. */
+.course-catalog,
+.friday-exercises {
+  margin-top: 4rem;
+  scroll-margin-top: 1rem;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
 }
 
+.course-card {
+  min-width: 0;
+  padding: 1.2rem 1.3rem 1.3rem 1.6rem;
+  border: 2px solid #26221c;
+  border-left: 0.7rem solid #2b7a78;
+  border-radius: 4px 14px 14px 4px;
+  background: #fffdf6;
+}
+
+.course-card:nth-child(2) {
+  border-left-color: #e4572e;
+}
+
+.course-card:nth-child(3) {
+  border-left-color: #d9a441;
+}
+
+.course-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.course-card__badge {
+  display: inline-flex;
+  min-width: 3rem;
+  justify-content: center;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid #26221c;
+  border-radius: 999px;
+  color: #26221c;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.course-card__badge--required {
+  background: #e4572e;
+  color: #fff8ee;
+}
+
+.course-card__badge--elective {
+  background: #ffe9c9;
+}
+
+.course-card__credits {
+  color: #71634c;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.course-card h3 {
+  margin: 0.9rem 0 0.3rem;
+  color: #26221c;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.course-card p {
+  margin: 0;
+  color: #71634c;
+}
+
+/* Friday practice: sticky notes on a corkboard. */
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border: 2px solid #26221c;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 12% 20%, #b98a5e 0 3px, transparent 4px),
+    radial-gradient(circle at 84% 64%, #b98a5e 0 3px, transparent 4px),
+    #c99a68;
+}
+
+.study-card {
+  min-width: 0;
+  height: 100%;
+  padding: 1.5rem 1.3rem 1.3rem;
+  border: 2px solid #26221c;
+  border-radius: 3px;
+  box-shadow: 4px 5px 0 rgb(38 34 28 / 55%);
+}
+
+.study-grid .study-card:nth-child(1) {
+  background: #ffe9a8;
+  transform: rotate(-1.2deg);
+}
+
+.study-grid .study-card:nth-child(2) {
+  background: #ffd9e8;
+  transform: rotate(0.8deg);
+}
+
+.study-grid .study-card:nth-child(3) {
+  background: #cdeeda;
+  transform: rotate(-0.6deg);
+}
+
+.study-card h3 {
+  margin: 0 0 0.7rem;
+  color: #26221c;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.study-card__body > p {
+  color: #4c4232;
+  font-size: 0.9rem;
+}
+
+.study-card__note {
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 2px dashed rgb(38 34 28 / 40%);
+  color: #6b5b40 !important;
+  font-size: 0.8rem !important;
+  line-height: 1.55;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border: 2px solid #26221c;
+  border-radius: 10px;
+  background: #fffdf6;
+}
+
+.profile-card__avatar {
+  width: 4rem;
+  height: 4rem;
+  flex: 0 0 auto;
+  border: 2px solid #26221c;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffe9c9;
+}
+
+.profile-card h3 {
+  margin: 0 0 0.1rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.profile-card p {
+  margin: 0 0 0.15rem;
+  color: #71634c;
+  font-size: 0.83rem;
+}
+
+.profile-card a {
+  color: #b5461f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.notification-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid #26221c;
+  border-radius: 8px;
+  background: #fffdf6;
+  color: #3c3428;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.notification__icon {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid #26221c;
+  border-radius: 50%;
+  background: #e8e2d4;
+  color: #26221c;
+  font-weight: 800;
+}
+
+.notification--success .notification__icon {
+  background: #b8e3c8;
+}
+
+.notification--warning .notification__icon {
+  background: #ffd166;
+}
+
+.notification--info .notification__icon {
+  background: #bcd8f5;
+}
+
+.topic-list {
+  margin: 0.7rem 0 0;
+  padding-left: 1.2rem;
+  color: #3c3428;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.topic-list li + li {
+  margin-top: 0.35rem;
+}
+
 .assignment__usage {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
+  padding: 1.4rem 1.5rem;
+  border: 2px dashed #26221c;
+  border-radius: 8px;
+  background: #fffdf6;
 }
 
 .assignment__usage pre {
   overflow-x: auto;
   margin: 0.9rem 0 0;
   padding: 1rem 1.15rem;
-  border: 1px solid #e6e1d8;
-  border-radius: 0.75rem;
-  background: #eeece6;
-  color: #39352e;
-  font-size: 0.88rem;
+  border-radius: 6px;
+  background: #26221c;
+  color: #ffd9a8;
+  font-size: 0.85rem;
   line-height: 1.6;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (max-width: 36rem) {
-  .assignment__header {
-    margin-bottom: 2.5rem;
+  .study-grid {
+    padding: 0.9rem;
+  }
+
+  .assignment__header::after {
+    position: static;
+    display: inline-block;
+    margin-top: 1rem;
   }
 }

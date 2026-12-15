@@ -8,6 +8,11 @@ for (const file of ['index.html', 'asset-manifest.json']) {
   await copyFile(new URL(file, buildDirectory), new URL(file, projectRoot));
 }
 
+await copyFile(
+  new URL('profile-placeholder.svg', buildDirectory),
+  new URL('profile-placeholder.svg', projectRoot),
+);
+
 await cp(new URL('static/', buildDirectory), new URL('static/', projectRoot), {
   recursive: true,
   force: true,
